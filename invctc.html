@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./logo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Create CTC </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+		/* Make the table header sticky */
+.scrolling-div table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.scrolling-div th {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+  z-index: 10;
+  font-weight: bold;
+  border: 1px solid black;
+  text-align: center;
+}
+
+/* Optional: sticky first column */
+.scrolling-div td:first-child,
+.scrolling-div th:first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 5;
+}
+	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 700px;
+        }
+		.scrolling-div {
+    width: 100%; /* Set width of the scrolling container */
+    height: 100%; /* Set height of the scrolling container */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent content from wrapping */
+
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 20px;
+    }
+    /* table {
+      width: 100%;
+    }
+    table td, table th {
+      padding: 5px;
+      border: 1px solid #000;
+      font-size: 12px;
+      text-align: center;
+    } */
+.contentwe {
+    width: 600px; /* Set width of the content */
+}
+        button {
+    padding: 10px 20px;
+    /*border: none;*/
+    border-radius: 4px;
+    background-color: #4caf50;
+    /*color: #fff;*/
+    cursor: pointer;
+	color: white;
+  }
+
+  button:hover {
+    background-color: #4caf50;
+  }
+  input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    /* border: 1px solid #ccc; */
+    margin-bottom: 10px;
+    width: 300px;
+  }
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+thead{
+	position: sticky;
+}
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'finance_sgpl@symbiosistech.in'){
+	// alert('u good');
+   }
+  
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+	  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+      <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span>
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     
+
+			<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li  class="sidebar-item active">
+				<a class="sidebar-link" href="invctc.html">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="displayctc.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+			   <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+     
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li  class="sidebar-item">
+				<a class="sidebar-link " href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li class="sidebar-item">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="unitregistration.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+       <!-- <li class="sidebar-item ">
+				<a class="sidebar-link" href="loan.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Add Loan</span>
+	</a>
+			</li> -->
+
+		</ul>
+<!-- 
+				<div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+
+                                          						   <a href="./homefinance.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                  <button style="background-color: #fff; color: black;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+			
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+			<div class="card-body">
+                								<h2>CREATE CTC - FOR INVOICING PURPOSE</h2>
+
+									<!-- <p> <a href="./www.html">Click here to open current month's wage sheet</a></p> -->
+					 <iframe id="contentFrame" src="https://script.google.com/macros/s/AKfycbwXCyYFye7JJKw783GJi5UTyxeg5RDS0r4mhgGki7J8Fon1an1F8Z1IJa5X11vbtUHY/exec" width="100%" frameborder="0" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads"></iframe> 
+<!--on progress-->
+					<!-- <h2>DISPLAY EPF SHEET</h2> -->
+					
+					
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<script>
+					  document.getElementById('page-loader').style.display = 'block';
+
+  document.getElementById("contentFrame").addEventListener("load", function () {
+    // hideLoader();	  
+	document.getElementById('page-loader').style.display = 'none';
+
+  });
+	</script>
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

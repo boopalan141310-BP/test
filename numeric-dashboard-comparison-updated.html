@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="">
+	<meta name="author">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Numeric Dashboard</title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<style>
+
+		:root{
+			--navy:#102f5b;--navy2:#17477f;--blue:#2384ed;--ink:#102044;
+			--muted:#66758f;--line:#dce6f3;--surface:#fff;--canvas:#edf3fc;
+			--shadow:0 5px 18px rgba(25,57,105,.08);--radius:17px;
+		}
+		*{box-sizing:border-box}
+		/* body{background:var(--canvas);font-family:Inter,Arial,sans-serif;color:var(--ink)} */
+		.wrapper{min-height:100vh;display:flex}
+		.main{min-height:100vh;display:flex;flex-direction:column;flex:1;min-width:0}
+		main.content{flex:1;padding:20px 22px 28px;background:linear-gradient(135deg,#f4f8ff 0%,#eaf1fc 100%)}
+		/* .sidebar-header{font-size:13px;font-weight:800;letter-spacing:.08em;color:#a9c7ef;padding:16px 24px 8px} */
+		/* .sidebar{background:linear-gradient(180deg,#102f5b,#0b2346)} */
+		/* .sidebar .sidebar-brand{font-weight:900;letter-spacing:.04em} */
+		.sidebar .sidebar-link{border-radius:10px;margin:2px 12px;padding:11px 14px}
+		/* .sidebar .sidebar-item.active>.sidebar-link,.sidebar .sidebar-link:hover{background:rgba(54,139,239,.22)} */
+		.navbar.navbar-bg{background:#fff;box-shadow:0 2px 12px rgba(15,45,90,.06);padding:12px 22px}
+		.dashboard-shell{max-width:1800px;margin:0 auto}
+		.dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+		.heading-wrap h1{font-size:25px;font-weight:800;letter-spacing:-.7px;margin:0;color:#101d3d}
+		.heading-wrap p{margin:4px 0 0;color:var(--muted);font-size:12px}
+		.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+		.top-actions label{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+		.top-actions select{border:0;background:transparent;color:var(--ink);font-weight:700;outline:none;max-width:112px}
+		.top-actions button{border:0;border-radius:11px;padding:10px 15px;background:linear-gradient(135deg,#1d65b4,#123c78);color:#fff;font-weight:700;font-size:12px;box-shadow:0 5px 12px rgba(20,72,135,.2);cursor:pointer}
+		.top-actions button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+		.generated-stamp{font-size:11px;color:var(--muted);white-space:nowrap}
+		.status{font-size:11px;color:var(--muted);margin:0 0 12px;min-height:14px}
+		.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+		.kpi-card{position:relative;overflow:hidden;min-height:122px;border:1px solid rgba(174,197,229,.65);border-radius:var(--radius);padding:17px 18px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+		.kpi-card:after{content:"";position:absolute;width:115px;height:115px;border-radius:50%;right:-28px;bottom:-54px;background:rgba(255,255,255,.38)}
+		.kpi-icon{width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:800;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);z-index:1}
+		.kpi-copy{min-width:0;z-index:1}
+		.kpi-copy .kpi-label{font-size:12px;font-weight:800;color:#152345;margin-bottom:5px}
+		.kpi-copy .kpi-value{font-size:clamp(20px,2vw,27px);font-weight:800;letter-spacing:-.6px;color:#0b1735;overflow-wrap:anywhere;line-height:1.12}
+		.kpi-copy .kpi-note{font-size:10px;color:#334766;margin-top:7px}
+		.kpi-card.staff{background:linear-gradient(120deg,#dcecff,#a9d0ff)}
+		.kpi-card.staff .kpi-icon{color:#1764bd}
+		.kpi-card.units{background:linear-gradient(120deg,#e0fbf1,#a9e9d5)}
+		.kpi-card.units .kpi-icon{color:#079775}
+		.kpi-card.payroll{background:linear-gradient(120deg,#f3eaff,#d8bafa)}
+		.kpi-card.payroll .kpi-icon{color:#762ac0}
+		.kpi-card.invoice{background:linear-gradient(120deg,#fff4dc,#ffd18b)}
+		.kpi-card.invoice .kpi-icon{color:#d8790d}
+		.analytics-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,.95fr) minmax(245px,.85fr);gap:13px;margin-bottom:16px}
+		.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+		.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:linear-gradient(100deg,#123765,#1d5c9d);color:#fff;font-size:13px;font-weight:800}
+		.panel-heading.light{background:#fff;color:#14254a;border-bottom:1px solid #e7edf6}
+		.panel-heading .heading-icon{font-size:16px;margin-right:7px}
+		.chart-area{height:220px;padding:12px 14px 8px}
+
+		.comparison-toolbar{padding:11px 14px 0;background:#fff}
+		.comparison-help{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px}
+		.comparison-filters{display:flex;flex-wrap:wrap;gap:7px}
+		.comparison-chip{border:1px solid #d5e1f0;background:#f6f9fe;color:#294261;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s ease}
+		.comparison-chip:hover{border-color:#2384ed;background:#edf5ff}
+		.comparison-chip.active{background:#174f8e;border-color:#174f8e;color:#fff;box-shadow:0 3px 8px rgba(23,79,142,.18)}
+		.comparison-chip:disabled{opacity:.4;cursor:not-allowed}
+		.chart-area{height:270px;padding:12px 14px 8px}
+		.module-card{max-height:520px;overflow:auto}
+		.metric-row{align-items:flex-start}
+
+		.donut-area{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 12px;min-height:260px}
+		.donut-canvas{width:46%;max-width:180px;height:190px;position:relative;flex:0 0 46%}
+		.donut-legend{font-size:10px;line-height:1.45;color:#1d3157;min-width:0;max-height:235px;overflow:auto;flex:1;padding-right:4px}
+		.donut-legend-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:6px 0;border-bottom:1px solid #edf1f7}
+		.donut-legend-name{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+		.donut-legend-value{text-align:right;white-space:nowrap;font-weight:800;color:#102044}
+		.donut-legend-percent{grid-column:2;text-align:right;color:#078c70;font-weight:800;font-size:10px}
+		.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+		.insights{padding:4px 15px}
+		.insight-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 2px;border-bottom:1px solid #edf1f7}
+		.insight-row:last-child{border-bottom:0}
+		.insight-left{display:flex;align-items:center;gap:10px;min-width:0}
+		.insight-icon{font-size:20px;color:#1674d1}
+		.insight-value{font-size:17px;font-weight:800;color:#102044}
+		.insight-label{font-size:10px;color:var(--muted);margin-top:2px}
+		.insight-trend{font-size:12px;color:#078c70;font-weight:800;white-space:nowrap}
+		.module-section{margin-bottom:16px}
+		.section-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(100deg,#123765,#1d5c9d);color:#fff;padding:10px 15px;border-radius:14px 14px 0 0;font-size:14px;font-weight:800}
+		.module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+		.module-card{background:#fff;border:1px solid var(--line);border-radius:0 0 15px 15px;padding:13px 14px;box-shadow:var(--shadow);min-width:0}
+		.module-card:nth-child(4n+1){background:linear-gradient(135deg,#fff,#eaf3ff)}
+		.module-card:nth-child(4n+2){background:linear-gradient(135deg,#fff,#e7faf3)}
+		.module-card:nth-child(4n+3){background:linear-gradient(135deg,#fff,#f3edff)}
+		.module-card:nth-child(4n){background:linear-gradient(135deg,#fff,#eaf9f7)}
+		.module-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#14254a;padding-bottom:9px;border-bottom:1px solid rgba(170,190,220,.35);margin-bottom:5px}
+		.module-title span{font-size:18px}
+		.metric-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(170,190,220,.25);font-size:10.5px;color:#243858}
+		.metric-row:last-child{border-bottom:0}
+		.metric-row strong{color:#0c1d40;text-align:right;overflow-wrap:anywhere}
+		.invoice-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1.2fr);gap:13px}
+		.invoice-panel{padding:13px 14px}
+		.invoice-panel h3{font-size:13px;margin:0 0 10px;color:#14254a;font-weight:800}
+		.invoice-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+		.invoice-metric{background:#f0f7ff;border:1px solid #d5e6f8;border-radius:10px;padding:10px}
+		.invoice-metric span{display:block;font-size:9.5px;color:#355477;margin-bottom:6px}
+		.invoice-metric strong{font-size:14px;color:#102653;overflow-wrap:anywhere}
+		.growth-banner{border-radius:15px;padding:17px;color:#fff;min-height:100%;background:linear-gradient(120deg,#123c78,#1766b3);display:flex;align-items:center;gap:13px;box-shadow:var(--shadow)}
+		.growth-banner .banner-icon{font-size:35px}
+		.growth-banner strong{font-size:15px;line-height:1.4}
+
+		.source-panel{margin-top:16px}
+		.source-panel .panel-heading{cursor:pointer}
+		.source-table-wrap{overflow:auto}
+		.source-table{width:100%;border-collapse:collapse;background:#fff}
+		.source-table th,.source-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:11px;color:var(--ink)}
+		.source-table th{background:#f7faff;color:var(--muted);font-weight:700}
+
+		/* Improved readability across the main dashboard content */
+		.dashboard-shell{font-size:14px}
+		.heading-wrap h1{font-size:28px}
+		.heading-wrap p{font-size:14px}
+		.top-actions label,.top-actions select,.top-actions button{font-size:14px}
+		.generated-stamp,.status{font-size:13px}
+		.kpi-copy .kpi-label{font-size:14px}
+		.kpi-copy .kpi-value{font-size:clamp(23px,2.1vw,30px)}
+		.kpi-copy .kpi-note{font-size:12px}
+		.panel-heading{font-size:15px}
+		.panel-heading .heading-icon{font-size:18px}
+		.donut-legend{font-size:13px;line-height:1.6}
+		.donut-legend-percent{font-size:12px}
+		.insight-value{font-size:20px}
+		.insight-label{font-size:13px}
+		.insight-trend{font-size:13px}
+		.section-bar{font-size:16px}
+		.module-title{font-size:14px}
+		.metric-row{font-size:13px;padding:8px 0}
+		.invoice-panel h3{font-size:16px}
+		.invoice-metric span{font-size:12px}
+		.invoice-metric strong{font-size:16px}
+		.growth-banner strong{font-size:17px}
+		.source-table th,.source-table td{font-size:13px}
+		.ok{color:#07845f!important;font-weight:800}.error{color:#c03945!important;font-weight:800}
+		.hide{display:none}
+		.footer{background:#fff;border-top:1px solid var(--line);padding:12px 0}
+		.footer p{font-size:11px;margin:0}
+		#page-loader{position:fixed;inset:0;background:rgba(255,255,255,.82);display:none;justify-content:center;align-items:center;z-index:99999}
+		.loader{width:100px;height:8px;border-radius:10px;background:linear-gradient(90deg,#1d65b4 50%,#dce8f7 50%);background-size:200% 100%;animation:loading 1s linear infinite}
+		@keyframes loading{to{background-position:-200% 0}}
+		@media(max-width:1200px){.analytics-grid{grid-template-columns:1.5fr 1fr}.insights-panel{grid-column:1/-1}.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.insight-row{border-bottom:0;border-right:1px solid #edf1f7}.insight-row:last-child{border-right:0}}
+		@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr 1fr}.payroll-panel{grid-column:1/-1}.invoice-layout{grid-template-columns:1fr}}
+		@media(max-width:600px){.comparison-chip{font-size:11px;padding:6px 9px}.chart-area{height:250px}.donut-area{gap:8px;padding:12px 8px}.donut-canvas{width:42%;flex-basis:42%;height:165px}.donut-legend{max-height:210px}main.content{padding:13px 10px 20px}.dashboard-top{align-items:flex-start}.heading-wrap h1{font-size:21px}.top-actions{width:100%}.top-actions label{flex:1;justify-content:space-between}.top-actions button{flex:1}.generated-stamp{width:100%}.kpi-grid{gap:8px}.kpi-card{padding:12px;min-height:105px;gap:9px}.kpi-icon{width:42px;height:42px;flex-basis:42px;font-size:20px}.kpi-copy .kpi-label{font-size:12px}.kpi-copy .kpi-value{font-size:20px}.kpi-copy .kpi-note{font-size:11px}.analytics-grid{grid-template-columns:1fr}.payroll-panel,.insights-panel{grid-column:auto}.chart-area{height:210px}.donut-area{min-height:190px}.insights{display:block}.insight-row{border-right:0;border-bottom:1px solid #edf1f7}.module-grid{grid-template-columns:1fr}.invoice-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.source-table{min-width:650px}}
+
+	</style>
+</head>
+
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+	firebase.auth().onAuthStateChanged(function (user) {
+		if (user) {
+			if (user.email == 'silicon_manage_2026@symbiosistech.in') {
+				// alert('u good');
+			}
+		} else {
+			window.location.href = "index.html";
+		}
+	});
+</script>
+<script>
+	// Disable DevTools Shortcuts
+	document.addEventListener("keydown", function (e) {
+		if (e.key === "F12") {
+			e.preventDefault();
+		}
+		if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+			e.preventDefault();
+		}
+		if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+			e.preventDefault();
+		}
+		if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+			e.preventDefault();
+		}
+	});
+
+	// Disable Right-click
+	document.addEventListener("contextmenu", function (e) {
+		e.preventDefault();
+	});
+</script>
+
+<body>
+	<div id="page-loader" style="display: none;">
+		<div class="loader" id="loader"></div>
+	</div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+					<span class="align-middle">PRO TECH</span> <br>
+				</a>
+				<img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+<br>
+
+				 <ul class="sidebar-nav">
+      <li class="sidebar-item active">
+              <a class="sidebar-link" href="numeric.html">
+                <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Numeric Dashboard</span>
+              </a>
+            </li>
+            <li class="sidebar-header">
+  CORE DEPARTMENTS					</li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homestaffreg.html">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homeclient.html">
+                <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">CLIENT ACTIVITY</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homeauth.html">
+                <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">AUTHORISATION</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homeoperations.html">
+                <i class="align-middle" data-feather="users"></i> <span class="align-middle">OPERATIONS</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homepayroll.html">
+                <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">PAYROLL</span>
+              </a>
+            </li>
+
+            
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homefinance.html">
+                <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">FINANCE AND CREDITS</span>
+              </a>
+            </li>
+             
+      
+            <li class="sidebar-header">
+  SUB DEPARTMENTS					</li>
+
+   <li class="sidebar-item">
+              <a class="sidebar-link" href="SILICON ADMINISTRATOR">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">ADMINISTRATIONS</span>
+              </a>
+            </li>
+            <!-- <li class="sidebar-item">
+              <a class="sidebar-link" href="fleettracking.html">
+                <i class="align-middle" data-feather="map-pin"></i> <span class="align-middle">FLEET TRACKING</span>
+              </a>
+            </li> -->
+
+           
+
+           
+      
+            <li class="sidebar-header">
+  STAFF APPLICATION					</li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./frm1.html">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT <span  >(Onsite &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data+Documents)</span></span>
+</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="iddata.html">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT (ID CARD)</span>
+              </a>
+            </li>
+
+ <li class="sidebar-item">
+              <a class="sidebar-link" href="./Silicon_Attendance Modify/">
+                <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">ATTENDANCE (STAFF)</span>
+              </a>
+            </li>
+          </ul>
+<br>
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+					<i class="hamburger align-self-center"></i>
+				</a>
+				Security and Facility Enterprise Technology
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+
+                                          						   <a href="./home.html"> <button style="background-color: #fff; color: #000; padding: 10px 20px;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                  <button style="background-color: #fff; color: black; padding: 10px 20px;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+
+			<main class="content">
+				<div class="dashboard-shell">
+					<div class="dashboard-top">
+						<div class="heading-wrap">
+							<h1>Numeric Dashboard</h1>
+							<p>Management overview · Live source data is read-only</p>
+						</div>
+						<div class="top-actions">
+							<label>Month <select id="month" aria-label="Select month"></select></label>
+							<label>Year <select id="year" aria-label="Select year"></select></label>
+							<button id="refresh" type="button">↻ &nbsp; Refresh Dashboard</button>
+						</div>
+						<div id="stamp" class="generated-stamp">Generated —</div>
+					</div>
+
+					<div id="status" class="status" role="status" aria-live="polite">Select a month and refresh the dashboard.</div>
+
+					<section id="kpiCards" class="kpi-grid" aria-label="Dashboard key figures">
+						<div class="kpi-card staff"><div class="kpi-icon">♟</div><div class="kpi-copy"><div class="kpi-label">Authorisation Records</div><div class="kpi-value">—</div><div class="kpi-note">Total authorisation records</div></div></div>
+						<div class="kpi-card units"><div class="kpi-icon">▦</div><div class="kpi-copy"><div class="kpi-label">Payroll Netpay</div><div class="kpi-value">—</div><div class="kpi-note">Total payroll netpay</div></div></div>
+						<div class="kpi-card payroll"><div class="kpi-icon">₹</div><div class="kpi-copy"><div class="kpi-label">CTC Final Netpay</div><div class="kpi-value">—</div><div class="kpi-note">Total CTC final netpay</div></div></div>
+						<div class="kpi-card invoice"><div class="kpi-icon">▤</div><div class="kpi-copy"><div class="kpi-label">E-Invoice Value</div><div class="kpi-value">—</div><div class="kpi-note">Total e-invoice value</div></div></div>
+					</section>
+
+					<section class="analytics-grid">
+						<div class="panel payroll-panel">
+							<div class="panel-heading"><span><span class="heading-icon">▥</span>Payroll Overview · Monthly Analytics</span><span style="font-size:10px;font-weight:500">Payroll vs Wage Slip vs CTC</span></div>
+							<div class="comparison-toolbar"><div class="comparison-help">Select up to 4 items to compare</div><div id="comparisonFilters" class="comparison-filters" aria-label="Choose comparison components"></div></div>
+							<div class="chart-area"><canvas id="payrollChart" aria-label="Payroll, wage slip and CTC component comparison chart"></canvas><div id="payrollChartEmpty" class="sub" style="display:none;padding:65px 10px;text-align:center">Comparison data is not available for this period.</div></div>
+						</div>
+						<div class="panel">
+							<div class="panel-heading"><span><span class="heading-icon">◔</span>Payroll Contribution</span><span style="font-size:10px;font-weight:500">All components · Value &amp; %</span></div>
+							<div class="donut-area">
+								<div class="donut-canvas"><canvas id="payrollDonut" aria-label="Payroll distribution chart"></canvas></div>
+								<div id="payrollLegend" class="donut-legend"></div>
+							</div>
+						</div>
+						<div class="panel insights-panel">
+							<div class="panel-heading light"><span><span class="heading-icon">★</span>Key Insights</span></div>
+							<div id="insights" class="insights">
+								<div class="insight-row"><div class="insight-left"><span class="insight-icon">♟</span><div><div class="insight-value">—</div><div class="insight-label">Staff Records</div></div></div></div>
+								<div class="insight-row"><div class="insight-left"><span class="insight-icon">▦</span><div><div class="insight-value">—</div><div class="insight-label">Units</div></div></div></div>
+								<div class="insight-row"><div class="insight-left"><span class="insight-icon">▤</span><div><div class="insight-value">—</div><div class="insight-label">Wage Slip Records</div></div></div></div>
+							</div>
+						</div>
+					</section>
+
+					<section class="module-section">
+						<div class="section-bar"><span>▦ &nbsp; Module-wise Summary</span><span style="font-size:10px;font-weight:500">Management overview</span></div>
+						<div id="moduleCards" class="module-grid">
+							<div class="module-card"><div class="module-title"><span>♟</span>Organisation &amp; Authorisation</div><div class="sub">Loading module summary…</div></div>
+							<div class="module-card"><div class="module-title"><span>▣</span>Payroll</div><div class="sub">Loading module summary…</div></div>
+							<div class="module-card"><div class="module-title"><span>▤</span>Wage Slips</div><div class="sub">Loading module summary…</div></div>
+							<div class="module-card"><div class="module-title"><span>▦</span>CTC &amp; Invoices</div><div class="sub">Loading module summary…</div></div>
+						</div>
+					</section>
+
+					<section class="invoice-layout">
+						<div class="panel invoice-panel">
+							<h3>▥ &nbsp; Invoice &amp; E-Invoice Summary</h3>
+							<div id="invoiceMetrics" class="invoice-metrics">
+								<div class="invoice-metric"><span>Invoice Records</span><strong>—</strong></div>
+								<div class="invoice-metric"><span>E-Invoice Records</span><strong>—</strong></div>
+								<div class="invoice-metric"><span>E-Invoice Value</span><strong>—</strong></div>
+							</div>
+						</div>
+						<div class="growth-banner"><span class="banner-icon">↗</span><strong>Efficient Management<br>for Greater Growth</strong></div>
+					</section>
+
+					<section class="panel source-panel">
+						<div class="panel-heading" id="sourceToggle" role="button" tabindex="0" aria-expanded="false"><span>▤ &nbsp; Source Health &amp; Data Status</span><span id="sourceToggleIcon">＋</span></div>
+						<div id="sourceContent" class="source-table-wrap" hidden>
+							<table class="source-table">
+								<thead><tr><th>Source</th><th>Spreadsheet</th><th>Tab</th><th>Status</th><th>Records</th><th>Details</th></tr></thead>
+								<tbody id="sources"><tr><td colspan="6">Source details will appear after loading.</td></tr></tbody>
+							</table>
+						</div>
+					</section>
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end"></div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+	<script>
+		(() => {
+			const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+			const monthSelect = document.getElementById('month');
+			const yearSelect = document.getElementById('year');
+			const currentYear = new Date().getFullYear();
+
+			months.forEach(month => monthSelect.add(new Option(month, month)));
+			monthSelect.value = 'September';
+			for (let year = 2025; year <= Math.max(2030, currentYear); year++) yearSelect.add(new Option(year, year));
+			yearSelect.value = '2026';
+
+			let payrollChart = null;
+			let payrollDonut = null;
+			const fmt = value => {
+				const number = Number(value ?? 0);
+				return Number.isFinite(number) ? number.toLocaleString('en-IN', {maximumFractionDigits:2}) : String(value ?? '0');
+			};
+			const titleCase = value => String(value).replace(/[_-]+/g,' ').replace(/\b\w/g, c => c.toUpperCase());
+			const amountEntries = obj => Object.entries((obj && obj.amounts) || {}).filter(([,value]) => value !== null && value !== undefined && value !== '');
+			const normalizeKey = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g,'');
+			const findAmount = (obj, words) => {
+				const normalizedWords = words.map(normalizeKey);
+				const found = amountEntries(obj).find(([key]) => {
+					const normalizedKey = normalizeKey(key);
+					return normalizedWords.some(word => word && normalizedKey.includes(word));
+				});
+				return found ? found[1] : 0;
+			};
+			const findAmountByAllWords = (obj, words) => {
+				const normalizedWords = words.map(normalizeKey);
+				const found = amountEntries(obj).find(([key]) => {
+					const normalizedKey = normalizeKey(key);
+					return normalizedWords.every(word => normalizedKey.includes(word));
+				});
+				return found ? found[1] : 0;
+			};
+			const metricRows = (title, obj) => {
+				if (!obj) return `<div class="metric-row"><span>${title} Records</span><strong>0</strong></div>`;
+				const rows = [];
+				rows.push(`<div class="metric-row"><span>${title} Records</span><strong>${fmt(obj.records || 0)}</strong></div>`);
+				const mergedAmounts = {...(obj.amounts || {})};
+				Object.entries(obj).forEach(([key,value]) => {
+					if (key !== 'amounts' && key !== 'records' && value !== null && value !== '' &&
+						(typeof value === 'number' || (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value))))) {
+						if (!(key in mergedAmounts)) mergedAmounts[key] = value;
+					}
+				});
+				Object.entries(mergedAmounts).forEach(([key,value]) => {
+					rows.push(`<div class="metric-row"><span>${safeText(title)} · ${safeText(titleCase(key))}</span><strong>${fmt(value)}</strong></div>`);
+				});
+				return rows.join('');
+			};
+			const safeText = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+
+			const comparisonOptions = [
+				{key:'records', label:'Records', aliases:[]},
+				{key:'earnings', label:'Earnings', aliases:['earnings','earning','gross']},
+				{key:'finalNetPay', label:'Final Net Pay', aliases:['finalnetpay','finalnet','netpay','netpayable']},
+				{key:'deductions', label:'Total Deductions', aliases:['totaldeductions','deductions','deduction']},
+				{key:'epf', label:'EPF', aliases:['epf']},
+				{key:'esic', label:'ESIC', aliases:['esic','esi']},
+				{key:'bonus', label:'BONUS', aliases:['bonus']},
+				{key:'lww', label:'LWW', aliases:['lww']},
+				{key:'nfh', label:'NFH', aliases:['nfh']},
+				{key:'billingTotal', label:'Billing Total', aliases:['billingtotal']},
+				{key:'ctcTotal', label:'CTC Total', aliases:['ctctotal']},
+				{key:'cgst', label:'CGST', aliases:['cgst']},
+				{key:'sgst', label:'SGST', aliases:['sgst']},
+				{key:'finalTotalCtc', label:'Final Total CTC', aliases:['finaltotalctc','finalctc']}
+			];
+			let selectedComparisons = ['epf','esic','bonus','lww'];
+			let comparisonData = null;
+
+			function getComparisonValue(obj, option) {
+				if (!obj) return 0;
+				if (option.key === 'records') return Number(obj.records) || 0;
+				const entries = amountEntries(obj);
+				const normalizedAliases = option.aliases.map(normalizeKey);
+				let found = entries.find(([key]) => normalizedAliases.includes(normalizeKey(key)));
+				if (!found) {
+					found = entries.find(([key]) => {
+						const normalized = normalizeKey(key);
+						return normalizedAliases.some(alias => alias && normalized.includes(alias));
+					});
+				}
+				return found ? (Number(found[1]) || 0) : 0;
+			}
+
+			function renderComparisonFilters() {
+				const host = document.getElementById('comparisonFilters');
+				host.innerHTML = comparisonOptions.map(option => {
+					const active = selectedComparisons.includes(option.key);
+					const disable = !active && selectedComparisons.length >= 4;
+					return `<button type="button" class="comparison-chip${active ? ' active' : ''}" data-comparison="${option.key}" aria-pressed="${active}" ${disable ? 'disabled' : ''}>${option.label}</button>`;
+				}).join('');
+				host.querySelectorAll('[data-comparison]').forEach(button => {
+					button.addEventListener('click', () => {
+						const key = button.dataset.comparison;
+						if (selectedComparisons.includes(key)) {
+							if (selectedComparisons.length === 1) return;
+							selectedComparisons = selectedComparisons.filter(item => item !== key);
+						} else if (selectedComparisons.length < 4) {
+							selectedComparisons = [...selectedComparisons, key];
+						}
+						renderComparisonFilters();
+						if (comparisonData) drawComparisonChart(comparisonData);
+					});
+				});
+			}
+
+			function drawComparisonChart(data) {
+				const chartCanvas = document.getElementById('payrollChart');
+				const empty = document.getElementById('payrollChartEmpty');
+				const sources = [
+					{label:'Payroll', obj:data.payroll || {}, color:'#2384ed'},
+					{label:'Wage Slip', obj:data.wageSlip || {}, color:'#15b995'},
+					{label:'CTC', obj:data.ctc || {}, color:'#8b5cf6'}
+				];
+				const options = selectedComparisons.map(key => comparisonOptions.find(option => option.key === key)).filter(Boolean);
+				const hasValues = options.some(option => sources.some(source => getComparisonValue(source.obj, option) !== 0));
+				if (payrollChart) payrollChart.destroy();
+				if (!options.length || !hasValues) {
+					chartCanvas.style.display = 'none';
+					empty.style.display = 'block';
+					return;
+				}
+				chartCanvas.style.display = 'block';
+				empty.style.display = 'none';
+				payrollChart = new Chart(chartCanvas, {
+					type:'bar',
+					data:{
+						labels:options.map(option => option.label),
+						datasets:sources.map(source => ({
+							label:source.label,
+							data:options.map(option => getComparisonValue(source.obj, option)),
+							backgroundColor:source.color,
+							borderRadius:5,
+							maxBarThickness:34
+						}))
+					},
+					options:{
+						responsive:true,
+						maintainAspectRatio:false,
+						interaction:{mode:'index',intersect:false},
+						plugins:{
+							legend:{display:true,position:'top',labels:{usePointStyle:true,boxWidth:8,padding:14,font:{size:12,weight:'600'}}},
+							tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}}
+						},
+						scales:{
+							x:{grid:{display:false},ticks:{color:'#243858',font:{size:12,weight:'700'}}},
+							y:{beginAtZero:true,grid:{color:'#e9eff7'},ticks:{color:'#60718c',font:{size:11},callback:value=>Number(value).toLocaleString('en-IN')}}
+						}
+					}
+				});
+			}
+
+			function renderPayrollCharts(data) {
+				comparisonData = data;
+				renderComparisonFilters();
+				drawComparisonChart(data);
+
+				const payroll = data.payroll || {};
+				const contributionEntries = amountEntries(payroll)
+					.map(([key,value]) => [key, Number(value)])
+					.filter(([,value]) => Number.isFinite(value) && value > 0);
+				const donutValues = contributionEntries.map(([,value]) => value);
+				const contributionTotal = donutValues.reduce((sum,value) => sum + value, 0);
+				const donutCanvas = document.getElementById('payrollDonut');
+				const palette = ['#2384ed','#15b995','#f2a12d','#8b5cf6','#ef6684','#14a6b8','#64748b','#a3b51d','#e879f9','#f97316','#0f766e','#6366f1'];
+				if (payrollDonut) payrollDonut.destroy();
+				if (contributionEntries.length && contributionTotal > 0) {
+					payrollDonut = new Chart(donutCanvas,{
+						type:'doughnut',
+						data:{labels:contributionEntries.map(([key])=>titleCase(key)),datasets:[{data:donutValues,backgroundColor:contributionEntries.map((_,index)=>palette[index % palette.length]),borderWidth:2,borderColor:'#fff',hoverOffset:5}]},
+						options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const pct=(Number(ctx.raw)/contributionTotal)*100;return `${ctx.label}: ₹ ${fmt(ctx.raw)} (${pct.toFixed(2)}%)`;}}}}}
+					});
+					document.getElementById('payrollLegend').innerHTML = contributionEntries.map(([key,value],index)=>{
+						const percentage = (value/contributionTotal)*100;
+						const color = palette[index % palette.length];
+						return `<div class="donut-legend-row"><div class="donut-legend-name"><span class="legend-dot" style="background:${color};flex:0 0 9px"></span>${safeText(titleCase(key))}</div><div class="donut-legend-value">₹ ${fmt(value)}</div><div class="donut-legend-percent">${percentage.toFixed(2)}%</div></div>`;
+					}).join('');
+				} else {
+					document.getElementById('payrollLegend').textContent = 'Payroll contribution data unavailable';
+				}
+			}
+
+			function render(data) {
+				const staff = data.staff || {};
+				const units = data.units || {};
+				const payroll = data.payroll || {};
+				const wageSlip = data.wageSlip || {};
+				const invoice = data.invoice || {};
+				const einvoice = data.einvoice || {};
+				const authorisation = data.authorisation || {};
+				const ctc = data.ctc || {};
+
+				const payrollTotal = findAmount(payroll,['earning','gross','total']);
+				const payrollNetpay = findAmount(payroll,['netpay','net pay']); // data.payroll.amounts from api/dashboard.php
+				const ctcFinalNetpay = findAmountByAllWords(ctc,['final','netpay']) || findAmountByAllWords(ctc,['final','net','pay']); // data.ctc.amounts from api/dashboard.php
+				const invoiceTotal = findAmount(einvoice,['invoice value','value','total']);
+				const kpis = [
+					{cls:'staff',icon:'♟',label:'Authorisation Records',value:authorisation.records || 0,note:'Total Authorisation Records'},
+					{cls:'units',icon:'₹',label:'Payroll Netpay',value:payrollNetpay,note:'Total Payroll Netpay'},
+					{cls:'payroll',icon:'₹',label:'CTC Final Netpay',value:ctcFinalNetpay,note:'Total CTC Final Netpay'},
+					{cls:'invoice',icon:'▤',label:'E-Invoice Value',value:invoiceTotal,note:'Total E-Invoice Value'}
+				];
+				document.getElementById('kpiCards').innerHTML = kpis.map(item => `<article class="kpi-card ${item.cls}"><div class="kpi-icon">${item.icon}</div><div class="kpi-copy"><div class="kpi-label">${item.label}</div><div class="kpi-value">${fmt(item.value)}</div><div class="kpi-note">${item.note}</div></div></article>`).join('');
+
+				document.getElementById('insights').innerHTML = [
+					['✓',authorisation.records || 0,'Authorisation Records'],
+					['₹',payrollNetpay,'Payroll Netpay'],
+					['▤',wageSlip.records || 0,'Wage Slip Records']
+				].map(([icon,value,label]) => `<div class="insight-row"><div class="insight-left"><span class="insight-icon">${icon}</span><div><div class="insight-value">${fmt(value)}</div><div class="insight-label">${label}</div></div></div></div>`).join('');
+
+				const modules = [
+					['♟','Organisation & Authorisation',[['Staff',staff],['Units',units],['Authorisation',authorisation]]],
+					['▣','Payroll',[['Payroll',payroll]]],
+					['▤','Wage Slips',[['Wage Slip',wageSlip]]],
+					['▦','CTC & Invoices',[['CTC',ctc],['Invoice',invoice],['E-Invoice',einvoice]]]
+				];
+				document.getElementById('moduleCards').innerHTML = modules.map(([icon,title,items]) => `<article class="module-card"><div class="module-title"><span>${icon}</span>${title}</div>${items.map(([name,obj])=>metricRows(name,obj)).join('')}</article>`).join('');
+
+				const invoiceItems = [
+					['Invoice Records',invoice.records || 0],
+					['E-Invoice Records',einvoice.records || 0],
+					...amountEntries(einvoice).slice(0,4).map(([key,value])=>['E-Invoice · '+titleCase(key),value]),
+					...amountEntries(invoice).slice(0,2).map(([key,value])=>['Invoice · '+titleCase(key),value])
+				];
+				document.getElementById('invoiceMetrics').innerHTML = invoiceItems.map(([label,value])=>`<div class="invoice-metric"><span>${safeText(label)}</span><strong>${fmt(value)}</strong></div>`).join('');
+
+				document.getElementById('sources').innerHTML = (data.sourceStatus || []).map(source => `<tr><td>${safeText(source.key)}</td><td>${safeText(source.spreadsheet)}</td><td>${safeText(source.tab)}</td><td class="${source.status === 'SUCCESS' ? 'ok' : 'error'}">${safeText(source.status)}</td><td>${safeText(source.rows ?? '')}</td><td>${safeText(source.message)}</td></tr>`).join('') || '<tr><td colspan="6">No source status information returned.</td></tr>';
+				renderPayrollCharts(data);
+			}
+
+			async function loadDashboard() {
+				const status = document.getElementById('status');
+				const button = document.getElementById('refresh');
+				status.textContent = 'Loading dashboard…';
+				button.disabled = true;
+				button.textContent = 'Loading…';
+				try {
+					const response = await fetch(`api/dashboard.php?month=${encodeURIComponent(monthSelect.value)}&year=${encodeURIComponent(yearSelect.value)}`,{cache:'no-store'});
+					if (!response.ok) throw new Error(`Server returned ${response.status}`);
+					const result = await response.json();
+					if (!result.success) throw new Error(result.message || 'Dashboard request failed');
+					render(result.data || {});
+					const generated = result.generatedAt ? new Date(result.generatedAt) : new Date();
+					document.getElementById('stamp').textContent = 'Generated ' + generated.toLocaleString();
+					status.textContent = 'Dashboard loaded successfully.';
+				} catch (error) {
+					status.textContent = 'Unable to load dashboard: ' + error.message;
+				} finally {
+					button.disabled = false;
+					button.textContent = '↻  Refresh Dashboard';
+				}
+			}
+
+			const sourceToggle = document.getElementById('sourceToggle');
+			const toggleSources = () => {
+				const content = document.getElementById('sourceContent');
+				const expanded = sourceToggle.getAttribute('aria-expanded') === 'true';
+				sourceToggle.setAttribute('aria-expanded',String(!expanded));
+				content.hidden = expanded;
+				document.getElementById('sourceToggleIcon').textContent = expanded ? '＋' : '−';
+			};
+			sourceToggle.addEventListener('click',toggleSources);
+			sourceToggle.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSources();}});
+			document.getElementById('refresh').addEventListener('click',loadDashboard);
+			loadDashboard();
+		})();
+	</script>
+	<script src="js/app.js"></script>
+
+</body>
+
+</html>

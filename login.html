@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silicon Facilities Services Pvt. Ltd.</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+input {
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  transition: border 0.3s ease;
+}
+
+input:focus {
+  border-color: #1e3a8a;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(30,58,138,0.2);
+}
+
+button {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button[type="submit"] {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+button[type="submit"]:hover {
+  background: #274bbf;
+}
+
+#installBtn {
+  margin-top: 15px;
+  background: #059669;
+  color: #fff;
+}
+
+#installBtn:hover {
+  background: #047857;
+}
+
+#statusMsg {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #555;
+}
+  </style>
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("SW registered"))
+      .catch(err => console.log("SW failed", err));
+  }
+</script>
+<body>
+  <!-- your content -->
+   <div class="container">
+    <img src="./siliconlogo.png" alt="" width="70%">
+  <h1> Silicon Facilities Services Pvt. Ltd.</h1>
+      <h5> ENTER THE BELOW CREDENTIALS TO DOWNLOAD THE <span style="color:RED; font-weight:bold;"> FINANCE SOFTWARE</span></h5>
+
+  <form id="userForm">
+    <label>Name of the Staff</label>
+    <input type="text" id="userName" placeholder="Enter your name" required />
+
+    <label>ID Number of the Staff</label>
+    <input type="text" id="userId" placeholder="Enter your ID number" required />
+
+    <label>Phone Number of the user</label>
+    <input type="tel" id="userPhone" placeholder="Enter your phone number" required />
+
+    <button type="submit">Continue</button>
+  </form>
+
+  <button id="installBtn" style="display:none;">📲 Install App</button>
+  <p id="statusMsg"></p>
+</div>
+<script>
+  const form = document.getElementById('userForm');
+  const nameInput = document.getElementById('userName');
+  const idInput = document.getElementById('userId');
+  const phoneInput = document.getElementById('userPhone');
+  const statusMsg = document.getElementById('statusMsg');
+  const installBtn = document.getElementById('installBtn');
+  const message = document.getElementById('message'); // for install status
+
+  const phpURL = 'https://symbiosistech.in/SILICON/SILICON/index.php';
+
+  // -------------------------
+  // Form Submission
+  // -------------------------
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = nameInput.value.trim();
+    const idNumber = idInput.value.trim();
+    const phone = phoneInput.value.trim();
+
+    if (!name || !idNumber || !phone) {
+      statusMsg.textContent = "❌ Please fill all fields.";
+      return;
+    }
+
+    statusMsg.textContent = "⏳ Verifying and processing...";
+
+    fetch(phpURL, {
+      method: 'POST',
+      body: new URLSearchParams({ name, idNumber, phone })
+    })
+    .then(res => res.text())
+    .then(response => {
+      if (response === 'success') {
+        form.style.display = 'none';
+        installBtn.style.display = 'inline-block';
+        statusMsg.textContent = '✅ Submitted successfully! Now install the app.';
+      } else {
+        statusMsg.textContent = '❌ Submission failed: ' + response;
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      statusMsg.textContent = '❌ Network error. Please try again.';
+    });
+  });
+
+  // -------------------------
+  // PWA Install Handling
+  // -------------------------
+  let deferredPrompt;
+
+  // Listen for install event
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    console.log("PWA install prompt captured.");
+  });
+
+  // Show install prompt when button is clicked
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt(); // Trigger install prompt
+
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log(`User response: ${outcome}`);
+
+      if (outcome === 'accepted') {
+        message.textContent = "✅ App installed!";
+      } else {
+        message.textContent = "❌ Installation dismissed.";
+      }
+
+      deferredPrompt = null; // Reset
+    }
+  });
+</script>
+
+
+</body>
+</html>

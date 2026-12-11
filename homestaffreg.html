@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Dashboard </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 1000px;
+        }
+        h1 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+  input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    width: 300px;
+  }
+
+  button {
+    padding: 10px 20px;
+    /*border: none;*/
+    border-radius: 4px;
+    background-color: #4caf50;
+    /*color: #fff;*/
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #4caf50;
+  }
+  .scrolling-div {
+    width: 100%; /* Set width of the scrolling container */
+    height: 100%; /* Set height of the scrolling container */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent content from wrapping */
+}
+
+.contentwe {
+    width: 600px; /* Set width of the content */
+}
+.p-3{
+    background-color: #3F51B5;
+    color: white;
+    border-radius: 15px !important;
+}
+h6{
+    color: white;
+    text-decoration:underline;
+}
+.box-content p , h6{
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'rec_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+ 
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+     <!-- <span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span>   -->
+       </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+    
+
+		
+
+	<ul class="sidebar-nav">
+  
+    		<li class="sidebar-item">
+          <br>
+						<a class="sidebar-link" href="home.html">
+              <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>
+            </a>
+					</li>
+					<li class="sidebar-header">
+						STAFF ACTIVITIES
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="guardreg.html">
+              <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Staff Registration</span>
+            </a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="import.html">
+              <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Import/Export Staff Data</span>
+            </a>
+					</li>
+
+					
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="guarddata.html">
+              <i class="align-middle" data-feather="database"></i> <span class="align-middle">Staff Database</span>
+            </a>
+					</li>
+
+          <li class="sidebar-item">
+						<a class="sidebar-link" href="docupload.html">
+              <i class="align-middle" data-feather="upload"></i> <span class="align-middle">Documents Upload</span>
+            </a>
+					</li>
+<li class="sidebar-item">
+						<a class="sidebar-link" href="./docdownload.html">
+              <i class="align-middle" data-feather="download"></i> <span class="align-middle">Documents Download</span>
+            </a>
+					</li>
+
+          <li class="sidebar-item">
+						<a class="sidebar-link" href="./recdata.html">
+              <i class="align-middle" data-feather="download-cloud"></i> <span class="align-middle">Recruitment Data</span>
+            </a>
+					</li>
+
+				</ul>
+
+				
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg"> 
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+                  <!-- <i class="align-middle" data-feather="log-out"></i> -->
+								</div>
+  							<!-- </a> -->
+						
+						</li>
+					
+					
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+				<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <!-- <h2>DISPLAY WAGE SHEET</h2> -->
+
+
+        <div class="scrolling-div">
+
+          <!-- Header -->
+          <div class="mb-4">
+            <h4 class="text-primary" style="font-weight: bolder;">
+              REGISTRATION - Register the staff individually or in bulk</h4>
+          </div>
+
+          <!-- Box Container -->
+          <div class="row g-3">
+            <!-- Box 1 -->
+            <div class="col-md-6 col-lg-3">
+                <a href="guardreg.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Individual Registration </h6>
+                <p class="mb-0">You can register a guard individually. <br><br><br></p>
+              </div></a></div>
+            </div>
+
+            <!-- Box 2 -->
+              <div class="col-md-6 col-lg-3">
+                <a href="import.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Bulk Import </h6>
+                <p class="mb-0">Upload the staff data in excel data.</p> <br><br>
+              </div></div></a>
+            </div>
+             <!-- Box 3 -->
+  <div class="col-md-6 col-lg-3">
+                <a href="frm2.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Documents Upload</h6>
+                <p class="mb-0">Upload individual Staff documents by their id </p><br> <br>
+              </div></div></a>
+            </div>
+
+        
+
+</div><br><br>
+   <!-- Header 2 -->
+          <div class="mb-4">
+            <h4 class="text-primary" style="font-weight: bolder;">MODIFICATION AND DISPLAY</h4>
+          </div>
+
+          <!-- Box Container -->
+          <div class="row g-3">
+            <!-- Box 1 -->
+            <div class="col-md-6 col-lg-3">
+                <a href="guarddata.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">All Staff</h6>
+                <p class="mb-0">Display List of all Staff of the company
+                   <br><br><br></p>
+              </div></a></div>
+            </div>
+
+            <!-- Box 2 -->
+              <div class="col-md-6 col-lg-3">
+                <a href="guarddata.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Edit Staff Data </h6>
+                <p class="mb-0">Display list and edit the neccessary details of the staff. 
+                   Note that any changes done in 
+                  staff data will affect from current month  </p>
+              </div></a></div>
+            </div>
+
+
+          
+
+
+    
+          <!-- Box Container -->
+          <div class="row g-3">
+            
+            <!-- Box 1 -->  <div class="mb-2">
+            <h4 class="text-primary" style="font-weight: bolder;">DOWNLOADS</h4>
+          </div>
+            <div class="col-md-6 col-lg-3">
+                
+                <a href="import.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Export Bulk</h6>
+                <p class="mb-0">You can Download the data of all staff in excel format<br><br></p>
+              </div></a></div>
+            </div>
+ <!-- Box 2 -->
+              <div class="col-md-6 col-lg-3">
+                <a href="guarddata.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Documents Download</h6>
+                <p class="mb-0">Download the staff document using their staff id which was collected on site or at the office</p> <br>
+              </div></a></div>
+            </div>
+ <!-- Box 3 -->
+            <div class="col-md-6 col-lg-3">
+                <a href="guarddata.html" class="text-decoration-none text-white" >
+              <div class="p-3 border rounded shadow-sm">
+                      <div class="box-content">
+                <h6 class="mb-2">Recruitment Data</h6>
+                <p class="mb-0">Download the Recruitment data which was collected from field <br><br></p>
+              </div></a></div>
+            </div>
+
+        </div>
+</div>
+
+                 
+                 </div>
+                 </main>
+                 
+               
+              
+        
+
+ <br>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

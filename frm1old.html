@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="">
+	<meta name="keywords" content=" bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+  <!-- PWA Essentials -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#458cd7">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- iOS support -->
+<link rel="icon" href="./siliconlogo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<!-- Register service worker -->
+<script src="main.js" defer></script>
+
+<style>
+
+  #backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 100;
+  background: linear-gradient(135deg, #617eff, #3c70ff);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  display: none; /* Hidden by default */
+}
+
+#backToTop:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f0f4f8;
+  color: #333;
+}
+
+/* Form Container */
+form {
+  width: 100%; /* fits tablets/mobiles */
+  margin: 20px auto;
+  background: linear-gradient(145deg, #ffffff, #e6f0ff);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Table Styling */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table td {
+  padding: 12px 10px;
+  vertical-align: top;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  color: #004aad;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+
+/* Inputs, Select, Textarea */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 350px;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0066ff;
+  box-shadow: 0 0 6px rgba(0,102,255,0.4);
+  background: #f0f8ff;
+}
+
+/* Textarea */
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+/* Select Dropdown */
+select {
+  background: linear-gradient(to right, #e0f0ff, #ffffff);
+  cursor: pointer;
+}
+
+/* Submit Button */
+.sub {
+  width: 100%;
+  padding: 14px 0;
+  background: linear-gradient(135deg, #6179ff, #3f3cff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+}
+
+.sub:hover {
+  background: linear-gradient(135deg, #3c49ff, #6171ff);
+  transform: translateY(-2px);
+}
+
+.sub:active {
+  transform: translateY(1px);
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .table, .table tr, .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table td {
+    margin-bottom: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  input, select, textarea {
+    font-size: 0.9rem;
+  }
+
+  .sub {
+    font-size: 1rem;
+  }
+}
+</style>
+
+
+	</style>
+</head>
+<!-- <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script> -->
+<!-- <script src="./index.js"></script> -->
+<script>
+// firebase.auth().onAuthStateChanged(function(user) {
+
+// if(user) {
+//  if(user.email == 'rec_sgpl@symbiosistech.in'){
+//    }
+// } else {
+//   window.location.href = "index.html";
+// }  
+// });
+</script>
+<body>
+  <header style="display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background: linear-gradient(135deg, #007bff, #00d4ff); color:white; border-radius:0 0 15px 15px;">
+  <div style="font-weight:bold; font-size:1.2rem;">Silicon</div>
+  <div>
+    <a href="./home.html"><button style="padding:8px 16px; border:none; border-radius:8px; background:white; color:#007bff; font-weight:600; cursor:pointer; transition:0.3s;">Back to software
+      
+    </button>
+  </a>
+    
+    
+  </div>
+</header>
+
+  <!-- <div class="loader" id="loader"></div> -->
+
+	<div class="wrapper">
+		
+
+		<div class="main">
+	
+
+			<main class="content">
+
+				<div class="container-fluid p-0">
+
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card">
+								
+								<div class="card-body col-md-12 table-responsive">
+                              
+									
+										<form action="https://symbiosistech.in/testingonly/newreg.php" id="dataForm" 
+                    onkeydown="if(event.keyCode === 13) {
+                      alert('You have pressed Enter key, use submit button instead'); 
+                      return false;
+                  }" method="post">
+
+										<table class="table">
+                      <h1 class="h3 mb-3">STAFF REGISTRATION  </h1>
+										<tr>
+                        
+    
+									   <td>
+                                        <label for="slNo">ID. No.:</label> 
+                                       <!-- <button type="button" class="buttonstyle" data-toggle="tooltip" data-placement="top" title="Guard's ID Number">?</button>  -->
+                                        <br>
+                                        <input type="text" id="slNo" name="slNo" aria-busy="false"><br>
+										</td>
+										<td>
+                                            <label for="personName">Person Full Name:</label> <br> 
+                                            <input type="text" id="personName" name="personName" aria-busy="false"><br>
+                                        
+										</td>
+							
+										<td>
+											<label for="surName">Sur Name(Storage Purpose only)</label> <br> 
+                                            <input type="text" id="surName" name="surName" readonly><br>
+                                       
+                                        
+                                        </td>
+                                      <td>  <label for="dob">DOB:</label> <br> 
+                                        <input type="text" id="dob" name="dob" placeholder="FORMAT: MM/DD/YYYY" aria-busy="false"><br>
+                                    </tr>
+                                        
+
+                                
+                                      
+                                <tr>
+									<td>
+                                        <label for="age">Age:</label><br>
+                                        <input type="text" readonly id="age" name="age" aria-busy="false"><br>
+                                    
+									</td>
+										<td> 
+                                            <label for="sex">Sex:</label><br>
+                                            <select name="sex" id="sex">
+												<option value="Yes">-- Select --</option>
+
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                            </select><br>
+                                        </td>
+
+
+                                        
+										<td>  <label for="dateOfRegistration">Date of Registration:</label><br>
+                                            <input type="text" id="dateOfRegistration" name="dateOfRegistration" placeholder="FORMAT: MM/DD/YYYY" aria-busy="false"><br>
+									</td>
+										<td>  <label for="height">Height:</label><br>
+                                            <input type="text" id="height" name="height" aria-busy="false"><br>
+									</td>
+								</tr>
+                                      
+								<tr>
+									<td> <label for="weight">Weight:</label><br>
+                                        <input type="text" id="weight" name="weight" aria-busy="false"><br>
+									</td>
+									<td><label for="educationalQualification">Educational Qualification:</label><br>
+                                        <input type="text" id="educationalQualification" name="educationalQualification" aria-busy="false"><br>
+									</td>
+									<td><label for="fatherName">Father Name:</label><br>
+                                        <input type="text" id="fatherName" name="fatherName" aria-busy="false"><br>
+									</td>
+									<td>  <label for="motherName">Mother Name:</label><br>
+                                        <input type="text" id="motherName" name="motherName" aria-busy="false"><br>
+                                </tr>
+
+								<tr>
+									<td>  <label for="anyDisease">Any Disease:</label><br>
+                                        <select name="anyDisease" id="anyDisease">
+											                    <option>-- Select --</option>
+                                            <option value="No">No</option>
+                                            <option value="Yes">Yes</option>
+
+                                        </select>
+                                
+										<td>  <label for="currentAddress">Current Address:</label> <br> 
+                                            <textarea id="currentAddress" name="currentAddress" aria-busy="false"></textarea></td>
+                                
+										<td>     <label for="permanentAddress">Permanent Address:</label><br>
+                                            <textarea id="permanentAddress" name="permanentAddress"  aria-busy="false"></textarea></td>
+                                
+										<td><label for="panNumber">Pan Number:</label><br>
+                                            <input type="text" id="panNumber" name="panNumber" aria-busy="false">
+									</tr>
+
+									<tr>
+										<td>     <label for="adharNumber">Aadhaar Number:</label><br>
+                                            <input type="number" id="adharNumber" name="adharNumber" maxlength="12"
+											aria-busy="false" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"></td>
+                                
+                                        <td> <label for="uanNumber">UAN Number:</label><br>
+                                            <input type="text" id="uanNumber" name="uanNumber" maxlength="12"
+											aria-busy="false" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"></td>
+                                
+										<td> <label for="esicNumber">ESIC Number:</label><br>
+                                            <input type="text" id="esicNumber" name="esicNumber" aria-busy="false"></td>
+                                
+										<td> <label for="bankName">Bank Name:</label><br>
+                                            <input type="text" id="bankName" name="bankName" aria-busy="false"></td>
+                                    </tr>   
+                                       <tr> <td><label for="linkedBankAccount">Bank Account Number:</label><br>
+                                        <input type="text" id="linkedBankAccount" name="linkedBankAccount" aria-busy="false"></td>
+                                
+										<td> <label for="ifscCode">IFSC Code:</label><br>
+                                            <input type="text" id="ifscCode" name="ifscCode" maxlength="11"
+											aria-busy="false" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"></td>
+                                
+										<td>  <label for="bankBranchAddress">Bank Branch & Address:</label><br>
+                                            <textarea id="bankBranchAddress" name="bankBranchAddress" aria-busy="false"></textarea></td>
+                                
+										<td> 
+                                            <label for="dependent1">Dependent 1 - Name:</label><br>
+                                            <input type="text" id="dependent1" name="dependent1"></td>
+                                </tr>
+								<tr>
+									<td>   <label for="relationship1">Relationship 1:</label><br>
+                                        <input type="text" id="relationship1" name="relationship1"></td>
+                                
+										<td> <label for="dependent2">Dependent 2 - Name:</label><br>
+                                            <input type="text" id="dependent2" name="dependent2"><br></td>
+                                
+										<td> <label for="relationship2">Relationship 2:</label><br>
+                                            <input type="text" id="relationship2" name="relationship2"><br></td>
+                                
+										<td>  <label for="dependent3">Dependent 3 - Name:</label><br>
+                                            <input type="text" id="dependent3" name="dependent3"><br></td>
+                                </tr>
+                                      <tr> <td><label for="relationship3">Relationship 3:</label><br>
+                                        <input type="text" id="relationship3" name="relationship3"><br></td>
+                                
+										<td> <label for="dependent4">Dependent 4 - Name:</label><br>
+                                            <input type="text" id="dependent4" name="dependent4"><br></td>
+                                
+										<td>   <label for="relationship4">Relationship 4:</label><br>
+                                            <input type="text" id="relationship4" name="relationship4"><br></td>
+                                
+										<td> <label for="dependent5">Dependent 5 - Name:</label><br>
+                                            <input type="text" id="dependent5" name="dependent5"><br></td>
+                                </tr>
+                                <tr>
+                                       <td>  <label for="relationship5">Relationship 5:</label><br>
+                                        <input type="text" id="relationship5" name="relationship5"><br></td>
+                                            <td>
+                                                <label for="rank">Rank:</label><br>
+                                               <input type="text" id="rank" name="rank"><br>
+                                            </td>
+                                            <!-- <td>
+                                                <label for="unit">Unit:</label><br>
+                                                 <input type="text" id="unit" name="unit"><br>
+                                            </td> 
+                                            <td>
+                                                <label for="customerAddress">Unit Address:</label>
+                                                    <textarea id="customerAddress" name="customerAddress" aria-busy="false"></textarea><br>
+                                            </td> -->
+                                          
+											                      <td>
+                                                <label for="rejectedStatus">Rejected:</label><br>
+                                               <select name="rejectedStatus" id="rejectedStatus">
+                                                <option value="">-- Select --</option>
+                                                    <option value="yes">Yes</option>
+                                                    <option value="no">No</option>
+                                               </select><br>
+                                            </td>
+												
+											
+                                             <td>
+                                                <label for="actsts">Active Status:</label><br>
+                                                <select name="actsts" id="actsts">
+													                        <option value="">-- Select --</option>
+                                                    <option value="Active">Active</option>
+                                                    <option value="Inactive">in Active</option>
+                                                   </select><br>
+                                            </td>
+                                           
+                                           
+                                        <br>
+                               
+								</tr>
+								<tr>
+								     <td>
+                    <label for="pno">Phone Number:</label><br>
+                    <input type="number" id="pno" name="pno"><br>
+                  </td>
+                  		<td> 
+                                            <label for="bldg">Blood Group:</label><br>
+                                            <select name="bldg" id="bldg">
+												<option value="Yes">-- Select --</option>
+
+                                                <option value="A+">A+</option>
+                                                 <option value="A-">A-</option>
+                                                  <option value="B+">B+</option>
+                                                 <option value="B-">B-</option>
+
+                                                  <option value="O+">O+</option>
+                                                 <option value="O-">O-</option>
+                                                 
+                                                 <option value="AB+">AB+</option>
+                                                 <option value="AB-">AB-</option>
+                                            </select><br>
+
+									<td>
+										<input class="sub" type="submit" value="Submit"></td>
+								</tr>
+                                    </form>
+								</table>
+							  </div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+		<button id="backToTop" title="Go to top">↑</button>
+
+		</div>
+	</div>
+    <script>
+    function calculateAge(age){
+    
+        const today = new Date();
+        console.log(age);
+                // const dobComponents = age.split('-');
+            const dobDate = new Date(age);
+            console.log(dobDate);
+    
+            // Extract year, month, and day from the input date
+            const dobYear = dobDate.getFullYear();
+            const dobMonth = dobDate.getMonth();
+            const dobDay = dobDate.getDate();
+            console.log('Today:', today);
+            console.log('DOB:', dobDay);
+            // Calculate age
+            let agee = today.getFullYear() - dobYear;
+            const monthDiff = today.getMonth() - dobMonth;
+    
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dobDay)) {
+                agee--;
+            }
+            console.log(agee);
+            return Number(agee);
+    }
+    
+    // AGE
+    document.getElementById('dob').addEventListener('blur', function () {
+        const dobValue = this.value;
+        console.log(dobValue);
+            const age = calculateAge(dobValue);
+            document.getElementById('age').value = age;
+            document.getElementById('rejectedStatus').value = "Yes";
+            if (age < 19 || age > 58) {
+                alert('Please enter a valid date of birth. Age must be between 19 and 58 years.');
+            }
+    });
+    
+    // // HEIGHT
+    // document.getElementById('height').addEventListener('change', function () {
+    //     const height = this.value;
+       
+    //         if (height < 5 || height > 7) {
+    //             alert('Height aria-busy="false" is below 7 feet and more than 5 feet');
+    //             document.getElementById("height").value = height;
+    //             document.getElementById('rejectedStatus').value = "Yes";
+
+    //         }
+    // });
+    
+    // // weight
+    // document.getElementById('anyDisease').addEventListener('change', function () {
+    //     const anyDisease = this.value;
+       
+    //                       document.getElementById("anyDisease").value = anyDisease;
+    
+            
+		// 	document.getElementById("rejectedStatus").value = "Yes";
+
+    // });
+    
+    // edu
+    // document.getElementById('educationalQualification').addEventListener('change', function () {
+    //     const educa = this.value;
+    //    console.log(educa)
+    //         if (educa > Number(12) || educa < Number(8)) {
+    //             alert('Educational Qualification aria-busy="false" is below Class 12 and more than Class 8');
+    //             document.getElementById("educationalQualification").value = educa;
+            
+    //         }
+    // });
+    
+    // document.getElementById('weight').addEventListener('change', function () {
+    //     const weight = this.value;
+       
+    //         if (weight < 50 || weight > 140) {
+    //             alert('Weight aria-busy="false" is below 140 Kgs and more than 50 Kgs');
+    //             document.getElementById("weight").value = weight;
+    //             document.getElementById('rejectedStatus').value = "Yes";
+
+    //         }
+    // });
+    // Function to handle form submission
+    
+        </script>
+	<!-- <script src="js/app.js"></script> -->
+<script>
+    // Function to handle form submission
+    document.getElementById('dataForm').addEventListener('submit', function(event) {
+      document.getElementById('dateOfRegistration').value = document.getElementById('dateOfRegistration').value + ".";
+      document.getElementById('dob').value = document.getElementById('dob').value + ".";
+      // Prevent the default form submission
+      event.preventDefault();
+      document.getElementById("page-loader").style.display = "block";
+      // showLoader();
+      // Submit the form asynchronously
+      var form = event.target;
+      var formData = new FormData(form);
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', form.action, true);
+      xhr.onload = function () {
+        document.getElementById("page-loader").style.display = "none";
+        if (xhr.status === 200) {
+          // Check if the response indicates success
+          if (xhr.responseText == 'Data') {
+            // Reload the page upon successful form submission
+             
+            alert("Staff Registered successfully");
+			window.location.reload();
+			
+          } else {
+            // Handle other responses if needed+++ 
+             
+			alert("Staff Registered successfully");
+
+          }
+        } else {
+          // Handle errors if needed
+           
+		  alert("Staff Registered successfully");
+
+        }
+      };
+      xhr.send(formData);
+    });
+  </script>
+	   <!-- <script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script> -->
+
+  <script>
+// Show button after scrolling down 200px
+window.onscroll = function() {
+  const btn = document.getElementById("backToTop");
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+};
+
+// Smooth scroll to top
+document.getElementById("backToTop").addEventListener("click", function(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script>
+</body>
+
+</html>

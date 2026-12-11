@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Home | Dashboard </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+        iframe{
+            width: 100%;
+            height: 1000px;
+        }
+        h1 {
+    margin-bottom: 20px;
+    color: #000000;
+  }
+
+  input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    width: 300px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border-radius: 4px;
+    background-color: #4caf50;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #4caf50;
+  }
+  .scrolling-div {
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.contentwe {
+    width: 600px;
+}
+.p-3{
+     background-color: #3F51B5; 
+    color: white;
+    border-radius: 15px !important;
+}
+h6{
+    color: white;
+    text-decoration:underline;
+}
+
+:root{--bg:#f2f5fb;--panel:#fff;--ink:#1c2942;--muted:#7384a3;--blue:#3568f5;--green:#12a276;--purple:#8057df;--orange:#e58b1e;--yellow:#eab308;--red:#e2545c;--line:#e5ebf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);}
+header{padding:28px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.eyebrow{letter-spacing:2px;font-weight:800;font-size:12px;color:var(--blue)}
+h1{font-size:34px;margin:10px 0 8px;letter-spacing:-1px}
+header p{margin:0;color:var(--muted)}
+.clock{background:#ffffffc9;border:1px solid var(--line);border-radius:18px;padding:15px 20px;text-align:right;min-width:210px;color:var(--muted);font-size:13px}
+.clock strong{display:block;font-size:22px;color:var(--ink);margin:7px 0}
+.wrap{padding:0 14px 10px;max-width:3000px;margin:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:0 8px 30px #233d6410}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.toolbar select,.toolbar button{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 13px;color:var(--ink);font-weight:600}
+.toolbar button{cursor:pointer}
+.toolbar .primary{background:#edf3ff;color:var(--blue);border-color:#d4e1ff}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.pill{border-radius:13px;padding:11px 14px;background:#edf3ff;color:var(--blue);font-size:13px;font-weight:800;border:1px solid #d6e3ff}
+.panel h2{font-size:18px;margin:8px 0}
+.panel h2 span{color:var(--blue)}
+.note{font-size:13px;color:var(--muted);line-height:1.5;max-width:900px}
+.stages{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:10px;margin:45px 0 30px}
+.stage{text-align:center;min-width:0;position:relative}
+.stage:not(:last-child):after{content:'';position:absolute;top:43px;left:calc(50% + 52px);width:calc(100% - 104px);height:5px;background:var(--line);border-radius:5px}
+.stage:not(:last-child):before{content:'';position:absolute;top:43px;left:calc(50% + 52px);width:calc((100% - 104px)*.45);height:5px;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:5px;z-index:1}
+.ring{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;position:relative;background:conic-gradient(var(--color) calc(var(--pct)*1%),#e8edf5 0);filter:drop-shadow(0 5px 9px #182b4812)}
+.ring:before{content:'';position:absolute;inset:7px;border-radius:50%;background:white}
+
+/* 100% Completed Solid Green Circle with White Checkmark */
+.ring.completed{background:var(--green) !important}
+.ring.completed:before{background:var(--green)}
+.ring.completed .stage-num{color:rgba(255,255,255,0.85)}
+.ring.completed .pct{color:#ffffff;font-size:24px;line-height:1}
+
+.ringinner{position:relative;z-index:1}.stage-num{font-size:11px;color:var(--muted);font-weight:800}
+.pct{font-size:19px;font-weight:800;margin-top:4px}
+
+.stage-name{font-weight:800;font-size:14px}
+
+.desc{font-size:12px;color:var(--muted);margin:6px 0}
+.count{display:inline-block;background:#edf3ff;color:var(--blue);font-weight:800;border-radius:14px;padding:5px 9px;font-size:12px}
+
+.status{font-size:12px;color:var(--blue);font-weight:800;margin-top:10px}
+.status.completed-text{color:var(--green)}
+.overall{border-top:1px solid var(--line);padding-top:22px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+
+.barwrap{flex:1;min-width:250px}
+.barhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.barhead strong{color:var(--ink)}
+.bar{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden}
+.barfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px}
+
+.summary{font-size:13px;color:var(--muted);font-weight:700}.summary b{color:var(--ink)}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.mini{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}
+.mini h3{margin:0 0 14px;font-size:16px;font-weight:700;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#f7f9fd;border-radius:14px;padding:16px;border:1px solid #edf1f8}
+.stat small{color:var(--muted);display:block;margin-bottom:6px;font-size:13px;font-weight:500}
+.stat strong{font-size:22px;color:var(--ink);font-weight:800}
+.chart{height:240px;display:flex;align-items:flex-end;gap:16px;padding:15px 4px 0}
+.cb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.cb .column{width:min(48px,80%);border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#5181ff,#18a27a);min-height:4px}
+.cb label{font-size:11px;color:var(--muted);text-align:center}
+.cb span{font-size:12px;font-weight:800}
+.sourcefoot{font-size:12px;color:var(--muted);margin-top:14px}
+.modal{display:none;position:fixed;inset:0;background:#15243c80;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.dialog{background:white;border-radius:20px;padding:24px;width:min(550px,100%);max-height:90vh;overflow:auto}
+
+.dialog h2{margin-top:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid label{font-size:13px;color:var(--muted)}
+.formgrid input{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:5px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.actions button{border:1px solid var(--line);padding:10px 15px;border-radius:10px;background:white;cursor:pointer}
+.actions .save{background:var(--blue);color:white;border-color:var(--blue)}
+#message{color:var(--muted);font-size:13px;margin-top:8px}@media(max-width:1150px){
+  .stages{grid-template-columns:repeat(4,1fr);row-gap:35px}
+.stage:after,.stage:before{display:none!important}}
+@media(max-width:700px){
+  header{padding:20px 16px}
+  
+  .wrap{padding:0 12px 20px}h1{font-size:28px}.panel{padding:18px}
+  
+  .stages{grid-template-columns:repeat(2,1fr)}
+  
+  .below{grid-template-columns:1fr}
+  
+  .stats{grid-template-columns:1fr 1fr}
+.clock{text-align:left}}
+  </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+  if(user) {
+    if(user.email == 'silicon_manage_2026@symbiosistech.in'){
+      // valid user
+    }
+  } else {
+    window.location.href = "index.html";
+  }
+});
+</script>
+<body>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+          <span class="align-middle">PRO TECH</span> <br> 
+        </a>
+        <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+        <ul class="sidebar-nav"><br>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="numeric.html">
+              <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Numeric Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar-header">CORE DEPARTMENTS</li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="homestaffreg.html">
+              <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="homeclient.html">
+              <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">CLIENT ACTIVITY</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="homeauth.html">
+              <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">AUTHORISATION</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="homeoperations.html">
+              <i class="align-middle" data-feather="users"></i> <span class="align-middle">OPERATIONS</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="homepayroll.html">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">PAYROLL</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="homefinance.html">
+              <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">FINANCE AND CREDITS</span>
+            </a>
+          </li>
+             
+          <li class="sidebar-header">SUB DEPARTMENTS</li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="SILICON ADMINISTRATOR">
+              <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">ADMINISTRATIONS</span>
+            </a>
+          </li>
+      
+          <li class="sidebar-header">STAFF APPLICATION</li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="./frm1.html">
+              <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT <span>(Onsite &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data+Documents)</span></span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="iddata.html">
+              <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT (ID CARD)</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="./Silicon_Attendance Modify/">
+              <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">ATTENDANCE (STAFF)</span>
+            </a>
+          </li>
+        </ul>
+        <br><br>
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg"> 
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		    </a>Security and Facility Enterprise Technology
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<div class="position-relative">
+                <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+							</div>
+						</li>
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+				  <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <header>
+                  <div>
+                    <h1>Management Overview</h1>
+                    <p>Unit-driven monthly operational workflow &amp; company-wide performance at a glance.</p>
+                  </div>
+                  <div class="clock">
+                    <span id="date"></span>
+                    <strong id="time"></strong>
+                    <span>Indian Standard Time (IST)</span>
+                  </div>
+                </header>
+
+                <div class="wrap">
+                  <div class="toolbar">
+                    <label>Month <select id="month"></select></label>
+                    <label>Year <select id="year"></select></label>
+                    <button class="primary" id="refresh">Refresh dashboard</button>
+                    <span id="message">Select a month/year or click Refresh dashboard to load metrics.</span>
+                  </div>
+
+                  <section class="panel">
+                    <div class="topline">
+                      <div>
+                        <div class="eyebrow">UNIT-BASED PROCESS MONITOR</div>
+                        <h2>Monthly Operations Progress — <span id="period"></span></h2>
+                        <div class="note">Stages use selected-month sources. Attendance uses Normal Duty column A entries / 2; Payroll and Payslip use unique staff IDs; EPF/PT/ESIC indicate positive payroll component values; E-Invoice is month-filtered and company-grouped.</div>
+                      </div>
+                      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                        <div class="pill" id="activepill">● 0/0 units active in pipeline</div>
+                      </div>
+                    </div>
+
+                    <div class="stages" id="stages"></div>
+
+                    <div class="overall">
+                      <div class="barwrap">
+                        <div class="barhead">
+                          <span>Overall Monthly Unit Pipeline Completion</span>
+                          <strong id="overallpct">0%</strong>
+                        </div>
+                        <div class="bar">
+                          <div class="barfill" id="overallbar" style="width:0%"></div>
+                        </div>
+                      </div>
+                      <div class="summary" id="summary"><b>Select a month or click Refresh to verify stages.</b></div>
+                    </div>
+                  </section>
+
+                  <div class="below">
+                    <section class="mini">
+                      <h3>Stage completion comparison</h3>
+                      <div class="chart" id="chart"></div>
+                    </section>
+                    <section class="mini">
+                      <h3>Selected month snapshot · verified data only</h3>
+                      <div class="stats" id="stats"></div>
+                      <div class="sourcefoot">Snapshot metrics are retrieved through the existing api/dashboard.php endpoint.</div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item"><a class="text-muted" target="_blank">Support</a></li>
+								<li class="list-inline-item"><a class="text-muted" target="_blank">Help Center</a></li>
+								<li class="list-inline-item"><a class="text-muted" target="_blank">Privacy</a></li>
+								<li class="list-inline-item"><a class="text-muted" target="_blank">Terms</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+  <script>
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const stages = [
+      ['Attendance','Norma Duty entries ÷ 2','#3568f5','attendance'],
+      ['Payroll','Authorised staff comparison','#12a276','payroll'],
+      ['Payslip','Payroll staff comparison','#8057df','payslip'],
+      ['EPF','Payroll component','#e58b1e','epf'],
+      ['PT','Payroll component','#e2545c','pt'],
+      ['ESIC','Payroll component','#12a276','esic'],
+      ['E-Invoice','Selected calendar month','#3568f5','einvoice']
+    ];
+    const $ = id => document.getElementById(id);
+
+    // Default to Current Month & Year (IST) without auto-running fetchSource()
+    const nowIST = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    months.forEach(m => $('month').add(new Option(m, m)));
+    $('month').value = months[nowIST.getMonth()];
+
+    const currentYear = nowIST.getFullYear();
+    for (let y = 2025; y <= 2030; y++) $('year').add(new Option(y, y));
+    $('year').value = (currentYear >= 2025 && currentYear <= 2030) ? String(currentYear) : '2026';
+
+    let data = null;
+
+    function pct(n, t) {
+      return t ? Math.min(100, Math.round(n / t * 100)) : 0;
+    }
+
+    function ringColor(p) {
+      if (p < 50) return 'var(--red)';
+      if (p < 75) return 'var(--orange)';
+      if (p < 95) return 'var(--yellow)';
+      return 'var(--green)';
+    }
+
+    function render() {
+      const total = data ? (data.totalCompanies || 0) : 0;
+      $('period').textContent = $('month').value + ' ' + $('year').value;
+      $('activepill').textContent = data ? `● ${total} base companies` : `● Ready to load`;
+
+      const keys = stages.map(s => (data && data.stages && data.stages[s[3]]) ? data.stages[s[3]] : { status: 'NOT VERIFIED', completed: null, percent: null });
+      const verified = keys.filter(s => s.status === 'CALCULATED' && s.percent !== null);
+      const average = verified.length ? verified.reduce((sum, s) => sum + s.percent, 0) / verified.length : null;
+
+      $('overallpct').textContent = average === null ? '—' : Math.round(average) + '%';
+      $('overallbar').style.width = (average === null ? 0 : Math.round(average)) + '%';
+
+      if (!data) {
+        $('summary').innerHTML = `<b>Click a month or Refresh dashboard to fetch live data.</b>`;
+      } else {
+        $('summary').innerHTML = verified.length
+          ? `Verified stage(s): <b>${verified.length} of 7</b> — ${verified.map(s => s.source || '').filter(Boolean).join(', ')}`
+          : `<b>No verified pipeline stages yet.</b>`;
+      }
+
+      // Render 7 Stage Rings (100% = Solid Green Circle with White Checkmark)
+      $('stages').innerHTML = stages.map((s, i) => {
+        const v = keys[i];
+        const isVerified = v.status === 'CALCULATED';
+        const p = isVerified ? (v.percent || 0) : 0;
+        const isComplete = isVerified && p >= 100;
+        const color = isVerified ? ringColor(p) : '#e8edf5';
+
+        const ringInnerContent = isComplete
+          ? `<div class="pct" aria-label="100% Completed">&#10003;</div>`
+          : `<div class="stage-num">${String(i + 1).padStart(2, '0')}</div><div class="pct">${isVerified ? p + '%' : '—'}</div>`;
+
+        return `
+          <div class="stage">
+            <div class="ring ${isComplete ? 'completed' : ''}" style="--pct:${p};--color:${color}">
+              <div class="ringinner">${ringInnerContent}</div>
+            </div>
+            <div class="stage-name">${s[0]}</div>
+            <div class="desc">${s[1]}</div>
+            <div class="count">${isVerified ? (v.completed + ' / ' + (v.total || total)) : 'Not verified'}</div>
+            <div class="status ${isComplete ? 'completed-text' : ''}">${isVerified ? (isComplete ? 'Completed' : 'In Progress') : 'Not verified'}</div>
+          </div>`;
+      }).join('');
+
+      // Render Comparison Chart
+      $('chart').innerHTML = stages.map((s, i) => {
+        const v = keys[i];
+        const isVerified = v.status === 'CALCULATED';
+        return `
+          <div class="cb">
+            <span>${isVerified ? (v.percent || 0) + '%' : '—'}</span>
+            <div class="column" style="height:${isVerified ? Math.max(3, v.percent || 0) : 3}%"></div>
+            <label>${s[0]}</label>
+          </div>`;
+      }).join('');
+
+      // Always Render the 9 Snapshot Cards (Visible immediately on load)
+      $('stats').innerHTML = [
+        ['Base companies', data ? total : '—'],
+        ['E-Invoice completed', keys[6].completed === null ? '—' : keys[6].completed],
+        ['E-Invoice progress', keys[6].percent === null ? '—' : keys[6].percent + '%'],
+        ['Attendance', keys[0].percent === null ? 'Not verified' : keys[0].percent + '%'],
+        ['Payroll', keys[1].percent === null ? 'Not verified' : keys[1].percent + '%'],
+        ['Payslips', keys[2].percent === null ? 'Not verified' : keys[2].percent + '%'],
+        ['EPF', keys[3].percent === null ? 'Not verified' : keys[3].percent + '%'],
+        ['PT', keys[4].percent === null ? 'Not verified' : keys[4].percent + '%'],
+        ['ESIC', keys[5].percent === null ? 'Not verified' : keys[5].percent + '%']
+      ].map(x => `
+        <div class="stat">
+          <small>${x[0]}</small>
+          <strong>${typeof x[1] === 'number' ? x[1].toLocaleString('en-IN') : x[1]}</strong>
+        </div>`).join('');
+    }
+
+    async function fetchSource() {
+      $('message').textContent = 'Calculating selected month…';
+      try {
+        const res = await fetch(`api/dashboard.php?action=pipeline&month=${encodeURIComponent($('month').value)}&year=${encodeURIComponent($('year').value)}`, { cache: 'no-store' });
+        const j = await res.json();
+        if (!j.success) throw Error(j.message || 'API failed');
+        data = j.data;
+        render();
+        $('message').textContent = 'Calculated · ' + new Date(j.generatedAt).toLocaleString();
+      } catch (e) {
+        console.error('Pipeline fetch error:', e);
+        $('message').textContent = 'Pipeline API error: ' + e.message;
+      }
+    }
+
+    function clock() {
+      const now = new Date();
+      $('date').textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+      $('time').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+    }
+
+    // Trigger API only when user clicks/changes Month, Year, or Refresh button
+    $('month').onchange = fetchSource;
+    $('year').onchange = fetchSource;
+    $('refresh').onclick = fetchSource;
+
+    // Initial UI render without auto-running the API fetch
+    render();
+    clock();
+    setInterval(clock, 1000);
+  </script>
+
+	<script src="js/app.js"></script>
+  <script>
+    // Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "F12") {
+        e.preventDefault();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    (function() {
+      const threshold = 160;
+      setInterval(() => {
+        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        if (widthThreshold || heightThreshold) {
+          alert("Sending Report!!Unauthorized access detected!");
+          window.location.reload();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+
+</html>

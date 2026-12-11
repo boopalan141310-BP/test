@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" >
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Import / Export</title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+		<style>
+	    
+	      button {
+    padding: 1px 6px;
+    /*border: none;*/
+    border-radius: 2px;
+    background-color: #007bff;
+    /*color: #fff;*/
+    cursor: pointer;
+  }
+  	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+	    	</style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+    	if(user.email == 'client_silicon@symbiosistech.in'){
+}
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+
+
+</script>
+<body>
+    	  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+            <span class="align-middle">PRO TECH</span> <br> 
+    <!--<span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span> -->
+       </a>                  <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt=" Logo" width="75%" height="20%">
+
+        
+
+		<ul class="sidebar-nav">
+			<li class="sidebar-header">
+				Registration
+			</li>
+
+	
+		
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="unit.html">
+	  <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Unit Registration</span>
+	</a>
+			</li>
+		
+
+			<li class="sidebar-item active">
+				<a class="sidebar-link" href="importc.html">
+	  <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Unit data Import/Export</span>
+	</a>
+			</li>
+
+			<li class="sidebar-header">
+				Records
+			</li>
+
+	
+
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="custdata.html">
+	  <i class="align-middle" data-feather="database"></i> <span class="align-middle">Unit Database</span>
+	</a>
+			</li>
+
+			
+
+		</ul>
+
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>       Security and Facility Enterprise Technology 
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align"> 
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="./index.html" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+                                        						   <a href="./homeclient.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                    <button style="background-color: #fff;" onclick="signOutca()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+								</div>
+							<!-- </a> -->
+							
+						</li>
+						
+		
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content">
+				<div class="container-fluid p-0">
+
+					<h1 class="h3 mb-3">IMPORT / EXPORT Unit Data </h1>
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card">
+								
+								<div class="card-body col-md-12">
+                                    <label for="excelInput">Choose this option when you want to UPLOAD YOUR DATA TO DATABASE</label> &nbsp;&nbsp;<a href="./FORMAT_UNITDATABASE.xlsx" style="font-weight:bolder;">Click here For Sample Format</a><br><br><br>
+                                                            <p style="color: red; font-weight: bolder; font-size: larger;"> NOTE : <br>1. REMOVE THE HEADER (1st Row i.e, Headings) IN EXCEL FILE BEFORE UPLOADING <br> 2.ADD A FULL STOP AFTER EVERY ENTRY OF DATE FOR <span style="color: darkblue;">Eg : 18/06/2025.</span></p> <br>
+<br>
+
+                                    <input type="file" id="excelInput" accept=".xlsx">
+                                    <button onclick="handleFile()" style="color: #fff;">Import </button> 
+                                  <br><br><br>Download the existing Unit Database <br>
+                                    <!-- <button onclick="download()" style="color: #fff;">Export</button> -->
+            <a class="button" style="color: #ffffff; padding: 20px; background-color: #007bff; font-weight: bold;" href="https://symbiosistech.in/SILICON/UNIT/unitexport.php">↓ Download Unit Data as Excel</a> <br><br><br>
+
+                                  
+
+							  </div>
+							  
+  <script>
+    function handleFile() {
+        document.getElementById('page-loader').style.display = 'block';
+      const fileInput = document.getElementById('excelInput');
+      const file = fileInput.files[0];
+      
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const sheetName = workbook.SheetNames[0];
+          const sheet = workbook.Sheets[sheetName];
+          const csv = XLSX.utils.sheet_to_csv(sheet);
+          upload(csv);
+
+        };
+        reader.readAsArrayBuffer(file);
+        document.getElementById('page-loader').style.display = 'none';
+      } else {
+        alert('Please select a file.');
+        document.getElementById('page-loader').style.display = 'none';
+      }
+    }
+
+    function download() {
+      // Replace 'YOUR_SPREADSHEET_ID' with the ID of your Google Spreadsheet
+      var spreadsheetId = '1ucsDufsVr7NKaBhLNQ1qcMT1Z5sfMmaL0_tfUPbK-7Y';
+
+      // Construct the URL to download the spreadsheet as an Excel file
+      var downloadUrl = 'https://docs.google.com/spreadsheets/d/' + spreadsheetId + '/export?format=xlsx';
+
+      // Create a link element to trigger the download
+      var link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'UNITDATABASE.xlsx';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+
+  <!-- Include the XLSX library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.16.9/xlsx.full.min.js"></script>
+
+  <!-- Include Google Apps Script code -->
+  <script>
+    function upload(csv) {
+        
+      const url = 'https://symbiosistech.in/SILICON/UNIT/unitimport.php';
+      const formData = new FormData();
+      formData.append('csv', csv);
+      
+      fetch(url, {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => {
+        if (response.ok) {
+          alert('Unit Data uploaded successfully!');
+          document.getElementById('page-loader').style.display = 'none';
+        } else {
+          alert('Error uploading data.');
+          document.getElementById('page-loader').style.display = 'none';
+        }
+      })
+      .catch(error => {
+        alert('Error: ' + error);
+        document.getElementById('page-loader').style.display = 'none';
+      });
+    }
+  </script> 
+
+  <script>
+
+  </script>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+   
+	<script src="js/app.js"></script>
+	 <script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script>
+
+</body>
+
+</html>

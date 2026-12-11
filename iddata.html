@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+	<title>Staff Document Upload </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+      
+        	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+    
+
+  input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    width: 300px;
+  }
+
+  button {
+    padding: 10px 20px;
+    /*border: none;*/
+    border-radius: 4px;
+    background-color: #4caf50;
+    /*color: #fff;*/
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #4caf50;
+  }
+  .scrolling-div {
+    width: 100%; /* Set width of the scrolling container */
+    height: 100%; /* Set height of the scrolling container */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent content from wrapping */
+}
+
+.contentwe {
+    width: 600px; /* Set width of the content */
+}
+.p-3{
+     background-color: #3F51B5; 
+    color: white;
+    border-radius: 15px !important;
+}
+h6{
+    color: white;
+    text-decoration:underline;
+}
+    body {
+      background: #f0f4f8;
+      color: #333;
+
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: white;
+      border-radius: 0 0 15px 15px;
+      flex-wrap: wrap;
+    
+    }
+
+    header div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #007bff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    header button:hover {
+      background: #e6f0ff;
+      transform: translateY(-2px);
+    }
+
+    /* Form Container */
+    form {
+      max-width: 900px;
+      margin: 25px auto;
+      background: linear-gradient(145deg, #ffffff, #e6f0ff);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #004aad;
+    }
+
+    /* Table Styling */
+    table.salary-slip {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .salary-slip td {
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    .header {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ff6f61;
+    }
+
+    .header small {
+      font-weight: 400;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 5px;
+      color: #555;
+    }
+
+    .sub-header {
+      background: linear-gradient(135deg, #6176ff, #3c4fff);
+      color: white;
+      text-align: center;
+      font-weight: 600;
+      padding: 8px 0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #0066ff;
+      padding: 6px 0;
+      border-bottom: 2px solid #ddd;
+      margin-top: 15px;
+      display: block;
+    }
+
+    /* Label and Input Styling */
+    label {
+      font-weight: 600;
+      color: #004aad;
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    input[type="file"], input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    input[type="file"]:focus, input[type="text"]:focus {
+      border-color: #0066ff;
+      box-shadow: 0 0 6px rgba(0,102,255,0.4);
+      background: #f0f8ff;
+      outline: none;
+    }
+
+    /* Submit Button */
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px 0;
+      background: linear-gradient(135deg, #08bd3b, #12ab19);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(135deg, #3c90ff, #618eff);
+      transform: translateY(-2px);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    /* Responsive Layout for Tablets and Phones */
+    @media (max-width: 768px) {
+      form {
+        padding: 15px;
+      }
+
+      table.salary-slip {
+        display: block;
+      }
+
+      .salary-slip tr {
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 10px;
+      }
+
+      .salary-slip td {
+        width: 100%;
+        padding: 8px 0;
+      }
+
+      .header, .sub-header {
+        border-radius: 8px;
+      }
+
+      label {
+        font-size: 0.9rem;
+      }
+
+      input[type="file"], input[type="text"] {
+        font-size: 0.9rem;
+      }
+
+      button[type="submit"] {
+        font-size: 1rem;
+      }
+    }
+  :root { --brand-blue: #1e90ff; } /* change this to match your form */
+  .loader-overlay{
+    position: absolute; /* place relative to form container (which should be position:relative) */
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.6);
+    z-index: 50;
+  }
+  .spinner{
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 5px solid rgba(0,0,0,0.08);
+    border-top-color: var(--brand-blue);
+    animation: spin 0.85s linear infinite;
+    box-shadow: 0 2px 6px rgba(30,144,255,0.12);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  </style>
+
+
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'silicon_manage_2026@symbiosistech.in'){
+	// alert('u good');
+   }
+ 
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+     <!-- <span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span>   -->
+       </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+    
+
+		
+       
+
+    <ul class="sidebar-nav"><br>
+      <li class="sidebar-item">
+              <a class="sidebar-link" href="numeric.html">
+                <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Numeric Dashboard</span>
+              </a>
+            </li>
+            <li class="sidebar-header">
+  CORE DEPARTMENTS					</li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homestaffreg.html">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homeclient.html">
+                <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">CLIENT ACTIVITY</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homeauth.html">
+                <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">AUTHORISATION</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homeoperations.html">
+                <i class="align-middle" data-feather="users"></i> <span class="align-middle">OPERATIONS</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homepayroll.html">
+                <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">PAYROLL</span>
+              </a>
+            </li>
+
+            
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="homefinance.html">
+                <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">FINANCE AND CREDITS</span>
+              </a>
+            </li>
+             
+      
+            <li class="sidebar-header">
+  SUB DEPARTMENTS					</li>
+
+   <li class="sidebar-item">
+              <a class="sidebar-link" href="SILICON ADMINISTRATOR">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">ADMINISTRATIONS</span>
+              </a>
+            </li>
+            <!-- <li class="sidebar-item">
+              <a class="sidebar-link" href="fleettracking.html">
+                <i class="align-middle" data-feather="map-pin"></i> <span class="align-middle">FLEET TRACKING</span>
+              </a>
+            </li> -->
+
+           
+
+           
+      
+            <li class="sidebar-header">
+  STAFF APPLICATION					</li>
+
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./frm1.html">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT <span  >(Onsite &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data+Documents)</span></span>
+</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item active">
+              <a class="sidebar-link" href="./iddata.html">
+                <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">RECRUITMENT (ID CARD)</span>
+              </a>
+            </li>
+
+ <li class="sidebar-item">
+              <a class="sidebar-link" href="./Silicon_Attendance Modify/">
+                <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">ATTENDANCE (STAFF)</span>
+              </a>
+            </li>
+          </ul>
+<br>
+<br>
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg"> 
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+                    <a href="./home.html"> <button style="background-color: #fff; color: #000; padding: 10px 20px;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+                  <!-- <i class="align-middle" data-feather="log-out"></i> -->
+								</div>
+  							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+				<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+  
+  <div class="loader-overlay" role="status" style="display: none;" aria-live="polite" id="loader" aria-label="Loading">
+  <div class="spinner"></div>
+</div>
+
+
+
+  <!-- <header>
+    <div style="font-weight:bold; font-size:1.2rem;">Silicon Facilities Services Pvt. Ltd.</div>
+    <div>
+      <a href="./index.html">      <button>LOGOUT</button>
+</a>
+      
+    </div>
+  </header> -->
+  <br>
+
+  <h2>Staff Id Form</h2>
+
+  <form id="uploadForm">
+    <table class="salary-slip">
+
+         <tr>
+        <td colspan="9" class="header">
+          Silicon Facilities Services Pvt. Ltd.<br>
+          <small>57, Green Garden Layout Manipal county Road
+Singasandra Bengaluru,560068</td>
+      </tr>
+
+      <tr><td colspan="9" class="sub-header">ID CARD DATA</td></tr>
+      <tr><td colspan="9" class="section-title">ON GROUND STAFF</td></tr>
+     
+   <tr>
+
+        <td>
+          
+
+           
+<select id="unitname" name="unitname" style="width: 100%;" required>
+  <option value="">Select Company</option>
+<option value="Raju - Supervisor Incharge">Raju - Supervisor Incharge</option>
+<option value="Subramanian - NH Bommasandra">Subramanian - NH Bommasandra</option>
+<option value="Gayathri - NH Bommasandra">Gayathri - NH Bommasandra</option>
+<option value="Amrin - MSMC">Amrin - MSMC</option>
+<option value="Badri - CV Hospital">Badri - CV Hospital</option>
+<option value="Arun - NH Bommasandra Ortho">Arun - NH Bommasandra Ortho</option>
+<option value="Sashi - Manjusree Bommasandra">Sashi - Manjusree Bommasandra</option>
+<option value="Ravish - NTS">Ravish - NTS</option>
+<option value="Lakshmikanth - NTS">Lakshmikanth - NTS</option>
+<option value="Arun - NTS">Arun - NTS</option>
+<option value="Rakesh - HSR Layout">Rakesh - HSR Layout</option>
+<option value="Rajashekhar - AMPANEL Electronic City">Rajashekhar - AMPANEL Electronic City</option>
+<option value="Maresha - IBAB Electronic City">Maresha - IBAB Electronic City</option>
+<option value="Millan - NH Clinic Electronic City">Millan - NH Clinic Electronic City</option>
+<option value="Pavithra - NH Corp Office">Pavithra - NH Corp Office</option>
+<option value="Madhav - NH HSR Layout Clinic">Madhav - NH HSR Layout Clinic</option>
+<option value="Bhadrinath - NH SDC HSR Layout">Bhadrinath - NH SDC HSR Layout</option>
+<option value="Ganesh - NH Hostel HSR">Ganesh - NH Hostel HSR</option>
+<option value="Chayan Malkar - NH Clinic Marathahalli">Chayan Malkar - NH Clinic Marathahalli</option>
+<option value="Ramakanth - NH Clinic Agra">Ramakanth - NH Clinic Agra</option>
+<option value="Nagaraja - Kanakapura NH Clinic">Nagaraja - Kanakapura NH Clinic</option>
+<option value="Uday Karan - Tommy Hilfiger MG Road">Uday Karan - Tommy Hilfiger MG Road</option>
+<option value="Rashid - Tommy Hilfiger MG Road">Rashid - Tommy Hilfiger MG Road</option>
+<option value="Johnson Veena E - Tommy Hilfiger MG Road">Johnson Veena E - Tommy Hilfiger MG Road</option>
+<option value="Naveen - Manjusree Corp Office">Naveen - Manjusree Corp Office</option>
+<option value="Prashanth - Sunday Matters Mahadevapura">Prashanth - Sunday Matters Mahadevapura</option>
+
+<option value="NH Clinic Jayanagar">NH Clinic Jayanagar</option>
+<option value="NH Clinic Bannerghatta">NH Clinic Bannerghatta</option>
+<option value="NH Clinic JP Nagar">NH Clinic JP Nagar</option>
+<option value="NH Clinic Singasandra">NH Clinic Singasandra</option>
+<option value="Persol Kelly - Indira Nagar">Persol Kelly - Indira Nagar</option>
+
+<option value="Dayananda - NH Kolakar">Dayananda - NH Kolakar</option>
+<option value="Royal Oak - Banasawadi Ring Road">Royal Oak - Banasawadi Ring Road</option>
+<option value="ARU - MG Road">ARU - MG Road</option>
+<option value="Methudus - MG Road">Methudus - MG Road</option>
+
+<option value="Eswar Babu - Qualitrix Doddanakundi">Eswar Babu - Qualitrix Doddanakundi</option>
+<option value="Shakthi - Somfy MG Road">Shakthi - Somfy MG Road</option>
+<option value="Veena - MG Road">Veena - MG Road</option>
+
+<option value="Govinda - NH Shimoga">Govinda - NH Shimoga</option>
+<option value="NH Davanagere">NH Davanagere</option>
+
+</select>
+
+<!-- 3️⃣ Activate Select2 -->
+<script>
+  $(document).ready(function() {
+    $('#unitname').select2({
+      placeholder: "Search or select Incharge Name",
+      allowClear: true
+    });
+  });
+</script>
+
+      </tr>
+          <tr>
+        <td><label>ID Number</label><input type="text" id="idNo" name="idNo" required></td>
+      </tr>
+      <tr>
+        <td><label>Name</label><input type="text" id="name" name="name" required></td>
+      </tr>
+      <tr>
+        <td><label>Designation</label><input type="text" id="desgn" name="desgn" required></td>
+      </tr>
+      <tr>
+        <!-- <td><label>Date Of Issue</label><input type="text" id="idNo" name="idNo" required></td>
+      </tr>
+       <tr>
+        <td><label>Validupto</label><input type="text" id="idNo" name="idNo" required></td>
+      </tr> -->
+       <tr>
+        <td><label>Blood Group</label>
+<select id="bldg" name="bldg" style="width: 100%;" required>
+  <option value="">Select Blood Group</option>
+  <option value="A+">A+</option>
+  <option value="A-">A-</option>
+  <option value="B+">B+</option>
+  <option value="B-">B-</option>
+  <option value="O+">O+</option>
+  <option value="O-">O-</option>
+  <option value="AB+">AB+</option>
+  <option value="AB-">AB-</option>
+
+        </select></td>
+      </tr>
+
+      <tr>
+        <td><label>Person Photo</label><input type="file" id="photo" name="photo"></td>
+        
+      </tr>
+       <tr>
+        <td><label>Date Of Joining</label><input type="date" id="doj" name="doj" required></td>
+      </tr>
+
+    </table>
+
+    <button type="submit">Submit</button>
+  </form>
+  
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+                 
+                 </div>
+                 </main>
+                 
+               
+                  
+        
+        
+        
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+document.getElementById("loader").style="block";
+      const unitname = document.getElementById("unitname").value;
+      const idNo = document.getElementById("idNo").value;
+      const name = document.getElementById("name").value;
+      const desgn = document.getElementById("desgn").value;
+      const bldg = document.getElementById("bldg").value;
+            const doj = document.getElementById("doj").value;
+
+
+      const fields = ["photo"];
+      const filesArr = [];
+
+      for (let field of fields) {
+        const fileInput = document.getElementById(field);
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          const content = await toBase64(file);
+          filesArr.push({
+            field: field,
+            name: file.name,
+            type: file.type,
+            content: content.split(",")[1]
+          });
+        }
+      }
+
+      fetch("https://script.google.com/macros/s/AKfycbwJ3C_CZkU-_UgCE3R9NjOP_LtoO52jO1RNsc3SOen8XKQIAYnvhxL-_Zv9DULlKGjd/exec", {
+        method: "POST",
+        body: new URLSearchParams({
+          idNo: idNo,
+          name:name,
+          desgn:desgn,
+          bldg:bldg,
+          unitname:unitname,
+          doj:doj,
+          files: JSON.stringify(filesArr)
+        })
+      })
+      .then(res => res.json())
+      .then(data => alert("Upload Success!"))
+      .catch(err => alert("Error: " + err))
+       .finally(() => {
+    document.getElementById("loader").style.display = "none"; // hide loader always
+  });
+
+    });
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+      });
+    }
+  </script>
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

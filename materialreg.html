@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./logo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Material Registration</title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+
+      
+		.scrolling-div {
+    width: 100%; /* Set width of the scrolling container */
+    height: 100%; /* Set height of the scrolling container */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent content from wrapping */
+
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 20px;
+    }
+    /* table {
+      width: 100%;
+    }
+    table td, table th {
+      padding: 5px;
+      border: 1px solid #000;
+      font-size: 12px;
+      text-align: center;
+    } */
+.contentwe {
+    width: 600px; /* Set width of the content */
+}
+        button {
+    padding: 10px 20px;
+    /*border: none;*/
+    border-radius: 4px;
+    background-color: #4caf50;
+    /*color: #fff;*/
+    cursor: pointer;
+	color: white;
+	
+  }
+
+  button:hover {
+    background-color: #4caf50;
+  }
+
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+thead{
+	position: sticky;
+}
+
+.container {
+            max-width: 3285px;
+            margin: auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 1;
+            overflow: visible !important;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-top: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9.5px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13.5px;
+            outline: none;
+            background-color: #f8fafc;
+            transition: all 0.2s ease-in-out;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #0D6EFD;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 55px;
+        }
+
+        .uppercase-input {
+            text-transform: uppercase;
+        }
+
+        /* Dynamic Table & Overflow Fixes */
+        .table-responsive {
+            width: 100%;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: visible !important;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .product-table th {
+            background-color: #1A3A5C;
+            color: #f8fafc;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 10px;
+            border: 1px solid #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-table tr {
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-table tr:hover,
+        .product-table tr:focus-within {
+            z-index: 9999;
+        }
+
+        .product-table td {
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+            background-color: #ffffff;
+            position: relative;
+            overflow: visible !important;
+        }
+
+        /* Autocomplete Dropdown & Validation Styling */
+        .hsn-container, .uom-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .hsn-dropdown, .uom-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            min-width: 200px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            max-height: 175px; 
+            overflow-y: auto;
+            z-index: 999999 !important;
+            display: none;
+            margin-top: 4px;
+        }
+
+        .hsn-dropdown {
+            min-width: 350px;
+            max-height: 220px;
+        }
+
+        .hsn-dropdown-item, .uom-dropdown-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .hsn-dropdown-item:last-child, .uom-dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .hsn-dropdown-item:hover, .uom-dropdown-item:hover {
+            background-color: #f1f5f9;
+            color: #2563eb;
+        }
+
+        .hsn-dropdown-item.invalid-message, .uom-dropdown-item.invalid-message {
+            color: #ef4444;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: default;
+            background-color: #fef2f2;
+        }
+
+        .hsn-item-code {
+            font-weight: 700;
+            font-size: 13px;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+
+        .hsn-item-name {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+
+        /* Invalid HSN Field Styling */
+        .is-invalid-hsn {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+
+        .hsn-error-text {
+            color: #ef4444;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .auto-filled-highlight {
+            animation: highlight 1.2s ease-out;
+        }
+
+        @keyframes highlight {
+            0% { background-color: #fef08a; }
+            100% { background-color: #ffffff; }
+        }
+
+        /* Buttons */
+        .button-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-add-row { background: #198754; color: white; margin-bottom: 12px; }
+        .btn-add-row:hover { background: #198754; }
+
+        .btn-save { background: #2563eb; color: white; }
+        .btn-save:hover { background: #1d4ed8; }
+
+        .btn-reset { background: #e2e8f0; color: #334155; }
+        .btn-reset:hover { background: #cbd5e1; }
+
+        .btn-copy { background: #334155; color: white; }
+        .btn-copy:hover { background: #1e293b; }
+
+        .btn-download { background: #198754; color: white; }
+        .btn-download:hover { background: #198754; }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+        .btn-delete:hover { background: #dc2626; }
+
+        .required { color: #dc2626; }
+
+        /* JSON Output Container */
+        #jsonCard {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .json-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .json-header h3 {
+            font-size: 16px;
+            color: #38bdf8;
+            font-family: monospace;
+        }
+
+        pre {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-height: 500px;
+            /* font-family: "Courier New", Courier, monospace;
+			 */
+            font-size: 13px;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'finance_sgpl@symbiosistech.in'){
+	// alert('u good');
+   }
+  
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+	  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+      <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span>
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     	<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="invctc.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="displayctc.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+               <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li id="activehere" class="sidebar-item active">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">  
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li class="sidebar-item">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="unitregistration.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+     
+
+		</ul>
+	
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+
+                                          						   <a href="./homefinance.html"> <button style="background-color: #fff; color: #000; border: 2px solid black;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                  <button style="background-color: #fff; color: black; border: 2px solid black;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+			
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card">
+			
+
+<!-- <h1 class="form-title">Material Registration Form</h1> -->
+
+<div class="card-body">
+    <h2>Material Registration</h2>
+
+    <div class="container">
+
+        <form id="materialRegistrationForm">
+
+            <!-- =====================================================
+                 SECTION 1: UNIT INFORMATION
+            ====================================================== -->
+            <h2 class="section-title">1. Unit Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="unitId">
+                        Unit ID <span class="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="unitId"
+                        placeholder="e.g. UNIT-101"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="unitName">
+                        Unit Name <span class="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="unitName"
+                        placeholder="e.g. ABC Industries Ltd"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="gstin">
+                        GSTIN <span class="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="gstin"
+                        class="uppercase-input"
+                        placeholder="e.g. 27AAAAA0000A1Z5"
+                        maxlength="15"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="panNumber">
+                        PAN Number <span class="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="panNumber"
+                        class="uppercase-input"
+                        placeholder="e.g. ABCDE1234F"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="unitAddress">
+                        Unit Address <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="unitAddress"
+                        placeholder="e.g. Plot No. 42, Industrial Area, Sector 5"
+                        required
+                    ></textarea>
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 SECTION 2: MATERIAL ITEMS
+            ====================================================== -->
+
+            <h2 class="section-title">2. Material Items List</h2>
+
+            <button
+                type="button"
+                class="btn-add-row"
+                id="addRowBtn"
+            >
+                + Add Product Row
+            </button>
+
+            <div class="table-responsive">
+
+                <table class="product-table">
+
+                    <thead>
+                        <tr>
+
+                            <th style="width: 10%;">
+                                Product Code
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 14%;">
+                                HSN / SAC
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 18%;">
+                                Product Description
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 12%;">
+                                UOM
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 8%;">
+                                Quantity
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 10%;">
+                                Rate (₹)
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 8%;">
+                                Discount (₹)
+                            </th>
+
+                            <th style="width: 7%;">
+                                GST %
+                                <span class="required">*</span>
+                            </th>
+
+                            <th style="width: 7%;">
+                                Cess %
+                            </th>
+
+                            <th style="width: 6%;">
+                                Action
+                            </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- =====================================================
+                 SUMMARY
+            ====================================================== -->
+
+            <div class="material-summary" id="materialSummary">
+
+                <div>
+                    <span>Total Gross Amount</span>
+                    <strong id="summaryGross">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Discount</span>
+                    <strong id="summaryDiscount">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Taxable Value</span>
+                    <strong id="summaryTaxable">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total CGST</span>
+                    <strong id="summaryCgst">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total SGST</span>
+                    <strong id="summarySgst">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Cess</span>
+                    <strong id="summaryCess">₹0.00</strong>
+                </div>
+
+                <div class="grand-total">
+                    <span>Grand Total</span>
+                    <strong id="summaryGrandTotal">₹0.00</strong>
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 BUTTONS
+            ====================================================== -->
+
+            <div class="button-section">
+
+                <button
+                    type="button"
+                    class="btn-reset"
+                    id="resetButton"
+                >
+                    Reset Form
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-save"
+                    id="saveButton"
+                >
+                    Save 
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- =====================================================
+             GENERATED JSON
+        ====================================================== -->
+
+        <div id="jsonCard">
+
+            <div class="json-header">
+
+                <h3>MATERIAL_PAYLOAD.json</h3>
+
+                <div style="display:flex;gap:10px;">
+
+                    <button
+                        type="button"
+                        class="btn-copy"
+                        id="copyJsonBtn"
+                    >
+                        Copy JSON
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-download"
+                        id="downloadJsonBtn"
+                    >
+                        Download .json
+                    </button>
+
+                </div>
+
+            </div>
+
+            <pre><code id="jsonCode"></code></pre>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- HSN DATABASE -->
+<script src="hsn.js"></script>
+
+
+<script>
+
+/* ================================================================
+   UOM MASTER
+================================================================ */
+
+const uomOptions = [
+
+    { code: "BAG", label: "BAG - BAGS" },
+    { code: "BAL", label: "BAL - BALE" },
+    { code: "BDL", label: "BDL - BUNDLES" },
+    { code: "BKL", label: "BKL - BUCKLES" },
+    { code: "BOU", label: "BOU - BILLION OF UNITS" },
+    { code: "BOX", label: "BOX - BOX" },
+    { code: "BTL", label: "BTL - BOTTLES" },
+    { code: "BUN", label: "BUN - BUNCHES" },
+    { code: "CAN", label: "CAN - CANS" },
+    { code: "CBM", label: "CBM - CUBIC METERS" },
+    { code: "CCM", label: "CCM - CUBIC CENTIMETERS" },
+    { code: "CMS", label: "CMS - CENTIMETERS" },
+    { code: "CTN", label: "CTN - CARTONS" },
+    { code: "DAY", label: "DAY - DAYS" },
+    { code: "DOZ", label: "DOZ - DOZENS" },
+    { code: "DRM", label: "DRM - DRUMS" },
+    { code: "FTS", label: "FTS - FEET" },
+    { code: "GMS", label: "GMS - GRAMMES" },
+    { code: "GGK", label: "GGK - GREAT GROSS" },
+    { code: "GRS", label: "GRS - GROSS" },
+    { code: "HRS", label: "HRS - HOURS" },
+    { code: "INC", label: "INC - INCHES" },
+    { code: "JOB", label: "JOB - JOBS" },
+    { code: "KGS", label: "KGS - KILOGRAMS" },
+    { code: "KLR", label: "KLR - KILOLITRES" },
+    { code: "KME", label: "KME - KILOMETRE" },
+    { code: "LTR", label: "LTR - LITRES" },
+    { code: "MLS", label: "MLS - MILLILITRES" },
+    { code: "MLT", label: "MLT - MILLILITRES" },
+    { code: "MTR", label: "MTR - METERS" },
+    { code: "MTH", label: "MTH - MONTHS" },
+    { code: "MTS", label: "MTS - METRIC TON" },
+    { code: "NOS", label: "NOS - NUMBERS" },
+    { code: "PAC", label: "PAC - PACKS" },
+    { code: "PCS", label: "PCS - PIECES" },
+    { code: "PKT", label: "PKT - PACKETS" },
+    { code: "PRS", label: "PRS - PAIRS" },
+    { code: "QTL", label: "QTL - QUINTAL" },
+    { code: "ROL", label: "ROL - ROLLS" },
+    { code: "SET", label: "SET - SETS" },
+    { code: "SQF", label: "SQF - SQUARE FEET" },
+    { code: "SQM", label: "SQM - SQUARE METERS" },
+    { code: "SQY", label: "SQY - SQUARE YARDS" },
+    { code: "TBS", label: "TBS - TABLETS" },
+    { code: "TGM", label: "TGM - TEN GROSS" },
+    { code: "THD", label: "THD - THOUSANDS" },
+    { code: "TON", label: "TON - TONNES" },
+    { code: "TUB", label: "TUB - TUBES" },
+    { code: "UGS", label: "UGS - US GALLONS" },
+    { code: "UNT", label: "UNT - UNITS" },
+    { code: "YDS", label: "YDS - YARDS" },
+    { code: "OTH", label: "OTH - OTHERS" }
+
+];
+
+
+/* ================================================================
+   DOM
+================================================================ */
+
+const tableBody =
+    document.getElementById("productTableBody");
+
+const addRowBtn =
+    document.getElementById("addRowBtn");
+
+const form =
+    document.getElementById("materialRegistrationForm");
+
+const resetButton =
+    document.getElementById("resetButton");
+
+
+let currentGeneratedJson = "";
+
+
+/* ================================================================
+   NUMBER HELPER
+================================================================ */
+
+function numberValue(value) {
+
+    const n = parseFloat(value);
+
+    return Number.isFinite(n) ? n : 0;
+
+}
+
+
+function money(value) {
+
+    return Number(numberValue(value).toFixed(2));
+
+}
+
+
+/* ================================================================
+   ADD PRODUCT ROW
+================================================================ */
+
+function addProductRow() {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+
+        <td>
+            <input
+                type="text"
+                class="productCode"
+                placeholder="P-101"
+                required
+            >
+        </td>
+
+        <td>
+
+            <div class="hsn-container">
+
+                <input
+                    type="text"
+                    class="hsnCode"
+                    placeholder="Search HSN/SAC..."
+                    autocomplete="off"
+                    required
+                >
+
+                <div class="hsn-dropdown"></div>
+
+                <div
+                    class="hsn-error-text"
+                    style="display:none;"
+                >
+                    Invalid HSN Code
+                </div>
+
+            </div>
+
+        </td>
+
+
+        <td>
+
+            <input
+                type="text"
+                class="productDescription"
+                placeholder="Description"
+                required
+            >
+
+        </td>
+
+
+        <td>
+
+            <div class="uom-container">
+
+                <input
+                    type="text"
+                    class="unitOfMeasureInput"
+                    placeholder="Type / Select UOM"
+                    autocomplete="off"
+                    required
+                >
+
+                <input
+                    type="hidden"
+                    class="unitOfMeasureValue"
+                    required
+                >
+
+                <div class="uom-dropdown"></div>
+
+            </div>
+
+        </td>
+
+
+        <td>
+
+            <input
+                type="number"
+                class="quantity"
+                placeholder="0"
+                min="0.0001"
+                step="0.0001"
+                value="1"
+                required
+            >
+
+        </td>
+
+
+        <td>
+
+            <input
+                type="number"
+                class="rate"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </td>
+
+
+        <td>
+
+            <input
+                type="number"
+                class="discount"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                value="0"
+            >
+
+        </td>
+
+
+        <td>
+
+            <select
+                class="gstPercentage"
+                required
+            >
+
+                <option value="">
+                    GST %
+                </option>
+
+                <option value="0">0%</option>
+                <option value="0.1">0.1%</option>
+                <option value="0.25">0.25%</option>
+                <option value="1.5">1.5%</option>
+                <option value="3">3%</option>
+                <option value="5">5%</option>
+                <option value="6">6%</option>
+                <option value="7.5">7.5%</option>
+                <option value="12">12%</option>
+                <option value="18">18%</option>
+                <option value="28">28%</option>
+                <option value="40">40%</option>
+
+            </select>
+
+        </td>
+
+
+        <td>
+
+            <input
+                type="number"
+                class="cessPercentage"
+                value="0"
+                min="0"
+                step="0.1"
+                placeholder="0%"
+            >
+
+        </td>
+
+
+        <td style="text-align:center;">
+
+            <button
+                type="button"
+                class="btn-delete"
+                onclick="removeRow(this)"
+            >
+                ✕
+            </button>
+
+        </td>
+
+    `;
+
+    tableBody.appendChild(row);
+
+    attachCalculationListeners(row);
+
+}
+
+
+/* ================================================================
+   REMOVE ROW
+================================================================ */
+
+function removeRow(button) {
+
+    if (tableBody.children.length <= 1) {
+
+        alert("At least one product item is required!");
+
+        return;
+
+    }
+
+    button.closest("tr").remove();
+
+    updateSummary();
+
+}
+
+
+/* ================================================================
+   UOM DROPDOWN
+================================================================ */
+
+function renderUomDropdown(container, query = "") {
+
+    const dropdown =
+        container.querySelector(".uom-dropdown");
+
+    const q =
+        query.toLowerCase().trim();
+
+    const filtered =
+        uomOptions.filter(item =>
+            item.code.toLowerCase().includes(q) ||
+            item.label.toLowerCase().includes(q)
+        );
+
+    if (filtered.length) {
+
+        dropdown.innerHTML =
+            filtered.map(item => `
+
+                <div
+                    class="uom-dropdown-item"
+                    data-code="${item.code}"
+                    data-label="${item.label}"
+                >
+                    ${item.label}
+                </div>
+
+            `).join("");
+
+    } else {
+
+        dropdown.innerHTML =
+            `<div class="uom-dropdown-item invalid-message">
+                No matching UOM
+             </div>`;
+
+    }
+
+    dropdown.style.display = "block";
+
+}
+
+
+/* ================================================================
+   FOCUS EVENT
+================================================================ */
+
+tableBody.addEventListener("focusin", function(e) {
+
+    if (
+        e.target &&
+        e.target.classList.contains("unitOfMeasureInput")
+    ) {
+
+        const container =
+            e.target.closest(".uom-container");
+
+        renderUomDropdown(
+            container,
+            e.target.value
+        );
+
+    }
+
+});
+
+
+/* ================================================================
+   INPUT EVENT
+================================================================ */
+
+tableBody.addEventListener("input", function(e) {
+
+    /* -----------------------------
+       UOM
+    ------------------------------ */
+
+    if (
+        e.target &&
+        e.target.classList.contains("unitOfMeasureInput")
+    ) {
+
+        const container =
+            e.target.closest(".uom-container");
+
+        const hidden =
+            container.querySelector(
+                ".unitOfMeasureValue"
+            );
+
+        hidden.value = "";
+
+        renderUomDropdown(
+            container,
+            e.target.value
+        );
+
+    }
+
+
+    /* -----------------------------
+       HSN
+    ------------------------------ */
+
+    if (
+        e.target &&
+        e.target.classList.contains("hsnCode")
+    ) {
+
+        const hsnInput = e.target;
+
+        const container =
+            hsnInput.closest(".hsn-container");
+
+        const dropdown =
+            container.querySelector(".hsn-dropdown");
+
+        const errorText =
+            container.querySelector(".hsn-error-text");
+
+        const query =
+            hsnInput.value.trim();
+
+
+        if (!query) {
+
+            dropdown.style.display = "none";
+
+            hsnInput.classList.remove(
+                "is-invalid-hsn"
+            );
+
+            errorText.style.display = "none";
+
+            return;
+
+        }
+
+
+        const matches =
+            typeof searchHsnCode === "function"
+                ? searchHsnCode(query)
+                : [];
+
+
+        if (matches.length > 0) {
+
+            dropdown.innerHTML =
+                matches.map(item => `
+
+                    <div
+                        class="hsn-dropdown-item"
+                        data-code="${String(item.code)}"
+                        data-name="${String(item.name || "")}"
+                        data-gst="${String(item.gst || "")}"
+                        data-uom="${String(item.uom || "")}"
+                    >
+
+                        <div class="hsn-item-code">
+                            ${item.code}
+                        </div>
+
+                        <div class="hsn-item-name">
+                            ${item.name || ""}
+                        </div>
+
+                    </div>
+
+                `).join("");
+
+            dropdown.style.display = "block";
+
+            hsnInput.classList.remove(
+                "is-invalid-hsn"
+            );
+
+            errorText.style.display = "none";
+
+        } else {
+
+            dropdown.innerHTML =
+                `<div class="hsn-dropdown-item invalid-message">
+                    Invalid HSN Code
+                 </div>`;
+
+            dropdown.style.display = "block";
+
+            hsnInput.classList.add(
+                "is-invalid-hsn"
+            );
+
+            errorText.style.display = "block";
+
+        }
+
+    }
+
+
+    /* -----------------------------
+       CALCULATIONS
+    ------------------------------ */
+
+    if (
+        e.target.matches(
+            ".quantity,.rate,.discount,.gstPercentage,.cessPercentage"
+        )
+    ) {
+
+        updateSummary();
+
+    }
+
+});
+
+
+/* ================================================================
+   HSN BLUR VALIDATION
+================================================================ */
+
+tableBody.addEventListener(
+    "blur",
+    function(e) {
+
+        if (
+            !e.target.classList.contains("hsnCode")
+        ) {
+            return;
+        }
+
+        const input = e.target;
+
+        const container =
+            input.closest(".hsn-container");
+
+        const errorText =
+            container.querySelector(".hsn-error-text");
+
+        const value =
+            input.value.trim();
+
+
+        if (
+            value &&
+            typeof hsnGovtDatabase !== "undefined"
+        ) {
+
+            const exactMatch =
+                hsnGovtDatabase.find(
+                    item =>
+                        String(item.code).trim() === value
+                );
+
+
+            if (!exactMatch) {
+
+                input.classList.add(
+                    "is-invalid-hsn"
+                );
+
+                errorText.style.display = "block";
+
+            } else {
+
+                input.classList.remove(
+                    "is-invalid-hsn"
+                );
+
+                errorText.style.display = "none";
+
+            }
+
+        }
+
+    },
+    true
+);
+
+
+/* ================================================================
+   DROPDOWN SELECTION
+================================================================ */
+
+tableBody.addEventListener("click", function(e) {
+
+    /* ============================================================
+       UOM
+    ============================================================ */
+
+    const uomItem =
+        e.target.closest(
+            ".uom-dropdown-item"
+        );
+
+    if (
+        uomItem &&
+        !uomItem.classList.contains(
+            "invalid-message"
+        )
+    ) {
+
+        const container =
+            uomItem.closest(".uom-container");
+
+        const input =
+            container.querySelector(
+                ".unitOfMeasureInput"
+            );
+
+        const hidden =
+            container.querySelector(
+                ".unitOfMeasureValue"
+            );
+
+        const dropdown =
+            container.querySelector(
+                ".uom-dropdown"
+            );
+
+
+        input.value =
+            uomItem.dataset.label;
+
+        hidden.value =
+            uomItem.dataset.code;
+
+        dropdown.style.display =
+            "none";
+
+        updateSummary();
+
+    }
+
+
+    /* ============================================================
+       HSN
+    ============================================================ */
+
+    const hsnItem =
+        e.target.closest(
+            ".hsn-dropdown-item"
+        );
+
+    if (
+        hsnItem &&
+        !hsnItem.classList.contains(
+            "invalid-message"
+        )
+    ) {
+
+        const row =
+            hsnItem.closest("tr");
+
+
+        const hsnInput =
+            row.querySelector(".hsnCode");
+
+        const descInput =
+            row.querySelector(
+                ".productDescription"
+            );
+
+        const uomInput =
+            row.querySelector(
+                ".unitOfMeasureInput"
+            );
+
+        const uomHidden =
+            row.querySelector(
+                ".unitOfMeasureValue"
+            );
+
+        const gstSelect =
+            row.querySelector(
+                ".gstPercentage"
+            );
+
+        const dropdown =
+            row.querySelector(
+                ".hsn-dropdown"
+            );
+
+        const errorText =
+            row.querySelector(
+                ".hsn-error-text"
+            );
+
+
+        hsnInput.value =
+            String(
+                hsnItem.dataset.code
+            ).trim();
+
+        descInput.value =
+            hsnItem.dataset.name;
+
+
+        const uomCode =
+            String(
+                hsnItem.dataset.uom || ""
+            ).trim().toUpperCase();
+
+
+        const matchedUom =
+            uomOptions.find(
+                u =>
+                    u.code.toUpperCase() ===
+                    uomCode
+            );
+
+
+        if (matchedUom) {
+
+            uomInput.value =
+                matchedUom.label;
+
+            uomHidden.value =
+                matchedUom.code;
+
+        } else {
+
+            uomInput.value =
+                uomCode;
+
+            uomHidden.value =
+                uomCode;
+
+        }
+
+
+        const gst =
+            String(
+                hsnItem.dataset.gst || ""
+            ).trim();
+
+        gstSelect.value = gst;
+
+
+        dropdown.style.display =
+            "none";
+
+        hsnInput.classList.remove(
+            "is-invalid-hsn"
+        );
+
+        errorText.style.display =
+            "none";
+
+
+        descInput.classList.add(
+            "auto-filled-highlight"
+        );
+
+        uomInput.classList.add(
+            "auto-filled-highlight"
+        );
+
+        gstSelect.classList.add(
+            "auto-filled-highlight"
+        );
+
+
+        setTimeout(() => {
+
+            descInput.classList.remove(
+                "auto-filled-highlight"
+            );
+
+            uomInput.classList.remove(
+                "auto-filled-highlight"
+            );
+
+            gstSelect.classList.remove(
+                "auto-filled-highlight"
+            );
+
+        }, 1200);
+
+    }
+
+});
+
+
+/* ================================================================
+   CLOSE DROPDOWNS
+================================================================ */
+
+document.addEventListener("click", function(e) {
+
+    if (!e.target.closest(".hsn-container")) {
+
+        document
+            .querySelectorAll(".hsn-dropdown")
+            .forEach(el =>
+                el.style.display = "none"
+            );
+
+    }
+
+
+    if (!e.target.closest(".uom-container")) {
+
+        document
+            .querySelectorAll(".uom-dropdown")
+            .forEach(el =>
+                el.style.display = "none"
+            );
+
+    }
+
+});
+
+
+/* ================================================================
+   CALCULATION LISTENERS
+================================================================ */
+
+function attachCalculationListeners(row) {
+
+    row.querySelectorAll(
+        ".quantity,.rate,.discount,.gstPercentage,.cessPercentage"
+    ).forEach(input => {
+
+        input.addEventListener(
+            "input",
+            updateSummary
+        );
+
+        input.addEventListener(
+            "change",
+            updateSummary
+        );
+
+    });
+
+}
+
+
+/* ================================================================
+   CALCULATE SINGLE ITEM
+================================================================ */
+
+function calculateItem(row) {
+
+    const qty =
+        numberValue(
+            row.querySelector(
+                ".quantity"
+            ).value
+        );
+
+    const unitPrice =
+        numberValue(
+            row.querySelector(
+                ".rate"
+            ).value
+        );
+
+    const discountEntered =
+        numberValue(
+            row.querySelector(
+                ".discount"
+            ).value
+        );
+
+    const gstRate =
+        numberValue(
+            row.querySelector(
+                ".gstPercentage"
+            ).value
+        );
+
+    const cessRate =
+        numberValue(
+            row.querySelector(
+                ".cessPercentage"
+            ).value
+        );
+
+
+    /* Gross */
+
+    const grossAmount =
+        money(qty * unitPrice);
+
+
+    /* Discount cannot exceed gross */
+
+    const discount =
+        money(
+            Math.min(
+                Math.max(discountEntered, 0),
+                grossAmount
+            )
+        );
+
+
+    /* Taxable */
+
+    const taxableValue =
+        money(
+            Math.max(
+                grossAmount - discount,
+                0
+            )
+        );
+
+
+    /* GST */
+
+    const cgstRate =
+        money(gstRate / 2);
+
+    const sgstRate =
+        money(gstRate / 2);
+
+
+    const cgstAmount =
+        money(
+            taxableValue *
+            cgstRate / 100
+        );
+
+
+    const sgstAmount =
+        money(
+            taxableValue *
+            sgstRate / 100
+        );
+
+
+    /* Cess */
+
+    const cessAmount =
+        money(
+            taxableValue *
+            cessRate / 100
+        );
+
+
+    /* Total */
+
+    const totalItemValue =
+        money(
+            taxableValue +
+            cgstAmount +
+            sgstAmount +
+            cessAmount
+        );
+
+
+    return {
+
+        qty,
+        unitPrice,
+        grossAmount,
+        discount,
+        taxableValue,
+
+        gstRate,
+        cgstRate,
+        cgstAmount,
+
+        sgstRate,
+        sgstAmount,
+
+        cessRate,
+        cessAmount,
+
+        totalItemValue
+
+    };
+
+}
+
+
+/* ================================================================
+   SUMMARY
+================================================================ */
+
+function updateSummary() {
+
+    let gross = 0;
+    let discount = 0;
+    let taxable = 0;
+    let cgst = 0;
+    let sgst = 0;
+    let cess = 0;
+    let grandTotal = 0;
+
+
+    const rows =
+        tableBody.querySelectorAll("tr");
+
+
+    rows.forEach(row => {
+
+        const item =
+            calculateItem(row);
+
+
+        gross += item.grossAmount;
+        discount += item.discount;
+        taxable += item.taxableValue;
+        cgst += item.cgstAmount;
+        sgst += item.sgstAmount;
+        cess += item.cessAmount;
+        grandTotal += item.totalItemValue;
+
+    });
+
+
+    document.getElementById(
+        "summaryGross"
+    ).textContent =
+        `₹${money(gross).toFixed(2)}`;
+
+
+    document.getElementById(
+        "summaryDiscount"
+    ).textContent =
+        `₹${money(discount).toFixed(2)}`;
+
+
+    document.getElementById(
+        "summaryTaxable"
+    ).textContent =
+        `₹${money(taxable).toFixed(2)}`;
+
+
+    document.getElementById(
+        "summaryCgst"
+    ).textContent =
+        `₹${money(cgst).toFixed(2)}`;
+
+
+    document.getElementById(
+        "summarySgst"
+    ).textContent =
+        `₹${money(sgst).toFixed(2)}`;
+
+
+    document.getElementById(
+        "summaryCess"
+    ).textContent =
+        `₹${money(cess).toFixed(2)}`;
+
+
+    document.getElementById(
+        "summaryGrandTotal"
+    ).textContent =
+        `₹${money(grandTotal).toFixed(2)}`;
+
+}
+
+
+/* ================================================================
+   VALIDATE GSTIN
+================================================================ */
+
+function validateGSTIN(gstin) {
+
+    return /^[0-9A-Z]{15}$/.test(
+        gstin
+    );
+
+}
+
+
+/* ================================================================
+   VALIDATE PAN
+================================================================ */
+
+function validatePAN(pan) {
+
+    return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(
+        pan
+    );
+
+}
+
+
+/* ================================================================
+   VALIDATE HSN
+================================================================ */
+
+function validateHsnCode(code) {
+
+    if (
+        typeof hsnGovtDatabase ===
+        "undefined"
+    ) {
+        return false;
+    }
+
+
+    const normalized =
+        String(code)
+            .trim();
+
+
+    return hsnGovtDatabase.some(
+        item =>
+            String(item.code)
+                .trim() === normalized
+    );
+
+}
+
+
+/* ================================================================
+   VALIDATE UOM
+================================================================ */
+
+function validateUom(code) {
+
+    return uomOptions.some(
+        item =>
+            item.code ===
+            String(code)
+                .trim()
+                .toUpperCase()
+    );
+
+}
+
+
+/* ================================================================
+   FORM SUBMIT
+================================================================ */
+
+form.addEventListener(
+    "submit",
+    function(event) {
+        document.getElementById('page-loader').style.display="block";
+        event.preventDefault();
+
+
+        /* ---------------------------------------------------------
+           UNIT DETAILS
+        --------------------------------------------------------- */
+
+        const unitId =
+            document
+                .getElementById("unitId")
+                .value
+                .trim();
+
+        const unitName =
+            document
+                .getElementById("unitName")
+                .value
+                .trim();
+
+        const gstin =
+            document
+                .getElementById("gstin")
+                .value
+                .trim()
+                .toUpperCase();
+
+        const panNumber =
+            document
+                .getElementById("panNumber")
+                .value
+                .trim()
+                .toUpperCase();
+
+        const unitAddress =
+            document
+                .getElementById("unitAddress")
+                .value
+                .trim();
+
+
+        /* ---------------------------------------------------------
+           GSTIN
+        --------------------------------------------------------- */
+
+        if (!validateGSTIN(gstin)) {
+
+            alert(
+                "Please enter a valid 15-character GSTIN."
+            );
+
+            return;
+
+        }
+
+
+        /* ---------------------------------------------------------
+           PAN
+        --------------------------------------------------------- */
+
+        if (!validatePAN(panNumber)) {
+
+            alert(
+                "Please enter a valid PAN number."
+            );
+
+            return;
+
+        }
+
+
+        /* ---------------------------------------------------------
+           ITEMS
+        --------------------------------------------------------- */
+
+        const rows =
+            tableBody.querySelectorAll("tr");
+
+
+        if (!rows.length) {
+
+            alert(
+                "At least one material item is required."
+            );
+
+            return;
+
+        }
+
+
+        let hasInvalidHsn = false;
+        let hasInvalidUom = false;
+        let hasInvalidQuantity = false;
+        let hasInvalidRate = false;
+
+
+        rows.forEach(row => {
+
+            const hsn =
+                row.querySelector(
+                    ".hsnCode"
+                ).value.trim();
+
+
+            const hsnValid =
+                validateHsnCode(hsn);
+
+
+            if (!hsnValid) {
+
+                hasInvalidHsn = true;
+
+                row.querySelector(
+                    ".hsnCode"
+                ).classList.add(
+                    "is-invalid-hsn"
+                );
+
+                row.querySelector(
+                    ".hsn-error-text"
+                ).style.display =
+                    "block";
+
+            }
+
+
+            const uom =
+                row.querySelector(
+                    ".unitOfMeasureValue"
+                ).value
+                .trim()
+                .toUpperCase();
+
+
+            if (!validateUom(uom)) {
+
+                hasInvalidUom = true;
+
+                row.querySelector(
+                    ".unitOfMeasureInput"
+                ).classList.add(
+                    "is-invalid-hsn"
+                );
+
+            }
+
+
+            const qty =
+                numberValue(
+                    row.querySelector(
+                        ".quantity"
+                    ).value
+                );
+
+
+            if (qty <= 0) {
+
+                hasInvalidQuantity = true;
+
+            }
+
+
+            const rate =
+                numberValue(
+                    row.querySelector(
+                        ".rate"
+                    ).value
+                );
+
+
+            if (rate < 0) {
+
+                hasInvalidRate = true;
+
+            }
+
+        });
+
+
+        if (hasInvalidHsn) {
+
+            alert(
+                "Please fix the invalid HSN codes before submitting."
+            );
+
+            return;
+
+        }
+
+
+        if (hasInvalidUom) {
+
+            alert(
+                "Please select a valid UOM for every material."
+            );
+
+            return;
+
+        }
+
+
+        if (hasInvalidQuantity) {
+
+            alert(
+                "Quantity must be greater than zero."
+            );
+
+            return;
+
+        }
+
+
+        if (hasInvalidRate) {
+
+            alert(
+                "Rate cannot be negative."
+            );
+
+            return;
+
+        }
+
+
+        /* ---------------------------------------------------------
+           BUILD ITEM LIST
+        --------------------------------------------------------- */
+
+        const itemList = [];
+
+
+        let totalGrossAmount = 0;
+        let totalDiscount = 0;
+        let totalTaxableValue = 0;
+        let totalCgstValue = 0;
+        let totalSgstValue = 0;
+        let totalCessValue = 0;
+        let grandTotalValue = 0;
+
+
+        rows.forEach((row, index) => {
+
+            const productCode =
+                row.querySelector(
+                    ".productCode"
+                ).value.trim();
+
+
+            const hsnCode =
+                row.querySelector(
+                    ".hsnCode"
+                ).value.trim();
+
+
+            const productDescription =
+                row.querySelector(
+                    ".productDescription"
+                ).value.trim();
+
+
+            const uom =
+                row.querySelector(
+                    ".unitOfMeasureValue"
+                ).value
+                .trim()
+                .toUpperCase();
+
+
+            const item =
+                calculateItem(row);
+
+
+            totalGrossAmount +=
+                item.grossAmount;
+
+            totalDiscount +=
+                item.discount;
+
+            totalTaxableValue +=
+                item.taxableValue;
+
+            totalCgstValue +=
+                item.cgstAmount;
+
+            totalSgstValue +=
+                item.sgstAmount;
+
+            totalCessValue +=
+                item.cessAmount;
+
+            grandTotalValue +=
+                item.totalItemValue;
+
+
+            itemList.push({
+
+                SlNo:
+                    String(index + 1),
+
+                ProductCode:
+                    productCode,
+
+                HsnCode:
+                    hsnCode,
+
+                ProductDescription:
+                    productDescription,
+
+                Uom:
+                    uom,
+
+                Qty:
+                    item.qty,
+
+                UnitPrice:
+                    item.unitPrice,
+
+                GrossAmount:
+                    item.grossAmount,
+
+                Discount:
+                    item.discount,
+
+                TaxableValue:
+                    item.taxableValue,
+
+                GstRate:
+                    item.gstRate,
+
+                CgstRate:
+                    item.cgstRate,
+
+                CgstAmount:
+                    item.cgstAmount,
+
+                SgstRate:
+                    item.sgstRate,
+
+                SgstAmount:
+                    item.sgstAmount,
+
+                CessRate:
+                    item.cessRate,
+
+                CessAmount:
+                    item.cessAmount,
+
+                TotalItemValue:
+                    item.totalItemValue
+
+            });
+
+        });
+
+
+        /* ---------------------------------------------------------
+           ROUND TOTALS
+        --------------------------------------------------------- */
+
+        totalGrossAmount =
+            money(totalGrossAmount);
+
+        totalDiscount =
+            money(totalDiscount);
+
+        totalTaxableValue =
+            money(totalTaxableValue);
+
+        totalCgstValue =
+            money(totalCgstValue);
+
+        totalSgstValue =
+            money(totalSgstValue);
+
+        totalCessValue =
+            money(totalCessValue);
+
+        grandTotalValue =
+            money(grandTotalValue);
+
+
+        /* ---------------------------------------------------------
+           FINAL JSON
+        --------------------------------------------------------- */
+
+        const govtJsonPayload = {
+
+            Version: "1.1",
+
+            RegistrationType:
+                "MATERIAL",
+
+            RegistrationDate:
+                new Date().toISOString(),
+
+            UnitDetails: {
+
+                UnitId:
+                    unitId,
+
+                UnitName:
+                    unitName,
+
+                Gstin:
+                    gstin,
+
+                PanNumber:
+                    panNumber,
+
+                UnitAddress:
+                    unitAddress
+
+            },
+
+
+            ItemSummary: {
+
+                ItemCount:
+                    itemList.length,
+
+                TotalGrossAmount:
+                    totalGrossAmount,
+
+                TotalDiscount:
+                    totalDiscount,
+
+                TotalTaxableValue:
+                    totalTaxableValue,
+
+                TotalCgstValue:
+                    totalCgstValue,
+
+                TotalSgstValue:
+                    totalSgstValue,
+
+                TotalCessValue:
+                    totalCessValue,
+
+                GrandTotalValue:
+                    grandTotalValue
+
+            },
+
+
+            ItemList:
+                itemList
+
+        };
+
+
+        /* ---------------------------------------------------------
+           JSON
+        --------------------------------------------------------- */
+
+        currentGeneratedJson =
+            JSON.stringify(
+                govtJsonPayload,
+                null,
+                2
+            );
+
+
+// commented by priya
+        // document.getElementById(
+        //     "jsonCard"
+        // ).style.display =
+        //     "block";
+
+
+        // document.getElementById(
+        //     "jsonCard"
+        // ).scrollIntoView({
+        //     behavior: "smooth"
+        // });
+
+
+        /* ---------------------------------------------------------
+           OPTIONAL BACKEND SAVE
+        --------------------------------------------------------- */
+
+        saveMaterialToAppsScript(
+            govtJsonPayload
+        );
+document.getElementById('page-loader').style.display="none";
+    }
+);
+
+
+/* ================================================================
+   COPY JSON
+================================================================ */
+
+document
+    .getElementById("copyJsonBtn")
+    .addEventListener(
+        "click",
+        function() {
+
+            if (!currentGeneratedJson) {
+                return;
+            }
+
+
+            navigator.clipboard
+                .writeText(
+                    currentGeneratedJson
+                )
+                .then(() => {
+
+                    alert(
+                        "JSON payload copied to clipboard!"
+                    );
+
+                });
+
+        }
+    );
+
+
+/* ================================================================
+   DOWNLOAD JSON
+================================================================ */
+
+document
+    .getElementById("downloadJsonBtn")
+    .addEventListener(
+        "click",
+        function() {
+
+            if (!currentGeneratedJson) {
+                return;
+            }
+
+
+            const blob =
+                new Blob(
+                    [
+                        currentGeneratedJson
+                    ],
+                    {
+                        type:
+                            "application/json"
+                    }
+                );
+
+
+            const url =
+                URL.createObjectURL(
+                    blob
+                );
+
+
+            const a =
+                document.createElement("a");
+
+
+            a.href = url;
+
+            a.download =
+                `Material_${Date.now()}.json`;
+
+
+            document.body.appendChild(a);
+
+            a.click();
+
+            a.remove();
+
+            URL.revokeObjectURL(url);
+
+        }
+    );
+
+
+/* ================================================================
+   RESET
+================================================================ */
+
+resetButton.addEventListener(
+    "click",
+    function() {
+
+        form.reset();
+
+        tableBody.innerHTML = "";
+
+        document.getElementById(
+            "jsonCard"
+        ).style.display =
+            "none";
+
+        currentGeneratedJson = "";
+
+        addProductRow();
+
+        updateSummary();
+
+    }
+);
+
+
+/* ================================================================
+   INITIAL ROW
+================================================================ */
+
+addProductRow();
+
+ addRowBtn.addEventListener(
+        "click",
+        addProductRow
+    );
+
+
+
+updateSummary();
+
+
+/* ================================================================
+   APPS SCRIPT API
+================================================================ */
+
+/*
+ * IMPORTANT:
+ *
+ * Replace this URL with your deployed Apps Script Web App URL.
+ */
+
+const URLMAT ="https://script.google.com/macros/s/AKfycbwnIG-8tb9kAjoUOj4qx3z3MlBkGhggvyySdaQHY418dvDSCeMdi3jILjTpUeAGOTYXMw/exec";
+
+
+async function saveMaterialToAppsScript(payload) {
+
+    if (
+        !URLMAT ||
+        URLMAT ===
+            "YOUR_APPS_SCRIPT_WEB_APP_URL"
+    ) {
+
+        console.warn(
+            "Connectivity issure, try again later."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                URLMAT,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "text/plain;charset=utf-8"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            payload
+                        )
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            result &&
+            result.success
+        ) {
+
+            alert(
+                "Material saved:",
+                result
+            );
+
+        } else {
+
+            alert(
+                "Material save failed:",
+                result
+            );
+
+        }
+
+    }
+    catch (error) {
+
+        alert(
+            "connection error, contact our support team",
+            error
+        );
+
+    }
+
+}
+
+</script>
+
+
+					
+					
+
+								
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

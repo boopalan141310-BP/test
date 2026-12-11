@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+	      <!-- <link rel="stylesheet" type="text/css" href="./loader.css"> -->
+
+
+
+	<title>Register Unit for Invoice </title>
+
+	<link href="css/app.css" rel="stylesheet">
+
+
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 1000px;
+        }
+      	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+body{font-family:Arial, Helvetica,;background:#f4f6f8;}
+h2{background:#1f2937;color:#fff;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+input{padding:6px}
+.calc{background:#EEF1FB;}
+button{padding:1px 6px;background:#2563eb;color:#fff;border:2px solid black;cursor:pointer}
+
+
+    </style>
+
+
+
+
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+
+
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'finance_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+  
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+<div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+ 
+</div>
+
+<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+      <!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span> -->
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     
+	
+	<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="invctc.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="displayctc.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+			   <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li class="sidebar-item">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li id="activehere" class="sidebar-item active">
+				<a  class="sidebar-link" href="unitregistration.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+       <!-- <li class="sidebar-item ">
+				<a class="sidebar-link" href="loan.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Add Loan</span>
+	</a>
+			</li> -->
+
+		</ul>
+				<!-- <div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+									                     <a href="./homefinance.html"> <button style="background-color:#fafafa;color:black;" > <i style="color:#141313;" class="align-middle" data-feather="home"></i>Home</button></a> 
+
+                                    <button style=" background-color:white; color: #141313;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=".html"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="index.html"><i class="align-middle me-1" data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+								
+								<div class="card-body">
+									<!-- <p> <a href="./www.html">Click here to open current month's wage sheet</a></p> -->
+									<!--07524-->
+ <!--<iframe id="contentFrame" src="https://symbiosistech.in/SILICON/FINANCE/createwage.php" width="100%" frameborder="0" sandbox="allow-modals allow-same-origin allow-scripts allow-popups allow-forms"></iframe>-->
+   <!-- <script src="loader.js"></script>  -->
+
+
+<form id="billingForm">
+
+<div class="grid">
+  <input name="costCenter" placeholder="Short Code">
+  <input name="projectCode" placeholder="Unit ID" required>
+  <input name="customerName" placeholder="Customer Name">
+  <input name="rank" placeholder="Rank">
+  <input name="customerAddress" placeholder="Customer Address">
+  <input type="date" name="contractDate">
+  <input name="designation" placeholder="Designation">
+  <input name="gstin" placeholder="GSTIN">
+</div>
+
+<h3>Salary Components</h3>
+<div class="grid">
+  <input name="basic" class="ctc" placeholder="Basic">
+  <input name="vda" class="ctc" placeholder="VDA">
+  <input name="conveyance" class="ctc" placeholder="Conveyance">
+  <input name="washingAllowance" class="ctc" placeholder="Washing Allowance">
+  <input name="extra4hrs" class="ctc" placeholder="Extra 4 Hrs">
+  <input name="specialAllowance" class="ctc" placeholder="Special Allowance">
+  <input name="edli" class="ctc" placeholder="EDLI">
+  <input name="adminCharges" class="ctc" placeholder="Admin Charges">
+  <input name="labourWelfareFund" class="ctc" placeholder="Labour Welfare Fund">
+  <input name="trainingExpenses" class="ctc" placeholder="Training Expenses">
+  <input name="insuranceExpenses" class="ctc" placeholder="Insurance Expenses">
+  <input name="hra" class="ctc" placeholder="HRA">
+  <input name="epf" class="ctc" placeholder="EPF">
+  <input name="esic" class="ctc" placeholder="ESIC">
+  <input name="bonus" class="ctc" placeholder="Bonus">
+  <input name="lww" class="ctc" placeholder="LWW">
+  <input name="slcl" class="ctc" placeholder="SL / CL">
+  <input name="earnedLeave" class="ctc" placeholder="Earned Leave">
+  <input name="nfh" class="ctc" placeholder="NFH">
+  <input name="fareWages" class="ctc" placeholder="Fare Wages">
+  <input name="gratuity" class="ctc" placeholder="Gratuity">
+  <input name="transportation" class="ctc" placeholder="Transportation">
+  <input name="accommodation" class="ctc" placeholder="Accommodation">
+  <input name="foodAccommodation" class="ctc" placeholder="Food Accommodation">
+  <input name="relieverSunday" class="ctc" placeholder="Reliever Sunday">
+  <input name="payrollCost" class="ctc" placeholder="Payroll Cost">
+  <input name="uniform" class="ctc" placeholder="Uniform">
+</div>
+
+<h3>Billing</h3>
+<div class="grid">
+  <input name="totalCTC" id="totalCTC" class="calc" placeholder="Total CTC" readonly>
+  <input name="communicationCharges" id="communicationCharges" placeholder="Communication Charges">
+  <input name="serviceChargesPercent" id="serviceChargesPercent" placeholder="Service Charges %">
+  <input name="serviceCharges" id="serviceCharges" class="calc" placeholder="Service Charges" readonly>
+  <input name="totalWithoutGST" id="totalWithoutGST" class="calc" placeholder="Total Without GST" readonly>
+  <input name="numberOfPersons" id="numberOfPersons" placeholder="No of Persons">
+  <input name="cgst" id="cgst" class="calc" placeholder="CGST" readonly>
+  <input name="sgst" id="sgst" class="calc" placeholder="SGST" readonly>
+  <input name="billingTotal" id="billingTotal" class="calc" placeholder="Billing Total" readonly>
+</div>
+
+<h3>Status</h3>
+<div class="grid">
+  <input name="statusOfCustomer" placeholder="Status Of Customer">
+  <input name="inchargeName" placeholder="Incharge Name">
+  <input name="serviceCategory" placeholder="Service Category">
+  <input name="vertical" placeholder="PAN No.">
+  <input name="state" placeholder="State">
+  <input name="city" placeholder="City">
+
+<select id="workingType" name="workingType" onchange="handleWorkingType()">
+  <option value="">Working Days Type</option>
+  <option value="Fixed">Fixed</option>
+  <option value="Monthly">Monthly</option>
+</select>
+
+<input
+  type="number"
+  id="workingDays"
+  name="workingcat"
+  placeholder="Enter Working Days"
+  style="display:none"
+>
+
+
+</div>
+
+<br>
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+const num = v => parseFloat(v) || 0;
+
+function calc(){
+  let total = 0;
+  document.querySelectorAll(".ctc").forEach(i => total += num(i.value));
+  totalCTC.value = total.toFixed(2);
+
+  let comm = num(communicationCharges.value);
+  let pct = num(serviceChargesPercent.value);
+  let sc = total * pct / 100;
+  serviceCharges.value = sc.toFixed(2);
+
+  let twg = total + comm + sc;
+  totalWithoutGST.value = twg.toFixed(2);
+
+  cgst.value = (twg * 0.09).toFixed(2);
+  sgst.value = (twg * 0.09).toFixed(2);
+
+  billingTotal.value = (twg * num(numberOfPersons.value)).toFixed(2);
+}
+
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", calc));
+
+billingForm.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const formData = new FormData(this);
+
+  fetch("https://script.google.com/macros/s/AKfycbwt3vfbOUCjrY_ex5q31TlPzmpdXF8FOUzSAGnIY4cGNjKoGwBjuf1j-M9QGMEzPXCt/exec", {
+    method: "POST",
+    body: formData
+  })
+  .then(r => r.json())
+  .then(res => {
+    if(res.status === "success"){
+      alert("Saved Successfully");
+      billingForm.reset();
+      calc();
+    } else {
+      alert("Error: " + res.message);
+    }
+  })
+  .catch(err => alert("Network Error"));
+});
+
+function handleWorkingType(){
+  const type = document.getElementById("workingType").value;
+  const days = document.getElementById("workingDays");
+
+  if(type === "Fixed"){
+    days.style.display = "block";
+    days.required = true;
+    days.value = "";
+  }
+  else if(type === "Monthly"){
+    days.style.display = "none";
+    days.required = false;
+    days.value = 0; // IMPORTANT: send 0
+  }
+  else{
+    days.style.display = "none";
+    days.required = false;
+    days.value = "";
+  }
+}
+</script>
+  
+
+ <br>
+
+      <!-- <button id="printu">Print</button> -->
+
+
+
+              </tr>
+        </table> 
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank">
+                  <strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+<script>  
+	  // document.getElementById('page-loader').style.display = 'block';
+
+  // Hide loader when iframe finishes loading
+//   document.getElementById("contentFrame").addEventListener("load", function () {
+//     // hideLoader();	  
+// 	document.getElementById('page-loader').style.display = 'none';
+
+//   }
+  
+  // );
+  	</script>
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

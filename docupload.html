@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="">
+	<meta name="author" >
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Upload docs</title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+	<style>
+	    
+	      button {
+    padding: 10px 20px;
+    /*border: none;*/
+    border-radius: 2px;
+    background-color: #007bff;
+    /*color: #fff;*/
+    cursor: pointer;
+  }
+  	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+ header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: white;
+      border-radius: 0 0 15px 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #007bff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    header button:hover {
+      background: #e6f0ff;
+      transform: translateY(-2px);
+    }
+
+    /* Form Container */
+    form {
+      max-width: 900px;
+      margin: 25px auto;
+      background: linear-gradient(145deg, #ffffff, #e6f0ff);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #004aad;
+    }
+
+    /* Table Styling */
+    table.salary-slip {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .salary-slip td {
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    .header {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: black;
+    }
+
+    .header small {
+      font-weight: 400;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 5px;
+      color: #555;
+    }
+
+    .sub-header {
+      background: linear-gradient(135deg, #6176ff, #3c4fff);
+      color: white;
+      text-align: center;
+      font-weight: 600;
+      padding: 8px 0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #0066ff;
+      padding: 6px 0;
+      border-bottom: 2px solid #ddd;
+      margin-top: 15px;
+      display: block;
+    }
+
+    /* Label and Input Styling */
+    label {
+      font-weight: 600;
+      color: #004aad;
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    input[type="file"], input[type="text"] {
+      width: 300px;
+      padding: 8px 10px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    input[type="file"]:focus, input[type="text"]:focus {
+      border-color: #0066ff;
+      box-shadow: 0 0 6px rgba(0,102,255,0.4);
+      background: #f0f8ff;
+      outline: none;
+    }
+
+    /* Submit Button */
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px 0;
+      /* background: linear-gradient(135deg, #08bd3b, #12ab19); */
+        background: linear-gradient(135deg, #3c49ff, #5565f3);
+
+
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    button[type="submit"]:hover {
+      /* background: linear-gradient(135deg, #3c90ff, #618eff); */
+        background: linear-gradient(135deg, #3c70ff, #6193ff);
+
+      transform: translateY(-2px);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    /* Responsive Layout for Tablets and Phones */
+    @media (max-width: 768px) {
+      form {
+        padding: 15px;
+      }
+
+      table.salary-slip {
+        display: block;
+      }
+
+      .salary-slip tr {
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 10px;
+      }
+
+      .salary-slip td {
+        width: 100%;
+        padding: 8px 0;
+      }
+
+      .header, .sub-header {
+        border-radius: 8px;
+      }
+
+      label {
+        font-size: 0.9rem;
+      }
+
+      input[type="file"], input[type="text"] {
+        font-size: 0.9rem;
+      }
+
+      button[type="submit"] {
+        font-size: 1rem;
+      }
+    }
+    /* boopalan */
+     .dropdown {
+           position: relative;
+           display: inline-block;
+           margin-left: 10px;
+          margin-bottom: 0%;
+
+       }
+      
+      .dropdown-content {
+         display: none;
+         position: absolute;
+         background-color: #f9f9f9;
+         min-width: 160px;
+        margin-left: 150px;
+        margin-bottom: -0%;
+
+        z-index: 1;
+        
+      }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+    .desc {
+      padding: 15px;
+      text-align: center;
+    } 
+	    	</style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'rec_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+
+</script>
+ <script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script>
+<body>
+    	  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+            <span class="align-middle">PRO TECH</span> <br> 
+     <!-- <span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span>      -->
+    </a>  <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+       
+
+	<ul class="sidebar-nav">
+		<li class="sidebar-header">
+			STAFF ACTIVITIES
+		</li>
+
+		<li class="sidebar-item">
+			<a class="sidebar-link" href="guardreg.html">
+  <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Staff Registration</span>
+</a>
+		</li>
+
+		<li class="sidebar-item ">
+			<a class="sidebar-link" href="import.html">
+  <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Import/Export Staff Data</span>
+</a>
+		</li>
+
+		
+
+		<li class="sidebar-item">
+			<a class="sidebar-link" href="guarddata.html">
+  <i class="align-middle" data-feather="database"></i> <span class="align-middle">Staff Database</span>
+</a>
+		</li>
+<li class="sidebar-item active">
+						<a class="sidebar-link" href="docupload.html">
+              <i class="align-middle" data-feather="upload"></i> <span class="align-middle">Documents Upload</span>
+            </a>
+					</li>
+<li class="sidebar-item ">
+						<a class="sidebar-link" href="./docdownload.html">
+              <i class="align-middle" data-feather="download"></i> <span class="align-middle">Documents Download</span>
+            </a>
+					</li>
+
+          <li class="sidebar-item">
+						<a class="sidebar-link" href="./recdata.html">
+              <i class="align-middle" data-feather="download-cloud"></i> <span class="align-middle">Recruitment Data</span>
+            </a>
+					</li>
+
+	</ul>
+			
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>       Security and Facility Enterprise Technology 
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align"> 
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="./index.html" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+                        						   <a href="./homestaffreg.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+								</div>
+							<!-- </a> -->
+							
+						</li>
+						
+		
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">IMPORT / EXPORT Staff Data </h1> -->
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card">
+								
+								<div class="card-body col-md-12">
+     <!-- <header>
+    <div style="font-weight:bold; font-size:1.2rem;">Silicon</div>
+    <div>
+      <a href="./homestaffreg.html">      <button>Back to software</button>
+</a>
+      
+    </div>
+  </header> <br> -->
+
+  <h2>Upload Staff Documents</h2>
+
+  <form id="uploadForm">
+    <table class="salary-slip">
+      <tr>
+        <td colspan="9" class="header">
+          Silicon Facilities Services PVT. LTD.<br>
+          <small>57, Green Garden Layout, Manipal Country Rd, Singasandra ,
+Bengaluru, Karnataka 560068</td>
+      </tr>
+
+      <tr><td colspan="9" class="sub-header">Documents Management</td></tr>
+      <tr><td colspan="9" class="section-title">Staff Registration</td></tr>
+
+          <tr>
+        <td><label>ID Number</label><input type="text" id="idNo" name="idNo" ></td>
+      </tr>
+
+      <tr>
+        <td><label>Passport Size Photo 
+          <div class="dropdown">
+            <img  src="image security/security ph.png" alt="Passport Size Photo" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/security ph.png" alt="Passport Size Photo" width="300" height="200">
+               <div class="desc">image</div>
+                 </div>
+                 </div>
+              </label><input type="file" id="passportPhoto" name="passportPhoto"></td>
+        <td><label>Aadhar Card
+          <div class="dropdown">
+                <img src="image security/aadharcard.png" alt="Aadhar card" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/aadharcard.png" alt="Aadhar card" width="300" height="200">
+               <div class="desc">AADHAR CARD </div>
+               </div></div>
+        </label><input type="file" id="aadhar" name="aadhar" ></td>
+      </tr>
+
+      <tr>
+        <td><label>PAN Card
+          <div class="dropdown">
+                <img src="image security/pancardphoto.webp" alt="Pan Card" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/pancardphoto.webp" alt="Pan Card" width="300" height="200">
+               <div class="desc">PAN CARD</div>
+                 </div>
+                </div>
+        </label><input type="file" id="pan" name="pan" ></td>
+        <td><label>Voter ID
+          <div class="dropdown">
+                <img src="image security/voter id.jpg" alt="Voter Id" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/voter id.jpg" alt="Voter Id" width="200" height="200">
+               <div class="desc">voter id</div>
+                 </div>
+                </div> 
+        </label><input type="file" id="voterId" name="voterId"></td> 
+      </tr>
+
+      <tr>
+        <td><label>Driving License
+           <div class="dropdown">
+                <img src="image security/driving-license1.jpg" alt="Driving License" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/driving-license1.jpg" alt="Driving License" width="300" height="200">
+               <div class="desc">Driving License</div>
+                 </div>
+                </div>
+        </label><input type="file" id="driving" name="driving" ></td>
+        <td><label>Ration Card
+            <div class="dropdown">
+                <img src="image security/Ration-Card-1.jpg" alt="rationcard" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/Ration-Card-1.jpg" alt="rationcard" width="200" height="250">
+               <div class="desc">Ration card</div>
+                 </div>
+                </div>
+        </label><input type="file" id="ration" name="ration"></td>
+      </tr>
+
+      <tr>
+        <td><label>School Certificate
+          <div class="dropdown">
+                <img src="image security/school tc.jpg" alt="school certificate" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/school tc.jpg" alt="school certificate" width="200" height="250">
+               <div class="desc">School certificate</div>
+                 </div>
+                </div>
+        </label><input type="file" id="schoolCert" name="schoolCert"></td>
+        <td><label>Experience Certificate
+          <div class="dropdown">
+                <img src="image security/Experience-Certificate.png" alt="Experience-Certificate" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/Experience-Certificate.png" alt="Experience-Certificate" width="200" height="250">
+               <div class="desc">Experience certificate</div>
+                 </div>
+                </div>
+        </label><input type="file" id="expCert" name="expCert"></td>
+      </tr>
+
+      <tr>
+        <td><label>SSLC Marksheet
+           <div class="dropdown">
+                <img src="image security/sslc mark.jpg" alt="SSLC Marksheet" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/sslc mark.jpg" alt="SSLC Marksheet" width="200" height="250">
+               <div class="desc">SSLC Marksheet</div>
+                 </div>
+                </div>
+        </label><input type="file" id="sslc" name="sslc" ></td>
+        <td><label>HSC Marksheet
+          <div class="dropdown">
+                <img src="image security/hsc.avif" alt="Hsc Marksheet" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/hsc.avif" alt="Hsc Marksheet" width="200" height="250">
+               <div class="desc">HSC Marksheet</div>
+                 </div>
+                </div>
+        </label><input type="file" id="hsc" name="hsc"></td>
+      </tr>
+
+      <tr>
+        <td><label>Graduation
+          <div class="dropdown">
+                <img src="image security/graduation-diploma-600x464.webp" alt="graduation certificate" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/graduation-diploma-600x464.webp" alt="graduation certificate" width="300" height="250">
+               <div class="desc">Graduation certificate</div>
+                 </div>
+                </div>
+        </label><input type="file" id="graduation" name="graduation"></td>
+        <td><label>Family Photo
+          <div class="dropdown">
+               <img src="image security/family-image.jpg" alt="Family Photo" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/family-image.jpg" alt="Family Photo" width="300" height="250">
+               <div class="desc">Family Photo</div>
+                 </div>
+                </div>
+        </label><input type="file" id="familyPhoto" name="familyPhoto"></td>
+      </tr>
+
+      <tr>
+        <td><label>Resume / Bio Data
+          <div class="dropdown">
+               <img src="image security/Resumeimage.webp" alt="Resume" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/Resumeimage.webp" alt="Resume" width="200" height="250">
+               <div class="desc">Resume</div>
+                 </div>
+                </div>
+        </label><input type="file" id="resume" name="resume"></td>
+        <td><label>Enrolment Form PDF</label><input type="file" id="enrolmentForm" name="enrolmentForm"></td>
+      </tr>
+
+      <tr>
+        <td><label>Passbook Photo
+          <div class="dropdown">
+               <img src="image security/bank book.webp" alt="Passbook" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/bank book.webp" alt="Passbook" width="200" height="250">
+               <div class="desc">Passbook photo</div>
+                 </div>
+                </div> 
+        </label><input type="file" id="passbook" name="passbook"></td>
+        <td><label>Passport
+          <div class="dropdown">
+               <img src="image security/Indian_Passport.jpg" alt="Passport" width="20" height="20">
+                 <div class="dropdown-content">
+               <img src="image security/Indian_Passport.jpg" alt="Passport" width="200" height="250">
+               <div class="desc">Passbook photo</div>
+                 </div>
+                </div> 
+        </label><input type="file" id="passport" name="passport"></td>
+      </tr>
+
+      <tr>
+        <td><label>All Format Enclosed / Download</label><input type="file" id="allFormat" name="allFormat"></td>
+      </tr>
+
+      <tr><td colspan="9" class="section-title">Staff Registration PSARA</td></tr>
+
+   
+
+      <tr>
+        <td><label>Application</label><input type="file" id="application" name="application"></td>
+        <td><label>Enrolment Form</label><input type="file" id="enrolment" name="enrolment"></td>
+      </tr>
+
+      <tr>
+        <td><label>Background Verification</label><input type="file" id="bgVerification" name="bgVerification"></td>
+        <td><label>Panchayat Letter</label><input type="file" id="panchayat" name="panchayat"></td>
+      </tr>
+
+      <tr>
+        <td><label>Character-Antecedents Form 3</label><input type="file" id="characterForm" name="characterForm"></td>
+        <td><label>Local Police Letter</label><input type="file" id="policeLetter" name="policeLetter"></td>
+      </tr>
+
+      <tr>
+        <td><label>Police Clearance Certificate</label><input type="file" id="policeClearance" name="policeClearance"></td>
+        <td><label>Certificate of Medical</label><input type="file" id="medicalCert" name="medicalCert"></td>
+      </tr>
+
+      <tr>
+        <td><label>Appointment Order Form Q</label><input type="file" id="appointmentOrder" name="appointmentOrder"></td>
+           
+        <td><label>Checklist</label><input type="file" id="checklist" name="checklist"></td>
+     
+      </tr>
+    </table>
+
+    <button type="submit">Submit</button>
+  </form>
+							  </div>
+							  
+   <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const idNo = document.getElementById("idNo").value;
+      const fields = ["passportPhoto", "aadhar", "pan", "voterId", "driving", "ration", "schoolCert", "expCert", "sslc", "hsc", "graduation", "familyPhoto", "resume", "enrolmentForm", "passbook", "passport", "allFormat", "checklist", "application", "enrolment", "bgVerification", "panchayat", "characterForm", "policeLetter", "policeClearance", "medicalCert", "appointmentOrder"];
+      const filesArr = [];
+
+      for (let field of fields) {
+        const fileInput = document.getElementById(field);
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          const content = await toBase64(file);
+          filesArr.push({
+            field: field,
+            name: file.name,
+            type: file.type,
+            content: content.split(",")[1]
+          });
+        }
+      }
+
+      fetch("https://script.google.com/macros/s/AKfycbyyzJX6SKF8b-7VBh9HWOBr1coPd9zkh4tq0G30_d4xX-KYaYEtIwBAKpIvc0OiHdkuPg/exec", {
+        method: "POST",
+        body: new URLSearchParams({
+          idNo: idNo,
+          files: JSON.stringify(filesArr)
+        })
+      })
+      .then(res => res.json())
+      .then(data => alert("Upload Success!"))
+      .catch(err => alert("Error: " + err));
+    });
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+      });
+    }
+  </script>
+
+  <!-- Include the XLSX library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.16.9/xlsx.full.min.js"></script>
+
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+   
+	<script src="js/app.js"></script>
+
+</body>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script>
+
+</html>

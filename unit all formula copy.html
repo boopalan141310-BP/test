@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./logo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Unit Registration</title>
+    <link rel="stylesheet" href="./loader.css">
+
+	<link href="css/app.css" rel="stylesheet">
+	<!-- <link href="css/app.css" rel="stylesheet"> -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+    	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+select{
+  max-width: 200px;
+  overflow: auto;
+}
+
+        #ttdesign {
+            width:20px;
+            height:20px;
+          /* padding-right: 5px;
+          /* padding-left: 5px; 
+          padding-top: 2px; */
+          border-top-width: 0px;
+          padding-bottom: 1px;
+          border-bottom-width: 0px;
+        }
+        	.impb{
+	    border-radius: 4px;
+	     background-color: #222E36; 
+          border: none;
+          color: white;
+          text-align: center;
+          text-decoration: none;
+          display: inline-block;
+          font-size: 16px;
+          margin: 4px 2px;
+          cursor: pointer;
+            padding: 6px;
+
+	}
+	
+		.sub{
+	    border-radius: 4px;
+	     background-color: #20ef3d; 
+          border: solid 2px black;
+          color: black;
+          text-align: center;
+          text-decoration: none;
+          display: inline-block;
+          font-size: 16px;
+          margin: 4px 2px;
+          cursor: pointer;
+            padding: 6px;
+
+	}
+    </style>
+</head>
+<script>
+    	function RoundOff(number) {
+			var decimalPart = number - Math.floor(number);
+			if (decimalPart >= 0.5) {
+				return Math.ceil(number);
+			} else {
+				return Math.floor(number);
+			}
+}
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+ <script>
+ firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+    	if(user.email == 'client_silicon@symbiosistech.in'){
+}
+//     //Here you can place the code that you want to run if the user is logged in
+} else {
+window.location.href = "index.html";
+}
+
+});
+
+</script>
+<body>
+    <div class="loader" id="loader"></div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+          <span class="align-middle">PRO TECH</span> <br> 
+      <!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span> -->
+            </a>              <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+       
+
+        <ul class="sidebar-nav">
+
+
+			<li class="sidebar-header">
+				Registration
+			</li>
+
+
+			<li class="sidebar-item active">
+				<a class="sidebar-link" href="unit.html">
+	  <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Unit Registration</span>
+	</a>
+			</li>
+
+		
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="importc.html">
+	  <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Unit data Import/Export</span>
+	</a>
+			</li>
+
+			<li class="sidebar-header">
+				Records
+			</li>
+
+		
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="custdata.html">
+	  <i class="align-middle" data-feather="database"></i> <span class="align-middle">Unit Database</span>
+	</a>
+			</li>
+
+		
+		</ul>
+
+			
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align"> 
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" 
+                                .href="index.html" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+      <a href="./homeclient.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                    <button style="background-color: #fff;" onclick="signOutca()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+                                   
+								</div> 
+							<!-- </a> -->
+							
+						</li>
+						
+		
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content">
+				<div class="container-fluid p-0">
+
+					<h1 class="h3 mb-3">UNIT / CUSTOMER REGISTRATION - Kindly enter the details with care</h1>
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card">
+								<div class="card-header">
+									<!-- <h5 class="card-title mb-0">Empty card</h5> -->
+								</div>
+								<div class="card-body col-md-12 table-responsive">
+                               
+									<form id="dataForm" onkeydown="if(event.keyCode === 13) {
+                                        alert('You have pressed Enter key, use submit button instead'); 
+                                        return false;
+                                    }" action="https://script.google.com/macros/s/AKfycbzzhlmQk0Py7t1FkPiD7DKIZrLl7syMputQoaJkejWa3xrvgDZ47_EeRWNWq1FE-3d4SQ/exec" method="post">
+										<table class="table">
+										<tr>
+									   <td>
+
+											<label for="serialNumber">Customer ID.:</label>
+                                              
+
+                                           <br><br>
+                                        	<input type="text" id="serialNumber" name="serialNumber">
+										</td>
+										<td>
+                                            <label for="customerName">Customer Name:</label>                                            
+                                            <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Guard's ID Number" >i</button>  -->
+                                            <br><br>
+                                            <input type="text" id="customerName" name="customerName">
+											
+										</td>
+							
+										<td>
+											<label for="customerAddress">Customer Address:</label>                                            
+                                            <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Guard's ID Number">i</button>  -->
+                                            <br><br>
+                                        	<input type="text" id="customerAddress" name="customerAddress">
+										</td>
+                                      <td>                                              
+
+                                        <label for="rank">Rank:</label>      
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Staff Rank / Designation">
+                                      
+                                        <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Guard's ID Number">i</button>  -->
+                                        <br><br>         
+											<input type="text" id="rank" name="rank"> </td>     
+									</tr>
+                                        
+
+                                
+                                      
+                                <tr>
+									<td>
+
+                                        <label for="basic">Basic (BA):</label>  
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Basic Salary to staff as per labour Act">
+                                          
+                                        <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Guard's ID Number">i</button>  -->
+                                        <br><br>
+                                        <input type="number" id="basic" name="basic" step=".01" onchange="bvw()">
+									</td>
+										<td>
+
+											<label for="vda">Variable Dearness Allowance:</label>
+                                            <img src="./info.png" alt=""  id="ttdesign" data-toggle="tooltip" data-placement="top" title="VDA amount as per labour Act">
+                                            <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="VDA amount as per labour Act">i</button>  -->
+
+                                            <br><br>
+                                        <input type="number" id="vda" name="vda" step=".01" onchange="bvw()">
+									</td>
+										<td> <label for="washingAllowance">Washing Allowance (WA):</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Washing allowance provided to Staff"><br><br>
+                                        <input type="number" id="washingAllowance" name="washingAllowance" step=".01" onchange="bvw()">
+									</td>
+  
+										<td> <label for="overtimeCharges">4 hours Extra :</label>
+                                            <img src="./info.png" alt=""  id="ttdesign" data-toggle="tooltip" data-placement="top" title="4hrs extra charges if applicable"><br>
+                                        <br><input type="number" id="overtimeCharges" name="overtimeCharges" step=".01">
+									</td>
+								</tr>
+                                      
+								<tr>
+							 		<td>
+                                        
+
+                                        <label for="specialAllowance">Special Allowance :</label>
+                                        
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Special Allowance provided to Staff">
+<br><br>                                    
+                                        <input type="number" id="specialAllowance" name="specialAllowance" step=".01" onchange="tot()">
+									</td>
+									<td> <label for="hra">Housing Rent Allowance:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Housing Rent Allowance provided to Staff"><br>
+                                        <br><input type="number" id="hra" name="hra" step=".01" onchange="tot()">
+									</td>
+									<td><label for="epfp">Employer Contribution - (EPF) percentage </label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Employer Contribution Percentage for EPF according to EPF Act"><br>
+                                        <br><input type="number" id="epfp" name="epfp" step=".01">
+									</td>
+									<td> <label for="epf">EPF Amount @ <span id="epp"></span>%</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="EPF amount = (Basic + Variable Dearness Allowance) * Provided Percentage "><br>
+                                        <br><input type="number" id="epf" name="epf" step=".01" onchange="tot()"></td>
+                                </tr>
+
+								<tr>
+									<td>   
+
+                                        <label for="esicp">Employer Contribution -  (ESIC) Percentage                                        
+                                        <img style="display: inline;" src="./info.png" alt=""  id="ttdesign" data-toggle="tooltip" data-placement="top" title="Employer Contribution Percentage for ESIC as per ESIC Act">
+
+                                        <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Guard's ID Number">i</button><br> -->
+                                        <br><input type="number" id="esicp" name="esicp" step=".01" onchange="tot()"></td>
+                                
+										<td> <label for="esic">ESIC Amount : <span id="esicc"></span>%</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="(Basic + Variable Dearness Allowance + 4 HRS EXTRA + Special Allowance + Housing Rent Allownce )*Percentage"></button>
+                                            <br>
+                                        <input type="number" id="esic" name="esic" step=".01" onchange="tot()"></td>
+                                
+										<td> <label for="bonusp">Bonus Percent:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Bonus Percentage for staff"><br><br>
+                                        <input type="number" id="bonusp" name="bonusp" step=".01" onchange="tot()"></td>
+                                
+										<td> <label for="bonus">Bonus: @ <span id="bonusee"></span> %</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Amount = (Basic + Variable Dearness Allowance)*Percentage provided"><br><br>
+                                        <input type="number" id="bonus" name="bonus" step=".01" onchange="tot()"></td>
+									</tr>
+
+									<tr>
+										<td> <label for="leaved">Number of Leaves :
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Number of Leaves Allocated"><br>
+                                        <input type="number" id="leaved" name="leaved" step=".01" onchange="tot()"></td>
+                                
+                                        <td><label for="leave">Leave:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Amount = (Basic + Variable Dearness Allowance + 4 HRS EXTRA + Special Allowance + Housing Rent Allownce + Employee Provident Fund (EPF) + Employee State Insurance Corp. Insurance (ESIC)) / 26 * 1"><br><br>
+                                        <input type="number" id="leave" name="leave" step=".01" onchange="tot()"></td>
+                                
+										<td> <label for="nfh">National & Festival Holidays :</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Amount = (Basic + Variable Dearness Allowance + 4 HRS EXTRA + Special Allowance + Housing Rent Allownce + Employee Provident Fund (EPF) + Employee State Insurance Corp. Insurance (ESIC)) / 26 * 2"><br>
+                                        <input type="number" id="nfh" name="nfh" step=".01" onchange="tot()"></td>
+
+                                        <td><label for="uniform">Standard Addition(Extra) :</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Amount collected for providing uniform."><br><br>
+                                        <input type="number" id="uniform" name="uniform" step=".01" onchange="tot()"></td>
+
+										
+                                    </tr>   
+                                       <tr> <td> <label for="gratuityp">Gratuity Percentage:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Percentage of gratuity allocated to employee"><br><br>
+                                        <input type="number" id="gratuityp" name="gratuityp" step=".01" onchange="tot()"></td>
+                                        
+                                        <td>
+                                        <label for="gratuity">Gratuity @ <span id="gra"></span>%</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Amount = (Basic + Variable Dearness Allowance)*provided percentage"><br><br>
+                                        <input type="number" id="gratuity" name="gratuity" step=".01" onchange="tot()"></td>
+                                
+										<td> <label for="wo">Number of Sundays Reliever</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Sunday Reliever / Week off provided (if any)"><br><br>
+                                        <input type="number" id="wo" name="wo" step=".01" onchange="tot()"></td>
+                                
+										<td>  <label for="reliever">Reliever amount for <span id="rele"></span>&nbsp;days</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Amount = (Basic + Variable Dearness Allowance + 4 HRS EXTRA + Special Allowance + Housing Rent Allownce + Employee Provident Fund (EPF) + Employee State Insurance Corp. Insurance (ESIC))/ 26 * Number of Reliever entered"><br>
+                                        <input type="number" id="reliever" name="reliever" onchange="tot()" step=".01"></td>
+                                
+										
+                                </tr>
+
+
+                                     
+								<tr>
+                                    <td> <label for="serviceCharges">Service Charges: </label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Service Charge levied from our end."><br><br>
+                                        <input type="number" id="serviceCharges" name="serviceCharges" onchange="tot()" step=".01"></td>
+
+									<td>  <label for="billingPerPerson">Billing Per Person without GST:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Total Billing Amount Per Person without GST"><br><br>
+                                        <input type="number" id="billingPerPerson" name="billingPerPerson" step=".01"></td>
+                                
+										<td> <label for="numOfPersons">Number of Persons As Per Contract:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Number of Persons agreed As Per Contract"><br><br>
+                                        <input type="number" id="numOfPersons" name="numOfPersons" step=".01" onchange="getv()"></td>
+                                
+										      <td> <label for="total">Billing Total:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Total Bill amount after GST"><br><br>
+                                            <input type="number" id="total" name="total" step=".01"></td> 
+
+                                </tr>
+                                 <tr>
+                                <td>   <label for="gstp">Enter GST Precentage %:</label>
+                                    <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Percentage of GST"><br><br>
+                                    <input type="number" id="gstp" name="gstp" step=".01"></td> 
+
+                                       <td> <label for="cgst">CGST:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="CGST Amount"><br><br>
+                                        <input type="number" id="cgst" name="cgst" step=".01"></td>
+                                
+										<td> <label for="sgst">SGST:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="SGST Amount"><br><br>
+                                        <input type="number" id="sgst" name="sgst" step=".01"></td>
+                                
+                                        
+										<td>  <label for="igst">IGST Percentage:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Percentage of IGST"><br><br>
+                                        <input type="number" id="igstp" name="igstp"  step=".01"></td>
+                                
+										
+                                </tr>
+                                <tr>
+                                    <td>  <label for="igst">IGST:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="IGST Amount"><br><br>
+                                    <input type="number" id="igst" name="igst"  step=".01"></td>
+                                    <td>  
+                                        
+                                        <label for="cess">CESS:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="CESS (if any)"><br><br>
+                                        <input type="number" id="cess" name="cess"  step=".01" onchange="getv()">
+                                        </td><td>
+
+                                            <label for="gstid">GSTIN Number:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Employer's GSTIN Number"><br><br>
+                                            <input type="text" id="gstid" name="gstid" >
+                                            </td><td>
+
+                                        <label for="gst">Total GST:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Sum of GST"><br><br>
+                                        <input type="number" id="gst" name="gst"  step=".01"></td>
+                                    
+                                        
+
+                                       
+                                	</tr> 
+                                    <tr>
+
+                                  
+                                            
+										<td>  <label for="billingForDays">Billing Structure:</label>
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Method of billing."><br><br>
+                                        <input type="text" id="billingForDays" name="billingForDays" placeholder="Eg : Monthly"   step=".01"></td>
+                                
+                                        <td> <label for="dateOfContract">Date of Contract:</label> 
+                                            <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Date on which contract is signed"><br><br>
+                                           <input type="text" id="dateOfContract" name="dateOfContract" placeholder="Eg:DD/MM/YYYY"></td>
+                                           
+                                           	<td>
+                                            <label for="incharge">In-charge name :</label>                                            
+                                            <!-- <button type="button" class="btn btn-secondary" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Guard's ID Number" >i</button>  -->
+                                            <br><br>
+                                            <input type="text" id="incharge" name="incharge">
+											
+										</td>
+							
+                                           
+                                           
+                                           <td> <label for="billingStatus">Customer Status:</label>
+                                        <img src="./info.png" alt="" id="ttdesign" data-toggle="tooltip" data-placement="top" title="Current status of the customer"><br><br>
+                                              <select id="billingStatus" name="billingStatus" >
+                                            <option value="Active">Active</option>
+                                            <option value="InActive">InActive</option>
+                                        </select></td>
+                                       
+                                        </tr>
+
+
+
+
+
+                                       <!-- <tr> -->
+                                 <!-- <hr> -->
+                                 <!-- <hr> -->
+
+        <tr>
+
+            <td>
+  <!-- SALARY DIVISOR -->
+<label>Salary Divisor Type</label> <br>
+<select id="divisorType" name="divisorType" required>
+  <option value="">-- Select --</option>
+
+  <option value="CAL_EXCL_WO_1_30">Calendar Days (Excl. Weekly Off)</option>
+  <option value="CAL_EXCL_WO_26_25">26th–25th (Excl. Weekly Off)</option>
+  <option value="CAL_INCL_WO_1_30">Calendar Days (Incl. Weekly Off)</option>
+  <option value="CAL_EXCL_WO_21_20">21st–20th (Excl. Weekly Off)</option>
+  <option value="CAL_EXCL_4_WO">Monthly (Excl. 4 Weekly Offs)</option>
+  <option value="CAL_INCL_WO_26_25">26th–25th (Incl. Weekly Off)</option>
+    <option value="CAL_DAILY_26">26 days - Daily wages</option>
+
+</select>
+
+</tr>
+ 
+
+ 
+   <td>
+    <div class="col">
+      <label>Uniform</label> <br>
+      <!-- <input type="text" name="ptlimit" id="ptlimit"> -->
+       <select id="uniform" name="uniform">
+        <option value="">-- Select --</option>
+ <option value="A"> IF (31<15),200 ELSE 400  </option>
+  <option value="B">IF(number of calender days &lt; < 15 days),200 ELSE (400)</option>
+  <option value="C">Not Applicable</option>
+</select>
+    </div>
+  </div></td>    
+  
+
+
+ <td>
+    <div class="col">
+      <label>PT STATE</label> <br>
+      <!-- <input type="text" name="ptlimit" id="ptlimit"> -->
+       <select name="ptstate" id="ptstate">
+    <option value="">-- Select --</option>
+	<option value="AP">Andhra Pradesh</option>
+	<option value="AR">Arunachal Pradesh</option>
+	<option value="AS">Assam</option>
+	<option value="BR">Bihar</option>
+	<option value="CT">Chhattisgarh</option>
+	<option value="GA">Gujarat</option>
+	<option value="HR">Haryana</option>
+	<option value="HP">Himachal Pradesh</option>
+	<option value="JK">Jammu and Kashmir</option>
+	<option value="GA">Goa</option>
+	<option value="JH">Jharkhand</option>
+	<option value="KA">Karnataka</option>
+	<option value="KL">Kerala</option>
+	<option value="MP">Madhya Pradesh</option>
+	<option value="MH">Maharashtra</option>
+  <option value="MN">Manipur</option>
+  <option value="ML">Meghalaya</option>
+	<option value="MZ">Mizoram</option>
+	<option value="NL">Nagaland</option>
+	<option value="OR">Odisha</option>
+	<option value="PB">Punjab</option>
+	<option value="RJ">Rajasthan</option>
+	<option value="SK">Sikkim</option>
+	<option value="TN">Tamil Nadu</option>
+	<option value="TG">Telangana</option>
+	<option value="TR">Tripura</option>
+	<option value="UT">Uttarakhand</option>
+	<option value="UP">Uttar Pradesh</option>
+	<option value="WB">West Bengal</option>
+	<option value="AN">Andaman and Nicobar Islands</option>
+	<option value="CH">Chandigarh</option>
+	<option value="DN">Dadra and Nagar Haveli</option>
+	<option value="DD">Daman and Diu</option>
+	<option value="DL">Delhi</option>
+	<option value="LD">Lakshadweep</option>
+	<option value="PY">Puducherry</option>
+</select>
+    </div>
+  </div></td>    
+  
+  <td>
+    <div class="col">
+      <label>PT AMOUNT</label> <br>
+     <input type="number" id="ptamount" name="ptamount" readonly>
+    </div>
+  </div></td>
+
+	  
+</tr>
+   <td colspan="4">
+    <div class="col" style="text-align: center;">
+    <input class="sub" type="submit" value="Submit">
+    </div>
+  </td>
+
+</tr>
+
+                                        <br>
+                                
+							
+                                    </form>
+								</table> 
+							  </div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href=" " target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+						
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+	<script>
+		document.getElementById('basic').addEventListener('change', function () {
+    // const basic = this.value;
+    // console.log(dobValue);
+
+        if (basic < 10350) {
+            alert('Basic should not be less than 10350 (According to labour Act, By choosing lesser value you agree to VIOLATE LABOUR ACT).');
+            
+        }
+});
+
+// VDA
+document.getElementById('vda').addEventListener('change', function () {
+    const vda = this.value;
+    // console.log(dobValue);
+
+        if (vda < 3142) {
+            alert('Variable Dearness Allowance (VDA) should not be less than 3142 (According to labour Act, By choosing lesser value you agree to VIOLATE LABOUR ACT).');
+            
+        }
+});
+
+// WA and OT
+document.getElementById('washingAllowance').addEventListener('change', function () {
+    const washingAllowance = this.value;
+    // console.log(dobValue);
+
+        if (washingAllowance < 300) {
+            alert('Washing Allowance (WA) should not be less than 300 (According to labour Act, By choosing lesser value you agree to VIOLATE LABOUR ACT).');
+            
+        }
+        var base = document.getElementById('basic').value;
+        let vda = document.getElementById('vda').value;
+        var washing = document.getElementById('washingAllowance').value
+        // var fhrs = Number(base) + Number(vda) + Number(washing);
+        var ottemp = Number(base) + Number(vda);
+        var otp = ottemp / 2;
+         document.getElementById('overtimeCharges').value = RoundOff(otp);
+ // var fhrs_extra = fhrs / 2;
+        // document.getElementById('extra').value = fhrs_extra;
+bvw();   
+});
+
+// EPF
+document.getElementById('epfp').addEventListener('change', function () {
+    var basic = document.getElementById('basic').value;
+    var epfp = document.getElementById('epfp').value;
+    if(epfp<13){
+        alert('Employer Contribution -  (EPF) should not be less than 13% (According to labour Act, By choosing lesser value you agree to VIOLATE EPF ACT).');
+
+    }
+    document.getElementById("epp").innerHTML = epfp;
+    let vda = document.getElementById('vda').value;
+    
+    var final = Number(basic) + Number(vda);
+    var afte = final * Number(epfp/100); 
+
+    document.getElementById('epf').value = RoundOff(afte);
+    tot();
+});
+
+// ESIC
+document.getElementById('esicp').addEventListener('change', function () {
+    var basic = document.getElementById('basic').value;
+    var esicp = this.value;
+    if(esicp<3.25){
+        alert('Employer Contribution - (ESIC) should not be less than 3.25% (According to ESIC Act, By choosing lesser value you agree to ESIC LABOUR ACT).');
+
+    }
+    document.getElementById("esicc").innerHTML = this.value;
+    let vda = document.getElementById('vda').value;
+    var ot = document.getElementById('overtimeCharges').value;
+    var sa= document.getElementById('specialAllowance').value;
+    var hra= document.getElementById('hra').value;
+
+    var final = Number(basic) + Number(vda) +Number(ot)+Number(sa)+ Number(hra);
+    console.log(final);
+    var afte = final * Number(esicp/100); 
+
+    document.getElementById('esic').value = RoundOff(afte);
+    tot();
+});
+
+// Bonus
+document.getElementById('bonusp').addEventListener('change', function () {
+    var basic = document.getElementById('basic').value;
+    let vda = document.getElementById('vda').value;
+    var final = Number(basic) + Number(vda) ;
+    // console.log("basic +vda"+final);
+    // console.log(this.value);
+    var afte = final * (this.value/100);
+    document.getElementById("bonusee").innerHTML = this.value;
+    document.getElementById("bonus").value = RoundOff(afte);
+    tot();
+
+});
+
+// Leave and NFH
+document.getElementById('leaved').addEventListener('change', function () {
+    var basic = document.getElementById('basic').value;
+    var leavedp = this.value;
+    
+
+
+    let vda = document.getElementById('vda').value;
+    var washing = document.getElementById('washingAllowance').value
+    var ot = document.getElementById('overtimeCharges').value;
+    var sa= document.getElementById('specialAllowance').value;
+    var hra= document.getElementById('hra').value;
+    var esic =  document.getElementById('esic').value;
+    var epf =  document.getElementById('epf').value;
+
+
+    var final = Number(basic) + Number(vda) + Number(washing) + Number(ot) + Number(sa)+ Number(hra)+Number(esic) + Number(epf);
+    // console.log("after esic : "+final);
+    // console.log(basic+"v"+vda+"w"+washing+"ot"+ot)
+    var afte = (final / Number(leavedp))*1; 
+    var after = (final / Number(leavedp))*2; 
+
+    document.getElementById('leave').value = RoundOff(afte);
+    document.getElementById('nfh').value = RoundOff(after);
+    tot();
+
+});
+
+// Gratuity
+document.getElementById('gratuityp').addEventListener('change', function () {
+    var basic = document.getElementById('basic').value;
+    var grp = this.value;
+    if(grp<4.81){
+        alert('Gratuity should not be less than 4.81 (According to Gratuity Act, By choosing lesser value you agree to VIOLATE GRATUITY ACT).');
+
+    }
+    document.getElementById("gra").innerHTML = this.value;
+    let vda = document.getElementById('vda').value;
+
+    var final = Number(basic) + Number(vda);
+    // console.log(basic+"v"+vda+"w"+washing+"ot"+ot)
+    var afte = (final * Number(grp/100)); 
+
+    document.getElementById('gratuity').value = RoundOff(afte);
+    tot();
+});
+
+// Weekoff , billing per person 
+document.getElementById('wo').addEventListener('change', function () {
+    var basic = document.getElementById('basic').value;
+    var w = this.value;
+    document.getElementById("rele").innerHTML = this.value;
+    let vda = document.getElementById('vda').value;
+    var washing = document.getElementById('washingAllowance').value
+    var ot = document.getElementById('overtimeCharges').value;
+    var sa= document.getElementById('specialAllowance').value;
+    var hra= document.getElementById('hra').value;
+    var esic =  document.getElementById('esic').value;
+    var epf =  document.getElementById('epf').value;
+    var bonus= document.getElementById('bonus').value;
+    var leave= document.getElementById('leave').value;
+    var nfh= document.getElementById('nfh').value;
+    var gratuity= document.getElementById('gratuity').value;
+    var servicecharge = document.getElementById('serviceCharges').value;
+
+
+    var final = Number(basic) + Number(vda) +Number(washing)+Number(ot)+Number(sa)+ Number(hra)+Number(esic) + Number(epf);
+    var afte = (final / 26) * w;
+    // var bwithoutgst = Number(servicecharge)+Number(servi);
+    document.getElementById('reliever').value = RoundOff(afte);
+    // document.getElementById('billingPerPerson').value = bwithoutgst.toFixed(2);
+    tot();
+
+});
+
+// Numberof ppl 
+document.getElementById('gstp').addEventListener('change', function () {
+   
+    var billingPerPerson= document.getElementById('billingPerPerson').value;
+    var numOfPersons= document.getElementById('numOfPersons').value;
+    var billingForDays= document.getElementById('billingForDays').value;
+    var cgst= document.getElementById('cgst').value;
+    var sgst= document.getElementById('sgst').value;
+    var gst= document.getElementById('gst').value;
+    var igst= document.getElementById('igst').value;
+    var cess= document.getElementById('cess').value;
+
+
+    var billingStatus= document.getElementById('billingStatus').value;
+    
+
+
+    // console.log("totalpp"+totalpp);
+    var numberorpersonandgst = billingPerPerson * numOfPersons ;
+    var gspercent = Number(this.value) / 100 ;
+    var gsst = numberorpersonandgst * gspercent ;
+    //   document.getElementById('total').value = totalpp;
+    document.getElementById('cgst').value = RoundOff(gsst /2);
+    document.getElementById('sgst').value = RoundOff(gsst /2);
+    document.getElementById('gst').value = RoundOff(gsst);
+    // var finaltot = ( Number(totalapp)+Number(gst))* numOfPersons;
+    var igstv = Number(igst)+Number(cess)+Number(gsst)+Number(numberorpersonandgst);
+    var fullbill = RoundOff(igstv);
+
+    document.getElementById('total').value = RoundOff(fullbill);
+// tot();
+
+});
+
+document.getElementById('igstp').addEventListener('change', function () {
+    var billingPerPerson= document.getElementById('billingPerPerson').value;
+    var numOfPersons= document.getElementById('numOfPersons').value;
+    var numberorpersonandigst = billingPerPerson * numOfPersons ;
+    // var igstp = this.value;
+    let igstp = Number(this.value) / 100 ;
+    var igst = numberorpersonandigst * igstp ;
+    document.getElementById('igst').value=igst;
+    var fullbill = RoundOff(igst + numberorpersonandigst);
+    document.getElementById('total').value = RoundOff(fullbill);
+// tot();  
+
+});
+
+ 
+function getv(){
+
+//  console.log('alive');
+//    
+   var billingPerPerson= document.getElementById('billingPerPerson').value;
+   var numOfPersons= document.getElementById('numOfPersons').value;
+   var billingForDays= document.getElementById('billingForDays').value;
+   var igst =  document.getElementById('igst').value;
+   var cess = document.getElementById('cess').value
+ 
+//    var gst= document.getElementById('gst').value;
+   var billingStatus= document.getElementById('billingStatus').value;
+   
+//    console.log('alive2');
+
+
+   // console.log("totalpp"+totalpp);
+   var numberorpersonandgst = billingPerPerson * numOfPersons ;
+   var gspercent = (document.getElementById('gstp').value) / 100 ;
+   var gsst = numberorpersonandgst * gspercent ;
+   //   document.getElementById('total').value = totalpp;
+//    console.log('alive3');
+
+   document.getElementById('gst').value = RoundOff(gsst);
+   document.getElementById('cgst').value = RoundOff(gsst/2);
+
+   document.getElementById('sgst').value = RoundOff(gsst/2);
+
+   // var finaltot = ( Number(totalapp)+Number(gst))* numOfPersons;\
+   var values = Number(gsst) + Number(numberorpersonandgst) + Number(igst) + Number(cess) ;
+   var fullbill = values;
+//    document.getElementById('gst').value = gsst.toFixed(2);
+   document.getElementById('total').value = RoundOff(fullbill);
+// tot();
+// console.log('alive4');
+
+}
+
+
+    function tot(){
+   
+    var basic = document.getElementById('basic').value;
+    // var nop = this.value;
+    // document.getElementById("rele").innerHTML = this.value;
+    let vda = document.getElementById('vda').value;
+    var washing = document.getElementById('washingAllowance').value
+    var ot = document.getElementById('overtimeCharges').value;
+    var sa= document.getElementById('specialAllowance').value;
+    var hra= document.getElementById('hra').value;
+    var esic =  document.getElementById('esic').value;
+    var epf =  document.getElementById('epf').value;
+    var bonus= document.getElementById('bonus').value;
+    var leave= document.getElementById('leave').value;
+    var nfh= document.getElementById('nfh').value;
+    var gratuity= document.getElementById('gratuity').value;
+    var reliever= document.getElementById('reliever').value;
+    var serviceCharges= document.getElementById('serviceCharges').value;
+    var billingPerPerson= document.getElementById('billingPerPerson');
+    var uniform = document.getElementById('uniform').value;
+
+ 
+    var final = Number(basic) + Number(vda) +Number(washing)+Number(ot)+Number(sa)+ Number(hra)+Number(esic) + Number(epf)+Number(uniform);
+    // console.log("finappl"+ final)
+    var billingppWithoutGst = Number(final)+Number(bonus)+Number(leave)+Number(nfh)+Number(gratuity)+Number(reliever)+Number(serviceCharges);
+    billingPerPerson.value = RoundOff(billingppWithoutGst);
+    getv();
+
+}
+document.getElementById("igstp").addEventListener('change',()=>{
+var igstp = this.value;
+// var topt = 
+});
+</script>
+	<script src="js/app.js"></script>
+    <script>
+        // Function to handle form submission
+        document.getElementById('dataForm').addEventListener('submit', function(event) {
+        
+          // Prevent the default form submission
+          event.preventDefault();
+          showLoader();
+
+document.getElementById("dateOfContract").value=document.getElementById("dateOfContract").value + '.';
+          // Submit the form asynchronously
+          var form = event.target;
+          var formData = new FormData(form);
+          var xhr = new XMLHttpRequest();
+          xhr.open('POST', form.action, true);
+          xhr.onload = function () {
+            if (xhr.status === 200) {
+              if (xhr.responseText == 'done') {
+                alert("Data submitted successfully");
+                document.getElementById("loader").style.display ='none';
+                
+              } else {
+                alert("Data submitted successfully!");
+                    document.getElementById("loader").style.display ='none';
+              }
+            } else {
+              alert("Data not submitted! kindly verify in client database!");
+    
+            }
+          };
+          xhr.send(formData);
+        });
+
+
+        function bvw() {
+            var basic = document.getElementById('basic').value;
+    // var nop = this.value;
+    // document.getElementById("rele").innerHTML = this.value;
+    let vda = document.getElementById('vda').value;
+    var washing = document.getElementById('washingAllowance').value;
+    // console.log(washing);
+    var ot = document.getElementById('overtimeCharges').value;
+    var sa= document.getElementById('specialAllowance').value;
+    var hra= document.getElementById('hra').value;
+    var esic =  document.getElementById('esic').value;
+    var epf =  document.getElementById('epf').value;
+    var bonus= document.getElementById('bonus').value;
+    var leave= document.getElementById('leave').value;
+    var nfh= document.getElementById('nfh').value;
+    var gratuity= document.getElementById('gratuity').value;
+    var reliever= document.getElementById('reliever').value;
+    var serviceCharges= document.getElementById('serviceCharges').value;
+    var billingPerPerson= document.getElementById('billingPerPerson');
+    var uniform = document.getElementById('uniform').value;
+
+    // const washingAllowance = this.value;
+    // console.log(dobValue);
+
+//  var fhrs_extra = fhrs / 2;
+//         document.getElementById('extra').value = fhrs_extra;
+    
+   
+            //    OT
+        var ottemp = Number(basic) + Number(vda);
+        var otp = ottemp / 2;
+         document.getElementById('overtimeCharges').value = RoundOff(otp);
+       
+    //    EPF
+         var epfp = document.getElementById('epfp').value;
+         var afte = ottemp * Number(epfp/100); 
+         document.getElementById('epf').value = RoundOff(afte);
+        
+        // ESIC
+        var esicp = document.getElementById('esicp').value;
+        var esic_cal = Number(basic) + Number(vda) +Number(ot)+Number(sa)+ Number(hra);
+        var esic_final = esic_cal * Number(esicp/100); 
+        document.getElementById('esic').value = RoundOff(esic_final);
+
+        // BONUS
+        var b_percent = document.getElementById('bonusp').value;
+        var bonus_final = ottemp * (b_percent/100);
+    document.getElementById("bonus").value = RoundOff(bonus_final);
+
+    // Leave and nfh
+    var leavedp = document.getElementById('leaved').value;
+    var l_nfh = Number(basic) + Number(vda) +Number(washing)+Number(ot)+Number(sa)+ Number(hra)+Number(esic) + Number(epf);
+    // console.log("after esic : "+final);
+    // console.log(basic+"v"+vda+"w"+washing+"ot"+ot)
+    var leave_amt = (l_nfh / Number(leavedp))*1 + 0; 
+    var nfh_amt = (l_nfh / Number(leavedp))*2 + 0; 
+
+    document.getElementById('leave').value = RoundOff(leave_amt);
+    document.getElementById('nfh').value = RoundOff(nfh_amt);
+
+    // Gratuity
+    var grp = document.getElementById('gratuityp').value;
+    var gr_amt = (ottemp * Number(grp/100)); 
+    document.getElementById('gratuity').value = RoundOff(gr_amt);
+
+    //Week off
+    var week_off = document.getElementById('wo').value;
+    var week_val = (l_nfh / 26)*week_off; 
+    document.getElementById('reliever').value = RoundOff(week_val);
+tot();
+        }
+      </script>
+       <script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script>
+</body>
+
+</html>

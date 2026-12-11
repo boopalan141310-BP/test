@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+
+	<title>Muster Roll</title>
+  <link rel="stylesheet" href="./loader.css">
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+
+  <!-- Select2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+  <!-- Select2 JS (AFTER jQuery) -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        th{
+          border: 1px solid black;
+            font-weight: bold;
+        }
+        textarea{
+          border: none;
+        }
+        table{
+          border: 1px solid;
+          overflow: auto;
+        }
+        button{
+          padding: 5px;
+          background-color: #4caf50;
+          /*color: white;*/
+          font-weight: bolder;
+          border-radius: 2px;
+        }
+	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+   #spanny{
+    color: blue;
+    float: right;
+    font-size:15px ;
+
+    }
+
+    /* Tree indentation */
+.shift-tree {
+    padding-left: 10px;
+}
+.sidebar-content {
+    height: 100%;
+    max-height: 100vh;
+    overflow-y: auto;      /* SIDEBAR scroll */
+    overflow-x: hidden;
+    padding-bottom: 30px;
+}
+
+/* Dot indicator for sub menus */
+/* 
+/* Icon spacing */
+.sidebar-link i {
+    margin-right: 8px;
+}
+  
+  .badge-new {
+    background-color: #ff4757;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+    animation: pulse 1.5s infinite;
+}
+/* li{
+  list-style-type: none !important;
+  display: inline;
+  padding:-20px;
+} */
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255,71,87,0.7); }
+    70%  { box-shadow: 0 0 0 6px rgba(255,71,87,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,71,87,0); }
+}
+
+
+/* Scroll container */
+#tableScrollWrapper {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #ccc;
+}
+
+
+/* Sticky column header row */
+#custom-table tr:nth-child(5) th {
+  position: sticky;
+  top: 0;
+  background-color: #e8f0ff;   /* 👈 CHANGE THIS */
+  color: #000;                /* text color */
+  z-index: 20;
+  border-bottom: 2px solid #4a6cf7;
+}
+
+
+/* Optional: keep first 4 columns sticky */
+#custom-table th:nth-child(-n+5),
+#custom-table td:nth-child(-n+5) {
+  position: sticky;
+  left: 0;
+  background: #ffffff;
+  z-index: 15;
+}
+#custom-table td:first-child,
+#custom-table th:first-child {
+  text-align: center;
+  font-weight: bold;
+  background-color: #f3f6ff;
+}
+
+.active{
+  background-color: #EDF2A1 !important;
+  color: #3F51B5 !important;
+  font-weight: bold !important;
+}
+
+      
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+
+
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+ <script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'ops_silicon@symbiosistech.in'){
+	// alert('u good');
+  }
+
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script> 
+<body>
+  <div id="page-loader" style="display: none;">
+  <div class="loader" id="loader" ></div>
+</div>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> 
+<!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span> -->
+  </a>                       <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     <ul class="sidebar-nav">
+
+    <li class="sidebar-header">
+        Operations Record
+        <span class="badge badge-new">NEW</span>
+    </li>
+
+    
+    <!-- Normal Duty -->
+    <li class="sidebar-item">
+        <span class="sidebar-link ">
+            <i class="align-middle" data-feather="layers"></i>
+            Normal Duty
+        </span>
+    </li>
+
+    <li class="sidebar-dot active">
+        <a class="sidebar-link active" href="musterforp.html">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    
+        <i data-feather="book"class="active"></i> Muster Roll (P)
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="musterpicturefornew.html">
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i data-feather="camera"></i> Picture Muster
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="musterfortime.html.html">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <i data-feather="clock"></i> Timings Muster
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="mustershift.html">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <i data-feather="shuffle"></i> Shift Muster
+        </a>
+    </li>
+
+    <!-- Other Records -->
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="./otmuster.html">
+            <i data-feather="clock"></i> OT Records
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="./womuster.html">
+            <i data-feather="clock"></i> WO / NFH Records
+        </a>
+    </li>
+
+    <!-- Regularisation -->
+    <li class="sidebar-item">
+        <a class="sidebar-link" href="./regular.html">
+            <i class="align-middle" data-feather="user-check"></i>
+            <span class="align-middle">Regularisation</span>
+        </a>
+    </li>
+
+</ul>
+    <br/><br/><br/>
+
+       
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology 
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+       <!-- <button id="refresh">Refresh</button><br> -->
+
+                            <a href="./homeoperations.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=""><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href=""><i class="align-middle me-1" data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+	
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+								
+								<div class="card-body table-responsive">
+								    <h2>NORMAL DUTY UNIT WISE (P - Present ,  A - Absent)</h2>
+								    	
+<p id="blck">
+
+                  <label for="idInput">Select Unit ID:</label>
+                  <select id="unitlist">  <option value="">Select Unit</option></select>
+   
+                       <label>Selected Unit : <input type="text" id="idInput"></label>  
+
+<br/>
+                                      <label for="sheetSelector">Select Month:</label>
+                                      <select id="sheetSelector" >
+                                        <option value="">--Select--</option>
+                                        <option value="January">January</option>
+                                        <option value="February">February</option>
+                                        <option value="March">March</option>
+                                        <option value="April">April</option>
+                                        <option value="May">May</option>
+                                        <option value="June">June</option>
+                                        <option value="July">July</option>
+                                        <option value="August">August</option>
+                                        <option value="September">September</option>
+                                        <option value="October">October</option>
+                                        <option value="November">November</option>
+                                        <option value="December">December</option>
+                                      </select>
+                                    
+                                      <!-- <input type="text" id="idInput" oninput="loadSheet()"> -->
+                                    
+                                    
+
+                                     Enter the year : <label for="year"><input type="number" id="year"></label><br/>
+                                      <button style="color : white" onclick="loadSheet()">Get Muster</button>
+                                      <button style="color : white" onclick="downloadAsPDF()">Download as PDF</button>
+                                                        <button id="exportBtn" style="color : white">Export to Excel</button> 
+                                                        <!-- <button onclick="countval()" style="color: white;">Present Count</button>  -->
+                                                        <span>Total count : <span id="totauth"></span></span>
+<br>
+
+                                      <span>Monthly - Budgeted Staff  =  <span id="totstaff"></span></span>,&nbsp;&nbsp;
+
+                                      <span>Budgeted duties = <span id="noofrows"></span></span>, &nbsp;&nbsp;<span>Actual duties recorded : <span id="countt"></span> </span>&nbsp;&nbsp;<span>Shortage Duties = <span id="shortage" style="color:red;font-weight : bold;"></span></span>
+
+                                       <p>Today - Budgeted duties : <span id="ttd"></span> <span>&nbsp;&nbsp; Actual duties Recorded : <span id="act"> </span></span> &nbsp;&nbsp;
+                                      <span>Shortage Today : <span id="short"  style="color:red;font-weight : bold;"></span> </span>
+                                       </p>
+
+                                    
+
+   
+	<div class="container1">
+<div id="pdfContainer">
+
+        <div id="tableScrollWrapper">
+  <div id="tableContainer"></div>
+</div>
+
+        <br><br> <hr>
+        <p style="display: inline;">Customer Name Signature and Seal  </p> 
+      <p style="float: right; margin-bottom: 0%;"> Area Manager Signature <br></p> <br><b>*Mandatory</b>
+        <p style="float: inline-end;"> 
+          ISO 9001 : 2015</p></div>
+<br><br>
+
+ <script>
+     function countTodayPresent(tableId) {
+  const table = document.getElementById(tableId);
+  if (!table) return 0;
+
+  const rows = table.querySelectorAll("tr");
+
+  const HEADER_ROWS = 5; // your fixed header block
+  const today = String(new Date().getDate());
+
+  if (rows.length <= HEADER_ROWS) return 0;
+
+  // Find today's column index from the column-header row
+  const headerCells = rows[HEADER_ROWS - 1].cells;
+  let todayColIndex = -1;
+
+  for (let i = 0; i < headerCells.length; i++) {
+    if (headerCells[i].innerText.trim() === today) {
+      todayColIndex = i;
+      break;
+    }
+  }
+
+  if (todayColIndex === -1) return 0;
+
+  let presentCount = 0;
+  let dataRowIndex = 0;
+
+  // Loop only data rows
+  for (let i = HEADER_ROWS; i < rows.length; i++) {
+
+    // Count only IN rows (first row of each pair)
+    if (dataRowIndex % 2 === 0) {
+      const cellText =
+        rows[i].cells[todayColIndex]?.innerText.trim();
+
+      if (cellText === "P") {
+        presentCount++;
+      }
+    }
+
+    dataRowIndex++;
+  }
+
+  return presentCount;
+}
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const table = document.getElementById('custom-table');
+    const workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+    const wbout = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    saveAs(new Blob([wbout], { type: 'application/octet-stream' }), 'data.xlsx');
+  });
+
+</script>
+
+      <script>
+            document.getElementById('year').value = new Date().getFullYear();
+
+        // var count = 0;
+        function createTable(data) {
+          const tableBody = document.querySelector('#custom-table tbody');
+      
+          data.forEach((rowData, index) => {
+            const tableRow = document.createElement('tr');
+      
+            rowData.forEach((cellData, cellIndex) => {
+              const tableCell = document.createElement('td');
+              tableCell.textContent = cellData.replace(/"/g, ''); // Remove quotation marks
+      
+              // Highlight header row
+              if (index === 0) {
+                tableCell.style.fontWeight = 'bold';
+              }
+      
+              // Add class to alternating rows for styling
+              // if (index % 2 === 0) {
+              //   tableRow.classList.add('even-row');
+              // }
+      
+              tableRow.appendChild(tableCell);
+            });
+      
+            tableBody.appendChild(tableRow);
+
+            
+          });
+        }
+       
+  function loadSheet() {
+    showLoader();
+
+  var yearval = document.getElementById("year").value;
+    var selectedSheet = document.getElementById('sheetSelector').value+yearval;
+     var selectedId = document.getElementById('idInput').value;
+
+var webAppUrl = 'https://www.symbiosistech.in/SILICON/OPS/normalduty.php';
+    var xhr = new XMLHttpRequest();
+xhr.onreadystatechange = function () {
+  if (xhr.readyState === 4) {
+    if (xhr.status === 200) {
+      var responseText = xhr.responseText.trim(); // Remove extra spaces
+      
+      // Check if the response is an error message instead of JSON
+      if (responseText.toLowerCase().startsWith("error")) {
+        alert("Data is unavailable for the given month" );
+        hideLoader();
+        return;
+      }
+
+      try {
+        var responseData = JSON.parse(responseText);
+        updateTable(responseData);
+      } catch (e) {
+        alert("Invalid response format: " + responseText);
+        hideLoader();
+      }
+    } else {
+      alert("No data found for the selected details.");
+      hideLoader();
+    }
+  }
+};
+
+xhr.open('GET', webAppUrl + '?sheet=' + selectedSheet + '&id=' + selectedId, true);
+xhr.send();
+
+  }
+
+
+  function DaysInMonth(monthName, year) {
+    var date = new Date(year, new Date(Date.parse(monthName + " 1, " + year)).getMonth() + 1, 0);
+    return date.getDate();
+}
+
+
+function extractNumber(text) {
+  const m = String(text).match(/\d+/);
+  return m ? m[0] : "";
+}
+function extractIdBeforeSlash(value) {
+  if (!value) return '';
+  return String(value).split('/')[0]; // takes only first part
+}
+
+// function updateTable(sheetContents) {
+
+//   // 🔒 Safety check
+//   if (!sheetContents || !sheetContents.rows || sheetContents.rows.length === 0) {
+//     alert("No attendance data found for this ID");
+//     hideLoader();
+//     return;
+//   }
+
+//   let table = '<table border="1" style="width:100%" id="custom-table">';
+
+//   /* ================= HEADER ================= */
+//   table += `
+//     <tr>
+//       <td rowspan="4"><img src="./siliconlogo.png" width="200"></td>
+//       <td colspan="5">Silicon Facilities Services Pvt. Ltd.</td>
+//       <td colspan="15">Form XVI</td>
+//       <td colspan="18">Name & Location of Principal Employer</td>
+//     </tr>
+//     <tr>
+//       <td colspan="5">Corporate Office : 32/1, 1st Floor, PSR Marvel, Bellary Rd, Vinayakanagar </td>
+//       <td rowspan="2" colspan="15" style="font-size:20px">MUSTER ROLL</td>
+//       <td colspan="15" id="cnames"></td>
+//     </tr>
+//     <tr>
+//       <td colspan="5">Hebbal, Bengaluru</td>
+//     </tr>
+//     <tr>
+//       <td colspan="5">Mail us at :</td>
+//       <td colspan="15">Prescribed under Labour (R&A) Rules</td>
+//     </tr>
+//   `;
+
+//   /* ================= COLUMN HEADERS ================= */
+//   table += '<tr>';
+//   table += '<th>ID</th>';
+//   table += '<th style="display:none;">UNIT</th>';
+//   table += '<th>RANK</th>';
+//   table += '<th>NAME</th>';
+
+//   // Always show 31 days
+//   for (let d = 1; d <= 31; d++) {
+//     table += `<th>${d}</th>`;
+//   }
+
+//   table += '<th>Total</th>';
+//   table += '</tr>';
+
+//   /* ================= DATA ROWS ================= */
+//   let grandTotal = 0;
+
+//   sheetContents.rows.forEach((row, index) => {
+
+//     // 🔑 VERY IMPORTANT: pad missing days
+//     row.cells = row.cells || [];
+//     row.cells.length = 31;
+//     row.cells = row.cells.map(c => c || { status: "A" });
+
+//     table += '<tr>';
+
+// // table += `<td>${extractNumber(row.name)}</td>`;
+// //     table += `<td style="display:none;">${sheetContents.customerName}</td>`;
+// //     table += `<td>-</td>`;
+// //     table += `<td>${row.name}</td>`;
+// table += `<td>${extractNumber(row.raw[0])}</td>`; // Sheet Col A
+// table += `<td style="display:none;">${row.raw[1]}</td>`;                // Sheet Col B
+// table += `<td>${row.raw[2] || '-'}</td>`;         // Sheet Col C (if any)
+// table += `<td>${row.raw[3]}</td>`;                // Sheet Col B
+
+
+//     let present = 0;
+
+//     row.cells.forEach(cell => {
+//         //for P
+//     //   if (cell.status === "P") {
+//     //     table += '<td>P</td>';
+//     //     present++;
+//     //     grandTotal++;
+//     //   } else {
+//     //     table += '<td>A</td>';
+//     //   }
+//     //for image
+//     if (cell.status === "P" && cell.duty) {
+//   table += `
+//     <td title="Time: ${cell.time || '-'} | Duty: ${cell.duty || '-'}">
+//      ${cell.duty}
+//     </td>
+//   `;
+//   present++;
+//   grandTotal++;
+// } else {
+//   table += '<td>A</td>';
+// }
+
+//     });
+
+//     table += `<td>${present}</td>`;
+//     table += '</tr>';
+//   });
+
+//   table += '</table>';
+
+//   /* ================= RENDER ================= */
+//   document.getElementById('tableContainer').innerHTML = table;
+//   document.getElementById('cnames').innerHTML = sheetContents.customerName || '';
+//   document.getElementById('countt').innerHTML = grandTotal;
+//   document.getElementById('totstaff').innerHTML = sheetContents.totstaff || 0;
+
+//   hideLoader();
+// }
+  function sumLastColumn(tableId) {
+  const table = document.getElementById(tableId);
+ const rows = document
+    .getElementById(tableId)
+    .querySelectorAll("tr");
+
+  let sum = 0;
+
+  // start from 1 to skip header row
+  for (let i = 1; i < rows.length; i++) {
+    const cells = rows[i].children;
+    sum += Number(cells[cells.length - 1].innerText) || 0;
+  }
+
+  return sum;
+}
+
+// function updateTable(sheetContents) {
+// // var count = 0;
+//   if (!sheetContents || !sheetContents.rows || sheetContents.rows.length === 0) {
+//     alert("No attendance data found");
+//     hideLoader();
+//     return;
+//   }
+
+//   let table = '<table border="1" style="width:100%" id="custom-table">';
+
+//   /* ================= HEADER ================= */
+//   table += `
+//     <tr>
+//       <td rowspan="4"><img src="./siliconlogo.png" width="200"></td>
+//       <td colspan="5">Silicon Facilities Services Pvt. Ltd.</td>
+//       <td colspan="15">Form XVI</td>
+//       <td colspan="18">Name & Location of Principal Employer</td>
+//     </tr>
+//     <tr>
+//       <td colspan="5">
+//         Corporate Office : 32/1, 1st Floor, PSR Marvel, Bellary Rd, Vinayakanagar
+//       </td>
+//       <td rowspan="2" colspan="15" style="font-size:20px">MUSTER ROLL</td>
+//       <td colspan="15" id="cnames"></td>
+//     </tr>
+//     <tr>
+//       <td colspan="5">Hebbal, Bengaluru</td>
+//     </tr>
+//     <tr>
+//       <td colspan="5">Mail us at :</td>
+//       <td colspan="15">Prescribed under Labour (R&A) Rules</td>
+//     </tr>
+//   `;
+
+//   /* ================= COLUMN HEADERS ================= */
+//   table += '<tr>';
+//   table += '<th>ID</th>';       // A
+//   table += '<th>UNIT ID</th>';  // B
+//   table += '<th>RANK</th>';     // C
+//   table += '<th>NAME</th>';     // D
+
+//   // Dates as numbers 1–31 (columns E onwards)
+//   for (let d = 1; d <= 31; d++) {
+//     table += `<th>${d}</th>`;
+//   }
+
+//   table += '<th>Total</th>'; // AJ
+//   table += '</tr>';
+
+//   /* ================= DATA ROWS ================= */
+//   sheetContents.rows.forEach(row => {
+
+//     table += '<tr>';
+
+//     // EXACT mapping from sheet
+// table += `<td>${extractIdBeforeSlash(row.raw[0])}</td>`;
+//     table += `<td>${row.raw[1] || ''}</td>`; // unitid
+//     table += `<td>${row.raw[2] || ''}</td>`; // rank
+//     table += `<td>${row.raw[3] || ''}</td>`; // name
+
+//     // Attendance: column E onwards (31 days)
+// //     row.cells.length = 31;
+// //     row.cells = row.cells.map(c => c || { status: "A" });
+
+
+    
+// //   row.cells.forEach(cell => {
+// //   if (cell.status === "P") {
+// //     table += `<td>P</td>`;
+// //   } else {
+// //     table += '<td>A</td>';   // 👈 blank instead of A
+// //   }
+// // }
+
+// // );
+
+// row.cells.length = 31;
+// row.cells = row.cells.map(c => c || { status: "A" });
+
+// const today = new Date().getDate();
+// const now = new Date();
+// const currentMonth = now.getMonth() + 1; // 1–12
+// const currentYear = now.getFullYear();
+// var yearval = document.getElementById("year").value;
+//     var selectedSheet = document.getElementById('sheetSelector').value;
+// const isCurrentMonth =
+//   Number(selectedSheet) === currentMonth &&
+//   Number(yearval) === currentYear;
+
+
+// // row.cells.forEach((cell, index) => {
+// //   const dayNumber = index + 1;
+
+// //   // FUTURE dates → blank
+// //   if (isCurrentMonth && dayNumber > today) {
+// //     table += `<td></td>`;
+// //     return;
+// //   }
+
+// //   // TODAY → show P only
+// //   if (isCurrentMonth && dayNumber === today) {
+// //     if (cell.status === "P") {
+// //       table += `<td>P</td>`;
+// //     } else {
+// //       table += `<td></td>`;
+// //     }
+// //     return;
+// //   }
+
+// //   // PAST dates → P or A
+// //   if (cell.status === "P") {
+// //     table += `<td>P</td>`;
+// //   } else {
+// //     table += `<td>A</td>`;
+// //   }
+// // });
+// row.cells.forEach((cell, index) => {
+//   const dayNumber = index + 1;
+
+//   // FUTURE days of CURRENT month → blank
+//   if (isCurrentMonth && dayNumber > today) {
+//     table += `<td></td>`;
+//     return;
+//   }
+
+//   // TODAY (CURRENT month only) → show P only
+//   if (isCurrentMonth && dayNumber === today) {
+//     table += cell.status === "P" ? `<td>P</td>` : `<td></td>`;
+//     return;
+//   }
+
+//   // ALL past days (including past months) → P / A
+//   table += cell.status === "P" ? `<td>P</td>` : `<td>A</td>`;
+// });
+
+
+
+//     // Total from SHEET (last column)
+//     const totalFromSheet = row.raw[row.raw.length - 1] || '';
+//     table += `<td>${totalFromSheet}</td>`;
+//     table += '</tr>';
+        
+//   });
+
+//   table += '</table>';
+
+
+//     var noofrows;
+// // var yearval = document.getElementById("year").value;
+// //     var selectedSheet = document.getElementById('sheetSelector').value; 
+//     var daysInMonth = DaysInMonth(selectedSheet, yearval);
+//   /* ================= RENDER ================= */
+//   document.getElementById('tableContainer').innerHTML = table;
+//   document.getElementById('cnames').innerHTML = sheetContents.customerName || '';
+//   document.getElementById('totstaff').innerHTML = sheetContents.totstaff || '';
+//     //   document.getElementById('countt').innerHTML = count/2;
+// document.getElementById("countt").innerText =  sumLastColumn("custom-table");
+//     document.getElementById('noofrows').innerHTML = Number(sheetContents.totstaff)* Number(daysInMonth);
+//         document.getElementById('shortage').innerHTML = Number(document.getElementById('noofrows').innerHTML)-Number(document.getElementById('countt').innerHTML) ;
+//       document.getElementById('ttd').innerHTML = Number(document.getElementById('noofrows').innerHTML)/Number(daysInMonth);
+//       document.getElementById("act").innerText =
+//   countTodayPresent("custom-table");
+//         document.getElementById('short').innerHTML = Number(document.getElementById('ttd').innerHTML)-Number(document.getElementById('act').innerHTML) ;
+
+
+
+
+//   hideLoader();
+// }
+function updateTable(sheetContents) {
+  if (!sheetContents || !sheetContents.rows || sheetContents.rows.length === 0) {
+    alert("No attendance data found");
+    hideLoader();
+    return;
+  }
+
+  let table = '<table border="1" style="width:100%" id="custom-table">';
+
+  /* ================= HEADER ================= */
+  table += `
+    <tr>
+      <td rowspan="4"><img src="./logo.png" width="90px"></td>
+      <td colspan="5" style="text-align:center">Silicon Facilities Services Pvt. Ltd.</td>
+      <td colspan="15">Form XVI</td>
+      <td colspan="18">Name & Location of Principal Employer</td>
+    </tr>
+    <tr>
+      <td colspan="5">
+        Green Garden Layout, Manipal Country Rd
+      </td>
+      <td rowspan="2" colspan="15" style="font-size:20px">MUSTER ROLL</td>
+      <td colspan="15" id="cnames"></td>
+    </tr>
+    <tr>
+      <td colspan="5">Singasandra, Bengaluru, Karnataka 560068</td>
+    </tr>
+    <tr>
+      <td colspan="5">Mail us at :info@siliconfacility.com</td>
+      <td colspan="15">Prescribed under Labour (R&A) Rules</td>
+    </tr>
+  `;
+
+  /* ================= COLUMN HEADERS ================= */
+  table += '<tr>';
+table += '<th>SI NO</th>';
+table += '<th>ID</th>';
+  table += '<th>UNIT ID</th>';
+  table += '<th>RANK</th>';
+  table += '<th>NAME</th>';
+
+  for (let d = 1; d <= 31; d++) {
+    table += `<th>${d}</th>`;
+  }
+
+  table += '<th>Total</th>';
+  table += '</tr>';
+
+  /* ================= DATE SETUP ================= */
+  const today = new Date().getDate();
+  
+  const now = new Date();
+  const currentMonth = now.getMonth() + 1;
+  const currentYear = now.getFullYear();
+
+  const yearval = document.getElementById("year").value;
+  const selectedSheet = document.getElementById("sheetSelector").value;
+
+  const monthMap = {
+    January: 1, February: 2, March: 3, April: 4,
+    May: 5, June: 6, July: 7, August: 8,
+    September: 9, October: 10, November: 11, December: 12
+  };
+
+  const isCurrentMonth =
+    monthMap[selectedSheet] === currentMonth &&
+    Number(yearval) === currentYear;
+    var countexsrows = 0; 
+  /* ================= DATA ROWS ================= */
+for (let i = 0; i < sheetContents.rows.length; i += 2) {
+
+  const row1 = sheetContents.rows[i];
+  const row2 = sheetContents.rows[i + 1];
+
+  /* ---------- FIRST ROW ---------- */
+table += '<tr>';
+
+table += `<td rowspan="2">${(i / 2) + 1}</td>`;   // 👈 SI NO
+table += `<td rowspan="2">${extractIdBeforeSlash(row1.raw[0])}</td>`;
+
+  table += `<td rowspan="2">${row1.raw[1] || ''}</td>`;
+  table += `<td rowspan="2">${row1.raw[2] || ''}</td>`;
+  table += `<td rowspan="2">${row1.raw[3] || ''}</td>`;
+
+  row1.cells.length = 31;
+  row1.cells = row1.cells.map(c => c || { status: "" });
+
+  row1.cells.forEach((cell, index) => {
+    const day = index + 1;
+
+    if (isCurrentMonth && day > today) {
+      table += `<td></td>`;
+    } else if (isCurrentMonth && day === today) {
+      table += cell.status === "P" ? `<td>P</td>` : `<td></td>`;
+    } else {
+      table += cell.status === "P" ? `<td>P</td>` : `<td>A</td>`;
+    }
+  });
+
+  table += `<td rowspan="2">${row1.raw[37] || ''}</td>`;
+  table += '</tr>';
+
+  /* ---------- SECOND ROW ---------- */
+  table += '<tr>';
+
+  row2.cells.length = 31;
+  row2.cells = row2.cells.map(c => c || { status: "" });
+
+  row2.cells.forEach((cell, index) => {
+    const day = index + 1;
+
+    if (isCurrentMonth && day > today) {
+      table += `<td></td>`;
+    } else if (isCurrentMonth && day === today) {
+      table += cell.status === "P" ? `<td>P</td>` : `<td></td>`;
+    } else {
+      table += cell.status === "P" ? `<td>P</td>` : `<td>A</td>`;
+    }
+  });
+
+  table += '</tr>';
+}
+
+// boopalan
+// Total employee
+table += '<tr>';
+table += '<th colspan="5" style="text-align:right">Total Employee</th>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+table +='<td class="emptotal"></td>';
+
+
+table += '</tr>';
+// present total
+table += '<tr>';
+table += '<th colspan="5" style="text-align:right">Present Count</th>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+table +='<td class="prestotal"></td>';
+// table +='<td id="grandPresentTotal"></td>';
+
+
+table += '</tr>';
+// absent total
+table += '<tr>';
+table += '<th colspan="5" style="text-align:right">Absent Count</th>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+table +='<td class="abstotal"></td>';
+
+
+table += '</tr>';
+
+  table += '</table>';
+document.getElementById("totauth").innerHTML =countexsrows/2;
+/* ================= FOOTER CALCULATIONS ================= */
+  const daysInMonth = DaysInMonth(selectedSheet, yearval);
+
+  document.getElementById('tableContainer').innerHTML = table;
+  document.getElementById('cnames').innerHTML = sheetContents.customerName || '';
+  document.getElementById('totstaff').innerHTML = sheetContents.totstaff || '';
+
+  document.getElementById("countt").innerText =
+    sumLastColumn("custom-table");
+
+  document.getElementById('noofrows').innerHTML =
+    Number(sheetContents.totstaff) * Number(daysInMonth);
+
+  document.getElementById('shortage').innerHTML =
+    Number(document.getElementById('noofrows').innerHTML) -
+    Number(document.getElementById('countt').innerHTML);
+
+  document.getElementById('ttd').innerHTML =
+    Number(document.getElementById('noofrows').innerHTML) / Number(daysInMonth);
+
+  document.getElementById("act").innerText =
+    countTodayPresent("custom-table");
+
+  document.getElementById('short').innerHTML =
+    Number(document.getElementById('ttd').innerHTML) -
+    Number(document.getElementById('act').innerHTML);
+countval();
+  hideLoader();
+  
+}
+
+// ADDING DAILY COUNT
+function countval() {
+    const table = document.getElementById("custom-table");
+    const rows = table.getElementsByTagName("tr");
+
+    let presentTotals = new Array(31).fill(0);
+    let employeeTotals = new Array(31).fill(0);
+    let absentTotals = new Array(31).fill(0);
+    // let grandPresentTotal = 0;
+
+    // Employee rows start from index 5 and every 2nd row
+    // for (let i = 5; i < rows.length - 3; i += 2) {
+    for (let i = 5; i < rows.length - 1; i += 2) {
+        const cells = rows[i].getElementsByTagName("td");
+
+        for (let day = 0; day < 31; day++) {
+            const cell = cells[5 + day];
+
+            if (cell) {
+                const value = cell.textContent.trim().toUpperCase();
+
+                // Count total employees for the day
+                // (any non-empty attendance mark)
+                if (value !== "") {
+                    employeeTotals[day]++;
+                }
+
+                // Count present
+                if (value === "P") {
+                    presentTotals[day]++;
+                    // grandPresentTotal++;
+                }
+            }
+        }
+    }
+
+    // Calculate absent total
+    for (let day = 0; day < 31; day++) {
+        absentTotals[day] = employeeTotals[day] - presentTotals[day];
+    }
+
+    // Fill Present Count row
+    const presentCells = document.querySelectorAll(".prestotal");
+    presentCells.forEach((cell, index) => {
+        cell.textContent = presentTotals[index] || 0;
+        cell.style.textAlign = "center";
+    });
+
+    // Fill Total Employee row
+    const employeeCells = document.querySelectorAll(".emptotal");
+    employeeCells.forEach((cell, index) => {
+        cell.textContent = employeeTotals[index] || 0;
+        cell.style.textAlign = "center";
+    });
+
+    // Fill Absent Total row
+    const absentCells = document.querySelectorAll(".abstotal");
+    absentCells.forEach((cell, index) => {
+        cell.textContent = absentTotals[index] || 0;
+        cell.style.textAlign = "center";
+    });
+     // Show grand total present
+    // document.getElementById("grandPresentTotal").textContent = grandPresentTotal;
+}
+
+
+  function showError(error) {
+    alert(error);
+  }
+
+function downloadAsPDF() {
+  const tableContainer = document.getElementById('pdfContainer');
+
+  if (!tableContainer) {
+    alert("❌ Table not found. Please generate the table first.");
+    return;
+  }
+
+  try {
+    const opt = {
+      margin:       0.3,
+      filename:     'MusterRoll.pdf',
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'a2', orientation: 'landscape' }
+    };
+
+    html2pdf().from(tableContainer).set(opt).save();
+  } catch (error) {
+    console.error("PDF generation failed:", error);
+    alert("Something went wrong while generating the PDF.");
+  }
+}
+
+
+
+
+      </script>
+        </tr>
+        </table> 
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+
+
+<script> 
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+      document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+
+  
+  
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const scriptURL =  "https://script.google.com/macros/s/AKfycbzpsRCjwhQsp93-ea_9n63y9TQQ0cblHW9pKpitp5CVeriBWk-eBxmvgCgk8q5kR5OM/exec";  // from apps script
+
+
+    fetch(scriptURL)
+      .then(res => res.json())
+      .then(units => {
+        populateFlatUnitDropdown(units);
+      })
+      .catch(err => console.error("Error loading units:", err));
+
+});
+
+function populateFlatUnitDropdown(units) {
+
+    let groups = {};
+
+    units.forEach(u => {
+        if (u.id && u.id.includes("/")) {
+let group = u.id.substring(0, u.id.lastIndexOf('/')).trim();
+            if (!groups[group]) groups[group] = u.name || "";
+        }
+    });
+
+    const $dropdown = $('#unitlist');
+
+    if ($dropdown.hasClass('select2-hidden-accessible')) {
+        $dropdown.select2('destroy');
+    }
+
+    $dropdown.empty().append('<option value=""></option>');
+
+    Object.keys(groups).forEach(group => {
+        $dropdown.append(
+            new Option(`${group} - ${groups[group]}`, group)
+        );
+    });
+
+    $dropdown.select2({
+        placeholder: "Select Unit",
+        allowClear: true
+    });
+}
+$('#unitlist').on('change', function () {
+    $('#idInput').val(this.value);
+});
+$('#idInput').on('input', function () {
+    const val = this.value.trim();
+    const $opt = $('#unitlist option[value="' + val + '"]');
+
+    if ($opt.length) {
+        $('#unitlist').val(val).trigger('change.select2');
+    }
+});
+
+// Populate dropdown using first value's name per group
+// function populateFlatUnitDropdown(units) {
+
+//     let groups = {};  
+   
+//     units.forEach(u => {
+//         if (u.id && typeof u.id === "string" && u.id.includes("/")) {
+
+//             let group = u.id.split("/")[0].trim(); // FM162-01
+
+//             // Store ONLY first unit name for each group
+//             if (!groups[group]) {
+//                 groups[group] = u.name || "";  // first name found in the group
+//             }
+//         }
+//     });
+
+//     const dropdown = document.getElementById("unitlist");
+//     dropdown.innerHTML = '<option value="">Select Unit</option>';
+
+//     // Populate dropdown
+// Object.keys(groups).forEach(group => {
+//         const option = document.createElement("option");
+//         option.value = group;
+//         option.textContent = `${group} - ${groups[group]}`; 
+//         dropdown.appendChild(option);
+//     });
+    
+// }
+
+// document.getElementById("unitlist").addEventListener("change", function () {
+//   document.getElementById("idInput").value = this.value;
+// });
+</script>
+</body>
+
+</html>

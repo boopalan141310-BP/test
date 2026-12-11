@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="">
+	<meta name="keywords" content=" bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="" />
+
+	<title>Staff Registration</title>
+  <link rel="stylesheet" href="./loader.css">
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+	<style>
+	.impb{
+	    border-radius: 4px;
+	     background-color: #0099ff; 
+          border: none;
+          color: white;
+          text-align: center;
+          text-decoration: none;
+          display: inline-block;
+          
+          font-size: 16px;
+          margin: 4px 2px;
+          cursor: pointer;
+            padding: 6px;
+
+	}
+	
+		.sub{
+	    border-radius: 4px;
+	     background-color: #20ef3d; 
+          border: solid 2px black;
+          color: black;
+          text-align: center;
+          text-decoration: none;
+          display: inline-block;
+          font-size: 16px;
+          margin: 4px 2px;
+          cursor: pointer;
+            padding: 6px;
+
+	}
+		.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+	</style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+ if(user.email == 'rec_silicon@symbiosistech.in'){
+   }
+} else {
+  window.location.href = "index.html";
+}  
+});
+</script>
+<body>
+  <div class="loader" id="loader"></div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="guardreg.html">
+        <span class="align-middle">PRO TECH</span> <br> 
+     <!-- <span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span>   -->
+ </a>                        <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+
+				<ul class="sidebar-nav">
+					<li class="sidebar-header">
+						STAFF ACTIVITIES
+					</li>
+
+					<li class="sidebar-item active">
+						<a class="sidebar-link" href="guardreg.html">
+              <i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Staff Registration</span>
+            </a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="import.html">
+              <i class="align-middle" data-feather="plus-square"></i> <span class="align-middle">Import/Export Staff Data</span>
+            </a>
+					</li>
+
+					
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="guarddata.html">
+              <i class="align-middle" data-feather="database"></i> <span class="align-middle">Staff Database</span>
+            </a>
+					</li>
+<li class="sidebar-item">
+						<a class="sidebar-link" href="docupload.html">
+              <i class="align-middle" data-feather="upload"></i> <span class="align-middle">Documents Upload</span>
+            </a>
+					</li>
+<li class="sidebar-item">
+						<a class="sidebar-link" href="docdownload.html">
+              <i class="align-middle" data-feather="download"></i> <span class="align-middle">Documents Download</span>
+            </a>
+					</li>
+
+          <li class="sidebar-item">
+						<a class="sidebar-link" href="recdata.html">
+              <i class="align-middle" data-feather="download-cloud"></i> <span class="align-middle">Recruitment Data</span>
+            </a>
+					</li>
+
+				</ul>
+
+				
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology 
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align"> 
+            <li class="nav-item">
+						</li>
+								<li class="nav-item">
+										<div class="position-relative">
+                      						   <a href="./homestaffreg.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+										</div>
+										</li>
+
+						
+							
+
+		
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content">
+
+				<div class="container-fluid p-0">
+<h1 class="h3 mb-3">STAFF REGISTRATION (Kindly enter the details with care) </h1>
+					<!--<h1 class="h3 mb-3">STAFF REGISTRATION - Kindly enter the details with care</h1>-->
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card">
+								
+								<div class="card-body col-md-12 table-responsive">
+                              
+									
+										<form action="https://symbiosistech.in/SILICON/GUARD/guardreg.php" id="dataForm" 
+                    onkeydown="if(event.keyCode === 13) {
+                      alert('You have pressed Enter key, use submit button instead'); 
+                      return false;
+                  }" method="post">
+
+										<table class="table">
+										<tr>
+                        
+    
+									   <td>
+                                        <label for="slNo">ID. No.:</label> 
+                                       <!-- <button type="button" class="buttonstyle" data-toggle="tooltip" data-placement="top" title="Guard's ID Number">?</button>  -->
+                                        <br>
+                                        <input type="text" id="slNo" name="slNo" required><br>
+										</td>
+										<td>
+                                            <label for="personName">Person Full Name:</label> <br> 
+                                            <input type="text" id="personName" name="personName" required><br>
+                                        
+										</td>
+							
+										<td>
+											<label for="surName">Sur Name(Storage Purpose only)</label> <br> 
+                                            <input type="text" id="surName" name="surName" readonly><br>
+                                       
+                                        
+                                        </td>
+                                      <td>  <label for="dob">DOB:</label> <br> 
+                                        <input type="text" id="dob" name="dob" placeholder="FORMAT: MM/DD/YYYY" ><br>
+                                    </tr>
+                                        
+
+                                
+                                      
+                                <tr>
+									<td>
+                                        <label for="age">Age:</label><br>
+                                        <input type="text" readonly id="age" name="age" ><br>
+                                    
+									</td>
+										<td> 
+                                            <label for="sex">Sex:</label><br>
+                                            <select name="sex" id="sex">
+												<option value="Yes">-- Select --</option>
+
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                            </select><br>
+                                        </td>
+										<td>  <label for="dateOfRegistration">Date of Registration:</label><br>
+                                            <input type="text" id="dateOfRegistration" name="dateOfRegistration" placeholder="FORMAT: MM/DD/YYYY" ><br>
+									</td>
+										<td>  <label for="height">Height:</label><br>
+                                            <input type="text" id="height" name="height" ><br>
+									</td>
+								</tr>
+                                      
+								<tr>
+									<td> <label for="weight">Weight:</label><br>
+                                        <input type="text" id="weight" name="weight" ><br>
+									</td>
+									<td><label for="educationalQualification">Educational Qualification:</label><br>
+                                        <input type="text" id="educationalQualification" name="educationalQualification" ><br>
+									</td>
+									<td><label for="fatherName">Father Name:</label><br>
+                                        <input type="text" id="fatherName" name="fatherName" ><br>
+									</td>
+									<td>  <label for="motherName">Mother Name:</label><br>
+                                        <input type="text" id="motherName" name="motherName" ><br>
+                                </tr>
+
+								<tr>
+									<td>  <label for="anyDisease">Any Disease:</label><br>
+                                        <select name="anyDisease" id="anyDisease">
+											                    <option>-- Select --</option>
+                                            <option value="No">No</option>
+                                            <option value="Yes">Yes</option>
+
+                                        </select>
+                                
+										<td>  <label for="currentAddress">Current Address:</label> <br> 
+                                            <textarea id="currentAddress" name="currentAddress" ></textarea></td>
+                                
+										<td>     <label for="permanentAddress">Permanent Address:</label><br>
+                                            <textarea id="permanentAddress" name="permanentAddress"  ></textarea></td>
+                                
+										<td><label for="panNumber">Pan Number:</label><br>
+                                            <input type="text" id="panNumber" name="panNumber" >
+									</tr>
+
+									<tr>
+										<td>     <label for="adharNumber">Aadhaar Number:</label><br>
+                                            <input type="number" id="adharNumber" name="adharNumber" maxlength="12"
+											 oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"></td>
+                                
+                                        <td> <label for="uanNumber">UAN Number:</label><br>
+                                            <input type="text" id="uanNumber" name="uanNumber" maxlength="12"
+											 oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"></td>
+                                
+										<td> <label for="esicNumber">ESIC Number:</label><br>
+                                            <input type="text" id="esicNumber" name="esicNumber" ></td>
+                                
+										<td> <label for="bankName">Bank Name:</label><br>
+                                            <input type="text" id="bankName" name="bankName" ></td>
+                                    </tr>   
+                                       <tr> <td><label for="linkedBankAccount">Bank Account Number:</label><br>
+                                        <input type="text" id="linkedBankAccount" name="linkedBankAccount" ></td>
+                                
+										<td> <label for="ifscCode">IFSC Code:</label><br>
+                                            <input type="text" id="ifscCode" name="ifscCode" maxlength="11"
+											 oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"></td>
+                                
+										<td>  <label for="bankBranchAddress">Bank Branch & Address:</label><br>
+                                            <textarea id="bankBranchAddress" name="bankBranchAddress" ></textarea></td>
+                                
+										<td> 
+                                            <label for="dependent1">Dependent 1 - Name:</label><br>
+                                            <input type="text" id="dependent1" name="dependent1"></td>
+                                </tr>
+								<tr>
+									<td>   <label for="relationship1">Relationship 1:</label><br>
+                                        <input type="text" id="relationship1" name="relationship1"></td>
+                                
+										<td> <label for="dependent2">Dependent 2 - Name:</label><br>
+                                            <input type="text" id="dependent2" name="dependent2"><br></td>
+                                
+										<td> <label for="relationship2">Relationship 2:</label><br>
+                                            <input type="text" id="relationship2" name="relationship2"><br></td>
+                                
+										<td>  <label for="dependent3">Dependent 3 - Name:</label><br>
+                                            <input type="text" id="dependent3" name="dependent3"><br></td>
+                                </tr>
+                                      <tr> <td><label for="relationship3">Relationship 3:</label><br>
+                                        <input type="text" id="relationship3" name="relationship3"><br></td>
+                                
+										<td> <label for="dependent4">Dependent 4 - Name:</label><br>
+                                            <input type="text" id="dependent4" name="dependent4"><br></td>
+                                
+										<td>   <label for="relationship4">Relationship 4:</label><br>
+                                            <input type="text" id="relationship4" name="relationship4"><br></td>
+                                
+										<td> <label for="dependent5">Dependent 5 - Name:</label><br>
+                                            <input type="text" id="dependent5" name="dependent5"><br></td>
+                                </tr>
+                                <tr>
+                                       <td>  <label for="relationship5">Relationship 5:</label><br>
+                                        <input type="text" id="relationship5" name="relationship5"><br></td>
+                                            <td>
+                                                <label for="rank">Rank:</label><br>
+                                               <input type="text" id="rank" name="rank"><br>
+                                            </td>
+                                            <!-- <td>
+                                                <label for="unit">Unit:</label><br>
+                                                 <input type="text" id="unit" name="unit"><br>
+                                            </td> 
+                                            <td>
+                                                <label for="customerAddress">Unit Address:</label>
+                                                    <textarea id="customerAddress" name="customerAddress" required></textarea><br>
+                                            </td> -->
+                                          
+											                      <td>
+                                                <label for="rejectedStatus">Rejected:</label><br>
+                                               <select name="rejectedStatus" id="rejectedStatus">
+                                                <option value="">-- Select --</option>
+                                                    <option value="yes">Yes</option>
+                                                    <option value="no">No</option>
+                                               </select><br>
+                                            </td>
+												
+											
+                                             <td>
+                                                <label for="actsts">Active Status:</label><br>
+                                                <select name="actsts" id="actsts">
+													                        <option value="">-- Select --</option>
+                                                    <option value="Active">Active</option>
+                                                    <option value="Inactive">in Active</option>
+                                                   </select><br>
+                                            </td>
+                                           
+                                           
+                                        <br>
+                               
+								</tr>
+								<tr>
+								     <td>
+                    <label for="pno">Phone Number:</label><br>
+                    <input type="number" id="pno" name="pno"><br>
+                  </td>
+
+									<td>
+										<input class="sub" type="submit" value="Submit"></td>
+								</tr>
+                                    </form>
+								</table>
+							  </div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+					
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+    <script>
+    function calculateAge(age){
+    
+        const today = new Date();
+        console.log(age);
+                // const dobComponents = age.split('-');
+            const dobDate = new Date(age);
+            console.log(dobDate);
+    
+            // Extract year, month, and day from the input date
+            const dobYear = dobDate.getFullYear();
+            const dobMonth = dobDate.getMonth();
+            const dobDay = dobDate.getDate();
+            console.log('Today:', today);
+            console.log('DOB:', dobDay);
+            // Calculate age
+            let agee = today.getFullYear() - dobYear;
+            const monthDiff = today.getMonth() - dobMonth;
+    
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dobDay)) {
+                agee--;
+            }
+            console.log(agee);
+            return Number(agee);
+    }
+    
+    // AGE
+    document.getElementById('dob').addEventListener('blur', function () {
+        const dobValue = this.value;
+        console.log(dobValue);
+            const age = calculateAge(dobValue);
+            document.getElementById('age').value = age;
+            document.getElementById('rejectedStatus').value = "Yes";
+            if (age < 19 || age > 58) {
+                alert('Please enter a valid date of birth. Age must be between 19 and 58 years.');
+            }
+    });
+    
+    // HEIGHT
+    document.getElementById('height').addEventListener('change', function () {
+        const height = this.value;
+       
+            if (height < 5 || height > 7) {
+                alert('Height required is below 7 feet and more than 5 feet');
+                document.getElementById("height").value = height;
+                document.getElementById('rejectedStatus').value = "Yes";
+
+            }
+    });
+    
+    // weight
+    document.getElementById('anyDisease').addEventListener('change', function () {
+        const anyDisease = this.value;
+       
+                          document.getElementById("anyDisease").value = anyDisease;
+    
+            
+			document.getElementById("rejectedStatus").value = "Yes";
+
+    });
+    
+    // edu
+    document.getElementById('educationalQualification').addEventListener('change', function () {
+        const educa = this.value;
+       console.log(educa)
+            if (educa > Number(12) || educa < Number(8)) {
+                alert('Educational Qualification required is below Class 12 and more than Class 8');
+                document.getElementById("educationalQualification").value = educa;
+            
+            }
+    });
+    
+    document.getElementById('weight').addEventListener('change', function () {
+        const weight = this.value;
+       
+            if (weight < 50 || weight > 140) {
+                alert('Weight required is below 140 Kgs and more than 50 Kgs');
+                document.getElementById("weight").value = weight;
+                document.getElementById('rejectedStatus').value = "Yes";
+
+            }
+    });
+    // Function to handle form submission
+    
+        </script>
+	<script src="js/app.js"></script>
+<script>
+    // Function to handle form submission
+    document.getElementById('dataForm').addEventListener('submit', function(event) {
+      document.getElementById("loader").style.display = "block";
+
+
+      document.getElementById('dateOfRegistration').value = document.getElementById('dateOfRegistration').value + ".";
+      document.getElementById('dob').value = document.getElementById('dob').value + ".";
+      // Prevent the default form submission
+      event.preventDefault();
+      // showLoader();
+      document.getElementById("loader").style.display = "block";
+      // Submit the form asynchronously
+      var form = event.target;
+      var formData = new FormData(form);
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', form.action, true);
+      xhr.onload = function () {
+        if (xhr.status === 200) {
+          // Check if the response indicates success
+          if (xhr.responseText == 'Data') {
+            // Reload the page upon successful form submission
+            // hideLoader();
+            alert("Staff Registered successfully");
+			window.location.reload();
+			
+          } else {
+            // Handle other responses if needed+++ 
+            // hideLoader();
+            document.getElementById("loader").style.display = "none";
+			alert("Staff Registered successfully");
+
+          }
+        } else {
+          // Handle errors if needed
+          // hideLoader();
+          document.getElementById("loader").style.display = "none";
+		  alert("Staff Registered successfully");
+
+        }
+      };
+      xhr.send(formData);
+    });
+  </script>
+	   <script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+  </script>
+
+  <!-- NEW: Auto-fill UAN Number from ID No. -->
+  <script>
+    (function () {
+      const slNoInput = document.getElementById('slNo');
+      const uanInput  = document.getElementById('uanNumber');
+
+      // Tracks whether the user has manually typed into the UAN field
+      let uanManuallyEdited = false;
+
+      // Detect manual entry in UAN Number
+      uanInput.addEventListener('input', function () {
+        // If the user clears the field, re-enable auto-sync from ID No.
+        uanManuallyEdited = this.value.trim() !== '';
+      });
+
+      // Mirror ID No. -> UAN Number (only while UAN hasn't been typed manually)
+      slNoInput.addEventListener('input', function () {
+        if (!uanManuallyEdited) {
+          // Respect the 12-character maxlength of the UAN field
+          uanInput.value = this.value.slice(0, 12);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

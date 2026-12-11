@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+  <meta name="author" content=" ">
+  <meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+  <script src="https://apis.google.com/js/api.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="shortcut icon" href="./siliconlogo.png" />
+
+  <link rel="canonical" href="https://demo-basic.io/pages-blank.html" />
+
+  <title>Finance Dashboard</title>
+
+  <link href="css/app.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    td {
+      border: 1px solid black;
+      font-weight: bold;
+    }
+
+    iframe {
+      width: 100%;
+      height: 1000px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      width: 300px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 4px;
+      background-color: #4caf50;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #4caf50;
+    }
+
+    .scrolling-div {
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .contentwe {
+      width: 600px;
+    }
+
+    .p-3 {
+      background-color: #3F51B5;
+      color: white;
+      border-radius: 15px !important;
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .p-3:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    }
+
+    h6 {
+      color: white;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    .box-content p, h6 {
+      white-space: normal;
+      word-wrap: break-word;
+    }
+
+    .sidebar-header {
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .section-title {
+      font-weight: bolder;
+      color: #3F51B5;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+      if (user.email == 'finance_silicon@symbiosistech.in') {
+        // Logged in user verification
+      }
+    } else {
+      window.location.href = "index.html";
+    }
+  });
+</script>
+
+<body>
+  <div class="wrapper">
+    <nav id="sidebar" class="sidebar js-sidebar">
+      <div class="sidebar-content js-simplebar">
+        <a class="sidebar-brand" href="#">
+          <span class="align-middle">PRO TECH</span> <br>
+        </a>
+        <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+        <ul class="sidebar-nav">
+          <li id="activehere" class="sidebar-item">
+            <br>
+            <a class="sidebar-link" href="home.html">
+              <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>
+            </a>
+          </li>
+
+          <li class="sidebar-header">NEW FORMATS</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="invctc.html#activehere">
+              <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Generate CTC Format</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="displayctc.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display CTC</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="deletectc.html#activehere">
+              <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle">Remove Unit CTC</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="newinvoice.html#activehere">
+              <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Invoice as per CTC</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="displayinvoice.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display Invoice List</span>
+            </a>
+          </li>
+
+          <li class="sidebar-header">E-INVOICE</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="dashboard.html#activehere">
+              <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="generate_Einvoice.html#activehere">
+              <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle">Generate E-Invoice(B2B)</span>
+            </a>
+          </li>
+             <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+              <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle">Cancel E-Invoice(B2B)</span>
+            </a>
+          </li>
+      
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+              <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle">Generate E-Invoice(B2C)</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+              <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle">Cancel E-Invoice(B2C)</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="creditnote.html#activehere">
+              <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Credit Note</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="creditnoted.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Credit Note Display</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="debitnote.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Debit Note</span>
+            </a>
+          </li>
+
+          <li class="sidebar-header">MATERIAL E-INVOICE</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="materialreg.html#activehere">
+              <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle">Material Registration</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="displaymaterial.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display Material List</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="materialinvoice.html#activehere">
+              <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle">Generate E-Invoice</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+              <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle">Cancel E-Invoice</span>
+            </a>
+          </li>
+
+          <li class="sidebar-header">FINANCE</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="invoice.html#activehere">
+              <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">New Invoice</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="invoiceupdatenew.html#activehere">
+              <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Update Invoice</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="./invoicelistnew.html#activehere">
+              <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Invoice List</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="./gstd.html#activehere">
+              <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">GST Display</span>
+            </a>
+          </li>
+
+          <li class="sidebar-header">REGISTRATION</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="unitregistration.html#activehere">
+              <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Client Rates</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="unitdata.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Client Data</span>
+            </a>
+          </li>
+
+          <li class="sidebar-header">CREDITS</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="creditsdisplay.html#activehere">
+              <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Update Credits</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="main">
+      <nav class="navbar navbar-expand navbar-light navbar-bg">
+        <a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology
+
+        <div class="navbar-collapse collapse">
+          <ul class="navbar-nav navbar-align">
+            <li class="nav-item dropdown">
+              <div class="position-relative">
+                <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <main class="content" id="pbody">
+        <div class="container-fluid p-0">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+
+                  <!-- SECTION 1: GENERATION -->
+                  <div class="mb-3">
+                    <h4 class="section-title">GENERATION - GENERATE THE REQUIRED SHEETS AS PER COMPLIANCE</h4>
+                  </div>
+                  <div class="row g-3 mb-5">
+                    
+
+                   
+                    <div class="col-md-6 col-lg-3">
+                      <a href="newinvoice.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">INVOICE AS PER CTC</h6>
+                            <p class="mb-0">Generate monthly invoices directly based on configured unit CTC metrics.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="invctc.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">GENERATE CTC FORMAT</h6>
+                            <p class="mb-0">Generate required CTC format sheets as per statutory compliance.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="generate_Einvoice.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">GENERATE E-INVOICE (B2B)</h6>
+                            <p class="mb-0">Generate  B2B E-invoices with IRN integration.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="generate_Einvoiceb2c.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">GENERATE E-INVOICE (B2C)</h6>
+                            <p class="mb-0">Generate B2C E-invoices with mandatory QR codes.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="materialinvoice.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">MATERIAL E-INVOICE</h6>
+                            <p class="mb-0">Generate GST compliant E-invoices for material supplies.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="creditnote.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">CREDIT NOTE</h6>
+                            <p class="mb-0">Issue official credit notes against active e-invoices.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="debitnote.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">DEBIT NOTE</h6>
+                            <p class="mb-0">Generate and record debit notes for price revisions or billing adjustments.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <a href="invoice.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">NEW INVOICE</h6>
+                            <p class="mb-0">SEARCH BY PROJECT CODE AND ADD ADDITIONAL MATERIAL DETAILS</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- SECTION 2: DISPLAY & UPDATE -->
+                  <div class="mb-3">
+                    <h4 class="section-title">DISPLAY & UPDATE</h4>
+                  </div>
+                  <div class="row g-3 mb-5">
+                    
+                    <div class="col-md-6 col-lg-3">
+                      <a href="displayctc.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Display CTC</h6>
+                            <p class="mb-0">View and inspect unit-wise configured CTC breakups and structures.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="displayinv.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Display E-Invoice</h6>
+                            <p class="mb-0">Search and display registered B2B e-invoices with view and print options.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="creditnoted.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Credit Note Display</h6>
+                            <p class="mb-0">View status, history, and details of all credit notes issued.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="displaymaterial.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Display Material List</h6>
+                            <p class="mb-0">View complete catalog of registered materials and specifications.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="creditsdisplay.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Credits</h6>
+                            <p class="mb-0">You can check the credit history month wise. Credits aging details will be available in the dashboard.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="dashboard.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">E-Invoice Dashboard</h6>
+                            <p class="mb-0">View real-time overview and analytical metrics for all e-invoicing processes.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <a href="invoiceupdatenew.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Display</h6>
+                            <p class="mb-0">Search the invoice of any month using INVOICE ID to display and print.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="invoicelistnew.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">List of Invoices</h6>
+                            <p class="mb-0">You can display list of invoices generated month wise.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="invoiceupdatenew.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">INVOICE UPDATION</h6>
+                            <p class="mb-0">Update any required changes to the existing invoice.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                  </div>
+
+                  <!-- SECTION 3: CANCELLATION -->
+                  <div class="mb-3">
+                    <h4 class="section-title">CANCELLATION & DELETION</h4>
+                  </div>
+                  <div class="row g-3 mb-5">
+                    <div class="col-md-6 col-lg-3">
+                      <a href="cancel_Einvoice.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Cancel E-Invoice (B2B)</h6>
+                            <p class="mb-0">Cancel registered B2B e-invoices within valid duration on the GST portal.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="cancel_Einvoiceb2c.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Cancel E-Invoice (B2C)</h6>
+                            <p class="mb-0">Cancel issued B2C E-invoices easily within valid duration.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="cancelmaterialinvoice.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">Cancel Material E-Invoice</h6>
+                            <p class="mb-0">Cancel material-related e-invoices within valid duration.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <a href="deletectc.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">REMOVE UNIT CTC</h6>
+                            <p class="mb-0">Remove or delete obsolete unit CTC formats from active records.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- SECTION 4: REGISTRATION -->
+                  <div class="mb-3">
+                    <h4 class="section-title">REGISTRATION</h4>
+                  </div>
+                  <div class="row g-3 mb-5">
+                    <div class="col-md-6 col-lg-3">
+                      <a href="unitregistration.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">CLIENT RATES</h6>
+                            <p class="mb-0">Add new client rates and unit pricing details.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="unitdata.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">CLIENT DATA</h6>
+                            <p class="mb-0">View, update, and manage registered client unit information.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="materialreg.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">MATERIAL REGISTRATION</h6>
+                            <p class="mb-0">Register new material items, codes, and tax rates in system.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    
+                  </div>
+
+                  <!-- SECTION 5: DOWNLOADS -->
+                  <div class="mb-3">
+                    <h4 class="section-title">DOWNLOADS</h4>
+                  </div>
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                      <a href="invoiceupdatenew.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">INVOICE</h6>
+                            <p class="mb-0">You can Download AND update past invoices.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                      <a href="gstd.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">GST</h6>
+                            <p class="mb-0">You can Download GST Summary, HSN Summary, Invoices generator, GSTR-1 B2B format.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <a href="hsnsummary.html" class="text-decoration-none text-white">
+                        <div class="p-3 border rounded shadow-sm">
+                          <div class="box-content">
+                            <h6 class="mb-2">HSN Report</h6>
+                            <p class="mb-0">You can Download HSN Summary.</p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row text-muted">
+            <div class="col-6 text-start">
+              <p class="mb-0">
+                <a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+              </p>
+            </div>
+            <div class="col-6 text-end">
+              <ul class="list-inline">
+                <li class="list-inline-item"><a class="text-muted" target="_blank">Support</a></li>
+                <li class="list-inline-item"><a class="text-muted" target="_blank">Help Center</a></li>
+                <li class="list-inline-item"><a class="text-muted" target="_blank">Privacy</a></li>
+                <li class="list-inline-item"><a class="text-muted" target="_blank">Terms</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "F12") e.preventDefault();
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) e.preventDefault();
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") e.preventDefault();
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") e.preventDefault();
+    });
+
+    // Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    (function() {
+      const threshold = 160;
+      setInterval(() => {
+        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        if (widthThreshold || heightThreshold) {
+          alert("Sending Report!! Unauthorized access detected!");
+          window.location.reload();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+
+</html>

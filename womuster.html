@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+
+	<title>WO Muster Roll</title>
+  <link rel="stylesheet" href="./loader.css">
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+        th{
+          border: 1px solid black;
+            font-weight: bold;
+        }
+        textarea{
+          border: none;
+        }
+        table{
+          border: 1px solid;
+          overflow: auto;
+        }
+        button{
+          padding: 5px;
+          background-color: #4caf50;
+          /*color: white;*/
+          font-weight: bolder;
+          border-radius: 2px;
+        }
+#spanny{
+    color: blue;
+    float: right;
+    font-size:15px;}
+      
+.active{
+  background-color: #EDF2A1 !important;
+  color: #3F51B5 !important;
+  font-weight: bold !important;
+}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'ops_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+ 
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+
+});
+</script>
+<body>
+  <div id="page-loader">
+  <div class="loader" id="loader"></div>
+</div>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+<!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span> -->
+  </a>                       <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+  <ul class="sidebar-nav">
+
+    <li class="sidebar-header">
+        Operations Record
+        <span class="badge badge-new">NEW</span>
+    </li>
+
+    
+    <!-- Normal Duty -->
+    <li class="sidebar-item">
+        <span class="sidebar-link ">
+            <i class="align-middle" data-feather="layers"></i>
+            Normal Duty
+        </span>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="musterforp.html">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    
+        <i data-feather="book"></i> Muster Roll (P)
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="musterpicturefornew.html">
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i data-feather="camera"></i> Picture Muster
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="musterfortime.html.html">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <i data-feather="clock"></i> Timings Muster
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="mustershift.html">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <i data-feather="shuffle"></i> Shift Muster
+        </a>
+    </li>
+
+    <!-- Other Records -->
+    <li class="sidebar-dot">
+        <a class="sidebar-link" href="./otmuster.html">
+            <i data-feather="clock"></i> OT Records
+        </a>
+    </li>
+
+    <li class="sidebar-dot">
+        <a class="sidebar-link active" href="./womuster.html">
+            <i class="active" data-feather="clock"></i> WO / NFH Records
+        </a>
+    </li>
+
+    <!-- Regularisation -->
+    <li class="sidebar-item">
+        <a class="sidebar-link" href="./regular.html">
+            <i class="align-middle" data-feather="user-check"></i>
+            <span class="align-middle">Regularisation</span>
+        </a>
+    </li>
+     <li class="sidebar-item ">
+        <a class="sidebar-link " href="./otregular.html">
+            <i class="align-middle" class="" data-feather="user-check"></i>
+            <span class="align-middle">OT Regularization</span>
+        </a>
+    </li>
+
+</ul>
+
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology 
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+       <!-- <button id="refresh">Refresh</button><br> -->
+
+                                         						   <a href="./homeoperations.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                   <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=""><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href=""><i class="align-middle me-1" data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+	
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+<h1 class="h3 mb-3">WEEKLY OFF DUTIES <span id="spanny"> 
+ </span></h1>
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+								
+								<div class="card-body table-responsive">
+								<h2>WO and NFH Muster</h2>
+
+<p id="blck">
+
+                  
+      <label for="idInput">Select Unit ID:</label>
+                  <select id="unitlist"> 
+                     <option value="">Select Unit</option></select>
+                           <input type="text" id="idInput">  <br>
+                                      <label for="sheetSelector">Select Month:</label>
+                                      <select id="sheetSelector" >
+                                        <option value="">--Select--</option>
+                                        <option value="January">January</option>
+                                        <option value="February">February</option>
+                                        <option value="March">March</option>
+                                        <option value="April">April</option>
+                                        <option value="May">May</option>
+                                        <option value="June">June</option>
+                                        <option value="July">July</option>
+                                        <option value="August">August</option>
+                                        <option value="September">September</option>
+                                        <option value="October">October</option>
+                                        <option value="November">November</option>
+                                        <option value="December">December</option>
+                                      </select>
+                                    
+                                      <!-- <input type="text" id="idInput" oninput="loadSheet()"> -->
+                                    
+                                    
+
+                                     Enter the year : <label for="year"><input type="number" id="year"></label>
+                                      <button onclick="loadSheet()">Get Muster</button>
+                                      <button onclick="downloadAsPDF()">Download as PDF</button>
+
+                                     
+                                    </p>
+                          
+                                    
+
+   
+	<div class="container1">
+<div id="pdfContainer">
+
+         <div id="tableContainer"></div>
+        <br><br> <hr>
+        <p style="display: inline;">Customer Name Signature and Seal  </p> 
+      <p style="float: right; margin-bottom: 0%;"> Area Manager Signature <br></p> <br><b>*Mandatory</b>
+        <p style="float: inline-end;"> 
+          ISO 9001 : 2015</p></div>
+<br><br>
+
+
+  <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL2 = "https://script.google.com/macros/s/AKfycbzpsRCjwhQsp93-ea_9n63y9TQQ0cblHW9pKpitp5CVeriBWk-eBxmvgCgk8q5kR5OM/exec";  // from apps script
+
+    fetch(API_URL2)
+      .then(res => res.json())
+      .then(units => {
+        populateFlatUnitDropdown(units);
+      })
+      .catch(err => console.error("Error loading units:", err));
+
+});
+
+
+// Populate dropdown using first value's name per group
+function populateFlatUnitDropdown(units) {
+
+    let groups = {};  
+   
+    units.forEach(u => {
+        if (u.id && typeof u.id === "string" && u.id.includes("/")) {
+
+let group = u.id.substring(0, u.id.lastIndexOf('/')).trim();
+
+            // Store ONLY first unit name for each group
+            if (!groups[group]) {
+                groups[group] = u.name || "";  // first name found in the group
+            }
+        }
+    });
+
+    const dropdown = document.getElementById("unitlist");
+    dropdown.innerHTML = '<option value="">Select Unit</option>';
+
+    // Populate dropdown
+    Object.keys(groups).forEach(group => {
+        const option = document.createElement("option");
+        option.value = group;
+        option.textContent = `${group} - ${groups[group]}`; 
+        dropdown.appendChild(option);
+    });
+}
+
+document.getElementById("unitlist").addEventListener("change", function () {
+  document.getElementById("idInput").value = this.value;
+});
+</script>
+      <script>
+            document.getElementById('year').value = new Date().getFullYear();
+
+        var count = 0;
+        function createTable(data) {
+          const tableBody = document.querySelector('#custom-table tbody');
+      
+          data.forEach((rowData, index) => {
+            const tableRow = document.createElement('tr');
+      
+            rowData.forEach((cellData, cellIndex) => {
+              const tableCell = document.createElement('td');
+              tableCell.textContent = cellData.replace(/"/g, ''); // Remove quotation marks
+      
+              // Highlight header row
+              if (index === 0) {
+                tableCell.style.fontWeight = 'bold';
+              }
+      
+              // Add class to alternating rows for styling
+              // if (index % 2 === 0) {
+              //   tableRow.classList.add('even-row');
+              // }
+      
+              tableRow.appendChild(tableCell);
+            });
+      
+            tableBody.appendChild(tableRow);
+
+            
+          });
+        }
+       
+  function loadSheet() {
+        document.getElementById('page-loader').style.display = 'block';
+
+    showLoader();
+
+  var yearval = document.getElementById("year").value;
+    var selectedSheet = document.getElementById('sheetSelector').value+yearval;
+    // console.log(selectedSheet);
+    var selectedId = document.getElementById('idInput').value;
+
+     var webAppUrl = 'https://www.symbiosistech.in/SILICON/OPS/woduty.php';
+
+    var xhr = new XMLHttpRequest();
+xhr.onreadystatechange = function () {
+  if (xhr.readyState === 4) {
+    if (xhr.status === 200) {
+      var responseText = xhr.responseText.trim(); // Remove extra spaces
+      
+      // Check if the response is an error message instead of JSON
+      if (responseText.toLowerCase().startsWith("error")) {
+        alert("Data is unavailable for the given month" );
+            document.getElementById('page-loader').style.display = 'none';
+
+        hideLoader();
+        return;
+      }
+
+      try {
+        var responseData = JSON.parse(responseText);
+        updateTable(responseData);
+      } catch (e) {
+        alert("Invalid response format: " + responseText);
+            document.getElementById('page-loader').style.display = 'none';
+
+        hideLoader();
+      }
+    } else {
+      alert("No data found for the selected details.");
+          document.getElementById('page-loader').style.display = 'none';
+
+      hideLoader();
+    }
+  }
+};
+
+xhr.open('GET', webAppUrl + '?sheet=' + selectedSheet + '&id=' + selectedId, true);
+xhr.send();
+
+  }
+
+
+  function DaysInMonth(monthName, year) {
+    var date = new Date(year, new Date(Date.parse(monthName + " 1, " + year)).getMonth() + 1, 0);
+    return date.getDate();
+}
+
+  function updateTable(sheetContents) {
+    var noofrows;
+    if (sheetContents.hasOwnProperty('filteredValues')) {
+
+    var table = '<table border="1" style="width: 100%;" id="data">';
+      // console.log(sheetContents.customerName); 
+    // Add header row
+    table += '<tr>';
+    table += '<td rowspan="4">';
+    table += '<img src="./siliconlogo.png" alt="SILICON LOGO"  width="90px">';
+    table+='</td>';
+    table+='<td colspan="5">Silicon Facilities Services Pvt. Ltd.';
+    table += '</td>';
+    table += '<td  colspan="15">';
+    table += ' Form XVI';
+    table += '</td>';
+    table += ' <td  colspan="18">';
+      table += 'Name & Location of Principal Employee';
+      table += '</td>';
+      table += '</tr>';
+      table+='<tr><td colspan="5">Corporate Office:Silicon Facilities Services Pvt. Ltd. Green Garden Layout, Manipal County Rd,  </td><td rowspan="2" colspan="15" style="font-size: 20px;">WO - MUSTER ROLL </td><td id="cnames" colspan = "15" style="border: 1px solid white;" ></td></tr>'
+      table += '<tr><td colspan="5"> Singasandra, Bengaluru, Karnataka 560068</td> </tr><tr> <td colspan="5">Mail us at :  </td><td colspan="15"> Prescribed under Labour (R&A) Rules</td> </tr>';
+      table+='<tr><td style="text-align: center;" colspan="32">For the Month of <span id="month">.</span> <span id="year">2025 </span>In /Under which Contract is Carried On  </td><td colspan="6">Karnataka</td></tr>'
+    
+    table += '<tr>';  
+      table += '<td>';
+        table += '</td>';
+          table += '<td>';
+            table += '</td>';
+
+      table += '</tr>';
+      table += '<tr>';
+        table += '</tr>';
+          // table += '<tr>';
+
+    table += '<th>ID</th>';
+    // table += '<th>'++'</th>';
+
+    table += '<th style="display:none;">UNIT</th>';
+    table += '<th>RANK</th>'
+    table += '<th>NAME</th>';
+    table += '<th>1</th>';
+    table += '<th>2</th>'; 
+    table += '<th>3</th>';
+    table += '<th>4</th>';  
+    table += '<th>5</th>';
+    table += '<th>6</th>'; 
+     table += '<th>7</th>';
+    table += '<th>8</th>';  
+    table += '<th>9</th>';
+    table += '<th>10</th>';  
+    table += '<th>11</th>';
+    table += '<th>12</th>';  
+    table += '<th>13</th>';  
+ table += '<th>14</th>';
+    table += '<th>15</th>';  
+    table += '<th>16</th>';
+    table += '<th>17</th>';  
+    table += '<th>18</th>';
+    table += '<th>19</th>';
+    table += '<th>20</th>';  
+    table += '<th>21</th>';
+    table += '<th>22</th>';  
+    table += '<th>23</th>';  
+  table += '<th>24</th>';
+    table += '<th>25</th>';  
+    table += '<th>26</th>';
+    table += '<th>27</th>';  
+    table += '<th>28</th>';
+    table += '<th>29</th>';
+    table += '<th>30</th>';
+    table += '<th>31</th>';
+    table += '<th>Attendance</th>'; 
+    table += '<th>Weekly Off</th>'; 
+    table += '<th>NFH Allotted</th>'; 
+
+    // table += '<th></th>';
+    // Add more headers as needed
+    table += '</tr>';
+
+
+
+            
+    // Add data rows
+    for (var j = 0; j < sheetContents.filteredValues.length; j++) {
+    table += '<tr>';
+
+    for (var k = 0; k < sheetContents.filteredValues[j].length; k++) {
+        if (k == 0 || k == 1 || k == 2 || k == 3 || k == 35 || k == 36 || k == 37) {
+            if (j >= 0 && k == 1) { // Starting from the 7th row (index 6) and hiding the second column (k == 1)
+                table += '<td style="display:none;">' + sheetContents.filteredValues[j][k] + '</td>';
+            } else {
+                table += '<td>' + sheetContents.filteredValues[j][k] + '</td>';
+            }
+        } else {
+            if (sheetContents.filteredValues[j][k]) {
+                // console.log(sheetContents.filteredValues[j][k]);
+                table += '<td>' + sheetContents.filteredValues[j][k] + '</td>';
+            } else {
+                table += '<td style="background-color:red"></td>';
+                // console.log("empty me" + sheetContents.filteredValues[j][k]);
+            }
+
+            
+        }
+        if (typeof(sheetContents.filteredValues[j][k]) == "number") {
+                count = count + sheetContents.filteredValues[j][k];
+            }
+    }
+
+      table += '</tr>';
+    }
+    table += '</table>';
+    var yearval = document.getElementById("year").value;
+    var selectedSheet = document.getElementById('sheetSelector').value; 
+    var daysInMonth = DaysInMonth(selectedSheet, yearval);
+    // console.log("Number of days in", selectedSheet, ":", daysInMonth);
+
+    document.getElementById('tableContainer').innerHTML = table;
+    document.getElementById('cnames').innerHTML =  sheetContents.customerName;
+    document.getElementById('month').innerHTML = document.getElementById('sheetSelector').value;
+       document.getElementById('page-loader').style.display = 'none';
+
+    hideLoader();
+
+    }
+    else{
+        alert('no values');
+    }
+    count=0;
+  }
+
+  function showError(error) {
+    alert(error);
+  }
+
+function downloadAsPDF() {
+  const tableContainer = document.getElementById('pdfContainer');
+
+  if (!tableContainer) {
+    alert("❌ Table not found. Please generate the table first.");
+    return;
+  }
+
+  try {
+    const opt = {
+      margin:       0.3,
+      filename:     'MusterRoll.pdf',
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'a2', orientation: 'landscape' }
+    };
+
+    html2pdf().from(tableContainer).set(opt).save();
+  } catch (error) {
+    console.error("PDF generation failed:", error);
+    alert("Something went wrong while generating the PDF.");
+  }
+}
+
+
+
+
+      </script>
+              </tr>
+        </table> 
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+    <meta name="author" content=" ">
+    <meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="shortcut icon" href="./logo.png" />
+
+    <link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+    <title>Material Cancel E-Invoice </title>
+
+    <link href="css/app.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        .sidebar-header {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .scrolling-div {
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .contentwe {
+            width: 600px;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 4px;
+            background-color: #4caf50;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #4caf50;
+        }
+
+        .loader {
+            width: 120px;
+            height: 20px;
+            -webkit-mask: radial-gradient(circle closest-side, #3F51B5 94%, #0000) left/20% 100%;
+            background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+            animation: l17 2s infinite steps(6);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+        }
+        @keyframes l17 {
+            100% {
+                background-size: 120% 100%
+            }
+        }
+
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        }
+        thead {
+            position: sticky;
+        }
+
+        .invoice-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td,
+        th {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+
+        .center {
+            text-align: center;
+        }
+        .right {
+            text-align: right;
+        }
+        .left {
+            text-align: left;
+        }
+        .bold {
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            border: 1px solid #b0b0b0;
+            background-color: #fafbfc;
+            padding: 2px 4px;
+            border-radius: 2px;
+            width: 100%;
+            max-width: 1070px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border: 1px solid #0d6efd;
+            background: #fff;
+            outline: none;
+        }
+
+        .title-header {
+            background: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            padding: 6px;
+            letter-spacing: 1px;
+        }
+
+        .yellow-header th {
+            font-weight: bold;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            border: 1px solid #000;
+            padding: 6px 3px;
+        }
+
+        .banner-subhead {
+            background: #fff;
+            font-weight: bold;
+            text-align: center;
+            font-size: 12px;
+            padding: 5px;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+        }
+
+        .qr-box {
+            width: 100px;
+            height: 100px;
+            border: 1px dashed #b0b0b0;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fafbfc;
+        }
+
+        .qr-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .action-bar {
+            max-width: 1100px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-success {
+            background: #30bb7a;
+            color: white;
+        }
+        .btn-primary {
+            background: #0d6efd;
+            color: white;
+        }
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        .btn-success {
+            background: #198754;
+            color: white;
+            margin-top: 2px;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 2px 5px;
+            font-size: 9px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        .btn-cancel {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-cancel:hover {
+            background: #b02a37;
+        }
+
+        .json-import-container {
+            background: #f1f5f9;
+            border-bottom: 1px solid #000;
+            padding: 8px 12px;
+            position: relative !important;
+        }
+
+        #jsonPreviewContainer {
+            display: none;
+            max-width: 1100px;
+            margin: 20px auto;
+        }
+        #jsonPreviewContent {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: monospace;
+            overflow-x: auto;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .field-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+            margin-bottom: 3px;
+        }
+        .field-row .label {
+            font-weight: bold;
+            min-width: 50px;
+        }
+        .field-row input {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .shipping-block {
+            border-top: 1px solid #000;
+            padding: 8px 12px;
+        }
+        .shipping-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 15px;
+        }
+        .shipping-grid .full-width {
+            grid-column: 1 / -1;
+        }
+        .shipping-grid .label {
+            font-weight: bold;
+            font-size: 0.85rem;
+            min-width: 60px;
+            display: inline-block;
+        }
+        .shipping-grid input {
+            border: 1px solid #b0b0b0;
+            background: #fff;
+            padding: 2px 6px;
+            width: 100%;
+        }
+        .shipping-grid .field-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .shipping-grid .field-group .label {
+            min-width: 60px;
+        }
+
+        .cancel-section {
+            border: 1px solid #dc3545;
+            padding: 12px;
+            margin-top: 10px;
+            background: #fff5f5;
+            border-radius: 4px;
+        }
+        .cancel-section .field-row {
+            margin-bottom: 8px;
+        }
+        .cancel-section .label {
+            min-width: 180px;
+            font-weight: bold;
+        }
+        .cancel-section select {
+            flex: 1;
+            min-width: 200px;
+            padding: 4px 8px;
+        }
+        .cancel-section textarea {
+            width: 100%;
+            max-width: 100%;
+            resize: vertical;
+        }
+        .cancel-section .required {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+       @media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .action-bar,
+    .btn-success,
+    .btn-danger,
+    .no-print,
+    .json-import-container,
+    #jsonPreviewContainer,
+    button,
+    nav,
+    footer,
+    h2 {
+        display: none !important;
+    }
+    .invoice-container {
+        border: 2px solid #000;
+        width: 100%;
+        box-shadow: none;
+    }
+    input,
+    textarea,
+    select {
+        border: none !important;
+        background: transparent !important;
+        appearance: none;
+        padding: 0 !important;
+        font-size: 11px;
+        resize: none !important;
+        
+    }
+    input{
+margin-top: 4px;
+    }
+   
+    .qr-box {
+        border: none !important;
+        background: transparent !important;
+    }
+   
+    .shipping-block input {
+        border: none !important;
+        background: transparent !important;
+    }
+   
+}
+.json-import-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    margin: 0 auto;
+}
+
+.json-import-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+#txtProductJson {
+    display: block;
+    width: 100%;
+    max-width: 80%;
+    min-height: 80px;
+    box-sizing: border-box;
+    margin-left: 100px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 6px;
+  resize: vertical;
+}
+
+.json-import-actions {
+    margin-top: 10px;
+    text-align: right;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .json-import-container {
+        padding: 10px;
+    }
+
+    .json-import-title {
+        text-align: left;
+    }
+
+    .json-import-actions {
+        text-align: left;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .json-import-container {
+        padding: 8px;
+    }
+
+    #txtProductJson {
+        font-size: 14px;
+    }
+
+    .json-import-actions .btn {
+        width: 100%;
+    }
+}
+
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+    firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+            if (user.email == 'finance_sgpl@symbiosistech.in') {}
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+</script>
+
+<body>
+    <div id="page-loader" style="display: none;">
+        <div class="loader" id="loader"></div>
+    </div>
+
+    <div class="wrapper">
+        <nav id="sidebar" class="sidebar js-sidebar">
+            <div class="sidebar-content js-simplebar">
+                <a class="sidebar-brand" href="#">
+                    <span class="align-middle">PRO TECH</span> <br>
+                    <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span>
+                </a>
+                <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+                	<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="invctc.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="displayctc.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+               <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>         
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>  
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li id="activehere" class="sidebar-item active">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li  class="sidebar-item ">
+				<a class="sidebar-link " href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li class="sidebar-item">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="unitregistration.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+       <!-- <li class="sidebar-item ">
+				<a class="sidebar-link" href="loan.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Add Loan</span>
+	</a>
+			</li> -->
+
+		</ul>
+            </div>
+        </nav>
+
+        <div class="main">
+            <nav class="navbar navbar-expand navbar-light navbar-bg">
+                <a class="sidebar-toggle js-sidebar-toggle"><i class="hamburger align-self-center"></i></a>
+                Security and Facility Enterprise Technology
+                <div class="navbar-collapse collapse">
+                    <ul class="navbar-nav navbar-align">
+                        <li class="nav-item dropdown">
+                            <div class="position-relative">
+                                <a href="./homefinance.html"><button style="background-color: #fff; color: #000;"><i class="align-middle" data-feather="home"></i> Home</button></a>
+                                <button style="background-color: #fff; color: black;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown"><i class="align-middle" data-feather="settings"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="content" id="pbody">
+                <div class="container-fluid p-0">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <br>
+                                    <h1 style="color: red; margin-left: 5px">❌ CANCEL MATERIAL E-INVOICE</h2>
+                                <br>
+
+                                <div class="invoice-wrapper" id="app" style="margin: 30px;">
+                                    <!-- JSON LOADER -->
+                                    <div class="json-import-container no-print">
+    <div class="json-import-title">
+        LOAD MATERIAL / PRODUCT JSON
+    </div>
+
+    <textarea id="txtProductJson"
+        rows="3"
+        placeholder="Paste JSON here..."
+    ></textarea>
+
+    <div class="json-import-actions">
+        <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            onclick="loadProductsFromJSON()"
+        >
+            Load Details
+        </button>
+    </div>
+</div>
+
+
+                                    <!-- TAX INVOICE HEADER -->
+                                    <table style="width:100%; border-collapse:collapse; margin-bottom:0;">
+                                        <tr><td colspan="12" class="title-header">TAX INVOICE</td></tr>
+                                    </table>
+
+                                    <!-- BILLING TO (LEFT) + SELLER (RIGHT) -->
+                                    <table style="width:100%; border-collapse:collapse;">
+                                        <tr>
+                                            <!-- BILLING TO -->
+                                            <td width="55%" style="vertical-align:top; border-right:1px solid #000; padding:6px;">
+                                                <div class="field-row">
+                                                    <span class="label" style="min-width:100px;">INVOICE NO :</span>
+                                                    <input type="text" id="txtInvNo" style="flex:1; min-width:120px;">
+                                                </div>
+                                                <div class="field-row" style="margin-bottom:8px;">
+                                                    <span class="label" style="min-width:100px;">INVOICE DATE :</span>
+                                                    <input type="text" id="txtInvDt" style="flex:1; min-width:120px;">
+                                                </div>
+                                                <div class="bold">Billing Details</div>
+                                                 <div class="field-row" style="margin-top:4px;">
+                                                    <span class="label">Name</span>
+                                                <input type="text" id="txtBuyerName" placeholder="Company name" style="margin-bottom:4px; font-weight: bold;">
+
+                                                 </div>
+                                                 <div class="field-row">
+                                                    <span class="label">Address</span>
+                                                <textarea id="txtBuyerAddr" rows="2" placeholder="Address" style="resize:vertical; width:90%;"></textarea>
+
+                                                 </div>
+
+                                                <div class="field-row" style="margin-top:4px;">
+                                                    <span class="label">GSTN</span>
+                                                    <input type="text" id="txtBuyerGstin" style="flex:1;">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">PAN</span>
+                                                    <input type="text" id="txtBuyerPan" style="flex:1;">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">State</span>
+                                                    <input type="text" id="txtBuyerState" style="flex:1;" placeholder="State">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">City</span>
+                                                    <input type="text" id="txtBuyerCity" style="flex:1;" placeholder="City">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">Pin</span>
+                                                    <input type="text" id="txtBuyerPin" style="flex:1;" placeholder="Pincode">
+                                                </div>
+                                            </td>
+
+                                            <!-- SELLER -->
+                                            <td width="45%" style="vertical-align:top; padding:6px;">
+                                                <div class="bold ">Seller Details</div>
+                                                <div class="field-row" >
+                                                     <span class="label">Name</span>
+                                                <input type="text" id="txtSellerName" class="bold" value="SILICON FACILITIES SERVICES PVT LTD" style="margin-bottom:4px;">
+
+                                                </div>
+                                                <div class="field-row" style="margin-top:4px;">
+                                                    <span class="label">Address</span>
+                                                <textarea id="txtSellerAddr" rows="2" style="resize:vertical; width:90%; margin-bottom:4px;">57, Ground Floor, Green Garden Layout, Manipal County Road, Singasandra, Bangalore-560068</textarea>
+
+                                                </div>
+                                               
+
+                                                <div class="field-row" style="margin-top:4px;">
+                                                    <span class="label">PAN</span>
+                                                    <input type="text" id="txtSellerPan" value="AAVCS0582M" style="flex:1;">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">GSTIN</span>
+                                                    <input type="text" id="txtSellerGstin" value="29AAVCS0582M1ZF" style="flex:1;">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">State</span>
+                                                    <input type="text" id="txtSellerState" style="flex:1;" value="Karnataka" placeholder="State">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">City</span>
+                                                    <input type="text" id="txtSellerCity" style="flex:1;" value="Bangalore" placeholder="City">
+                                                </div>
+                                                <div class="field-row">
+                                                    <span class="label">Pin</span>
+                                                    <input type="text" id="txtSellerPin" style="flex:1;" value="560067" placeholder="Pincode">
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <!-- SHIPPING DETAILS -->
+                                    <div class="shipping-block " style="border: 1px solid black;">
+                                        <div style="font-weight:700;  margin-bottom:8px;"> Shipping Details</div>
+                                        <div class="shipping-grid">
+                                            <div class="field-group">
+                                                <span class="label">Name</span>
+                                                <input type="text" id="txtShipName" placeholder="Shipping Name" style="font-weight: bold;">
+                                            </div>
+                                            <div class="field-group">
+                                                <span class="label">GSTIN</span>
+                                                <input type="text" id="txtShipGstin" placeholder="Shipping GSTIN">
+                                            </div>
+                                            <div class="field-group">
+                                                <span class="label">Address</span>
+                                                <textarea id="txtShipAddr" rows="2" style=" margin-bottom:4px;" placeholder="shipping address"></textarea>
+                                            </div>
+                                            <div class="field-group">
+                                                <span class="label">City</span>
+                                                <input type="text" id="txtShipCity" placeholder="City">
+                                            </div>
+                                            <div class="field-group">
+                                                <span class="label">State</span>
+                                                <input type="text" id="txtShipState" placeholder="State">
+                                            </div>
+                                            <div class="field-group">
+                                                <span class="label">Pincode</span>
+                                                <input type="text" id="txtShipPincode" placeholder="Pincode">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- MONTH BANNER -->
+                                    <div class="banner-subhead" style="border: 1px solid black;">
+                                        BILL FOR THE MONTH OF
+                                        <input type="text" id="txtBillMonth" class="bold" style="width:130px; text-align:center; display:inline-block;" placeholder="MONTH - YEAR">
+                                    </div>
+
+                                    <!-- ITEMS TABLE -->
+                                    <table style="width:100%; border-collapse:collapse;">
+                                        <thead>
+                                            <tr class="yellow-header">
+                                                <th width="4%" class="center">SL</th>
+                                                <th width="6%" class="center">QTY</th>
+                                                <th width="5%" class="center">UOM</th>
+                                                <th width="28%" class="left">PRODUCT DESCRIPTION</th>
+                                                <th width="9%" class="center">HSN</th>
+                                                <th width="6%" class="right">RATE</th>
+                                                <th width="7%" class="center">GST %</th>
+                                                <th width="8%" class="right">AMT</th>
+                                                <th width="7%" class="right">SGST</th>
+                                                <th width="7%" class="right">CGST</th>
+                                                <th width="9%" class="right">TOTAL</th>
+                                                <th width="5%" class="center no-print">✕</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="itemTableBody"></tbody>
+                                        <tbody>
+                                            <tr class="bold">
+                                                <td colspan="7" class="right" style="padding-right:15px;">TOTAL</td>
+                                                <td class="right" id="lblTotalAmt">0.00</td>
+                                                <td class="right" id="lblTotalSgst">0.00</td>
+                                                <td class="right" id="lblTotalCgst">0.00</td>
+                                                <td class="right" id="lblTotalGrossAmt">0.00</td>
+                                                <td class="no-print"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="no-print" style="padding:6px 8px; background:#fafafa; border:1px solid #000; border-top:0;">
+                                        <button type="button" class="btn-success btn-sm" onclick="addItemRow()">+ Add Item Row</button>
+                                    </div>
+
+                                    <!-- TAX SUMMARY -->
+                                    <table style="width:100%; border-collapse:collapse; margin-top:0;">
+                                        <thead>
+                                            <tr style="background:#f9f9f9; font-weight:600;">
+                                                <td width="30%" class="center">TAX %</td>
+                                                <td width="30%" class="right">TAXABLE AMOUNT</td>
+                                                <td width="20%" class="right">SGST</td>
+                                                <td width="20%" class="right">CGST</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="taxSummaryBody"></tbody>
+                                        <tfoot>
+                                            <tr class="bold">
+                                                <td class="center">TOTAL</td>
+                                                <td class="right" id="lblSumTaxable">0.00</td>
+                                                <td class="right" id="lblSumSgst">0.00</td>
+                                                <td class="right" id="lblSumCgst">0.00</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+
+                                    <!-- GRAND TOTAL & WORDS -->
+                                    <table style="width:100%; border-collapse:collapse;">
+                                        <tr class="bold">
+                                            <td colspan="10" class="right" style="font-size:0.9rem;">TOTAL ROUND OFF</td>
+                                            <td class="right" style="width:140px; font-size:1.1rem;" id="lblGrandTotal">0</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="11" style="padding:6px;">
+                                                <b>Rupees : </b> <span id="lblAmountWords" class="bold">Zero Only</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <!-- SIGNATURES -->
+                                    <table style="width:100%; border-collapse:collapse;">
+                                        <tr>
+                                            <td width="50%" style="height:80px; vertical-align:top; padding:6px;">
+                                                <div>Received By</div>
+                                                <div style="margin-top:35px;">Name & Seal</div>
+                                            </td>
+                                            <td width="50%" style="height:80px; vertical-align:top; text-align:right; padding:6px;">
+                                                <div class="bold" id="lblSignCompany">For Silicon Facilities Services Pvt Ltd</div>
+                                                <div style="margin-top:40px;">Authorized Signatory</div>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <!-- IRN & QR -->
+                                    <table style="width:100%; border-collapse:collapse;">
+                                        <tr>
+                                            <td width="75%" style="vertical-align:bottom; padding:8px;">
+                                                <div style="margin-bottom:4px; font-size:0.85rem;">
+                                                    <span class="bold">IRN: </span><span id="lblIrn">NA</span>
+                                                </div>
+                                                <div style="font-size:0.85rem;">
+                                                    <span class="bold">Ack No & Date: </span><span id="lblAckNoDate">NA</span>
+                                                </div>
+                                            </td>
+                                            <td width="25%" class="center" style="padding:6px;">
+                                                <div class="qr-box">
+                                                    <img id="imgQrCode" src="" alt="QR" style="display:none; max-width:100%;">
+                                                    <span id="lblQrPlaceholder" style="font-size:0.75rem; color:#1a1919;">QR Code</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <!-- CANCELLATION SECTION -->
+                                    <div class="cancel-section no-print">
+                                        <div style="font-weight:700; font-size:16px; color:#dc3545; margin-bottom:12px;">📋 CANCELLATION DETAILS</div>
+                                        <div class="field-row">
+                                            <span class="label"><span class="required">*</span> IRN (Invoice Reference Number) :</span>
+                                            <input type="text" id="txtCancelIrn" placeholder="Enter IRN to cancel" style="flex:1; min-width:300px; border:2px solid #dc3545;">
+                                        </div>
+                                        <div class="field-row">
+                                            <span class="label"><span class="required">*</span> Cancellation Reason :</span>
+                                            <select id="txtCancelReason" style="flex:1; min-width:200px; padding:4px 8px;">
+                                                <option value="">-- Select Reason --</option>
+                                                <option value="1">1 - Duplicate/Change in Invoice</option>
+                                                <option value="2">2 - Data Entry Error</option>
+                                                <option value="3">3 - Order Cancelled</option>
+                                                <option value="4">4 - Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="field-row">
+                                            <span class="label">Cancellation Remarks :</span>
+                                            <textarea id="txtCancelRemarks" rows="2" placeholder="Enter cancellation remarks" style="flex:1; min-width:300px;"></textarea>
+                                        </div>
+                                        <!-- <div style="margin-top:12px; text-align:right;">
+                                            <button type="button" class="btn-cancel" onclick="generateCancelJSON()">🚫 Generate Cancellation JSON</button>
+                                        </div> -->
+                                    </div>
+
+                                    <!-- ACTION BAR -->
+                                    <div class="action-bar no-print">
+                                        <button onclick="window.print()" class="btn btn-success">🖨️ Print / PDF</button>
+                                        <button onclick="generateCancelJSON()" class="btn-cancel">🚫 Generate Cancellation JSON</button>
+                                    </div>
+
+                                    <!-- JSON PREVIEW -->
+                                    <div id="jsonPreviewContainer" class="no-print">
+                                        <h5 style="margin-bottom:12px;">📋 Cancellation JSON Payload</h5>
+                                        <pre id="jsonPreviewContent"></pre>
+                                        <div style="margin-top:15px; text-align:center;">
+                                            <button id="btnSendApi" onclick="sendCancelToEInvoice()" class="btn-cancel" style="background:#dc3545;">🚀 Send Cancellation Request</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <script>
+                                    // ---------- CORE LOGIC ----------
+                                   const gstSlabs = [0, 0.1, 0.25, 1.5, 3, 5, 6, 7.5, 12, 18, 28, 40];
+
+                                    function numToWords(num) {
+                                        let price = Math.round(num);
+                                        if (price === 0) return "Zero Only";
+                                        const a = ['', 'One ', 'Two ', 'Three ', 'Four ', 'Five ', 'Six ', 'Seven ', 'Eight ', 'Nine ', 'Ten ', 'Eleven ', 'Twelve ', 'Thirteen ', 'Fourteen ', 'Fifteen ', 'Sixteen ', 'Seventeen ', 'Eighteen ', 'Nineteen '];
+                                        const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+                                        function c(n) {
+                                            if (n === 0) return "";
+                                            let s = "";
+                                            if (n >= 100) { s += a[Math.floor(n / 100)] + "Hundred ";
+                                                n %= 100; }
+                                            if (n >= 20) { s += b[Math.floor(n / 10)] + " " + a[n % 10]; } else if (n > 0) s += a[n];
+                                            return s;
+                                        }
+                                        let w = "";
+                                        if (price >= 10000000) { w += c(Math.floor(price / 10000000)) + "Crore ";
+                                            price %= 10000000; }
+                                        if (price >= 100000) { w += c(Math.floor(price / 100000)) + "Lakh ";
+                                            price %= 100000; }
+                                        if (price >= 1000) { w += c(Math.floor(price / 1000)) + "Thousand ";
+                                            price %= 1000; }
+                                        w += c(price);
+                                        return w.replace(/\s+/g, ' ').trim() + " Only";
+                                    }
+
+                                    function updateSlNumbers() {
+                                        const rows = document.querySelectorAll('.item-row');
+                                        rows.forEach((r, i) => r.querySelector('.current-slno').textContent = i + 1);
+                                    }
+
+                                    function addItemRow(data = null) {
+                                        const tbody = document.getElementById('itemTableBody');
+                                        const row = document.createElement('tr');
+                                        row.className = 'item-row';
+                                        const qty = data ? parseFloat(data.Qty ?? data.qty ?? 1) : 1;
+                                        const uom = data ? (data.Unit || data.Uom || data.uom || 'NOS') : 'NOS';
+                                        const desc = data ? (data.PrdDesc || data.ProductDescription || data.desc || '') : '';
+                                        const hsn = data ? (data.HsnCd || data.HsnCode || data.hsn || '') : '';
+                                        const rate = data ? parseFloat(data.UnitPrice ?? data.rate ?? 0) : 0;
+                                        let selGst = 18;
+                                        if (data) {
+                                            let raw = data.GstRate ?? data.GstRt ?? data.gstP ?? data.gst_rt ?? data.gst;
+                                            if (raw !== undefined && raw !== null) {
+                                                if (typeof raw === 'string') raw = raw.replace('%', '').trim();
+                                                selGst = parseFloat(raw) || 18;
+                                            }
+                                        }
+                                        let slabs = [...gstSlabs];
+                                        if (!slabs.includes(selGst) && !isNaN(selGst)) { slabs.push(selGst);
+                                            slabs.sort((a, b) => a - b); }
+                                        let opts = slabs.map(s => `<option value="${s}" ${Number(s)===Number(selGst)?'selected':''}>${s}%</option>`).join('');
+                                        row.innerHTML = `
+                                            <td class="center current-slno">1</td>
+                                            <td><input type="number" class="itemQty" value="${qty}" oninput="calculateLiveMetrics()" style="text-align:center;"></td>
+                                            <td><input type="text" class="itemUom" value="${uom}" style="text-align:center;"></td>
+                                            <td><input type="text" class="itemDesc" value="${desc}"></td>
+                                            <td><input type="text" class="itemHsn" value="${hsn}" style="text-align:center;"></td>
+                                            <td><input type="number" class="itemRate" value="${rate}" oninput="calculateLiveMetrics()" style="text-align:right;"></td>
+                                            <td class="center"><select class="itemGstP" onchange="calculateLiveMetrics()" style="padding:2px;">${opts}</select></td>
+                                            <td class="right"><span class="lblItemAmt">0.00</span></td>
+                                            <td class="right"><span class="lblSgstAmt">0.00</span></td>
+                                            <td class="right"><span class="lblCgstAmt">0.00</span></td>
+                                            <td class="right"><span class="lblTotalItemAmt">0.00</span></td>
+                                            <td class="center no-print"><button type="button" class="btn-danger" onclick="removeItemRow(this)">✕</button></td>
+                                        `;
+                                        tbody.appendChild(row);
+                                        updateSlNumbers();
+                                        calculateLiveMetrics();
+                                    }
+
+                                    function removeItemRow(btn) {
+                                        btn.closest('.item-row').remove();
+                                        updateSlNumbers();
+                                        calculateLiveMetrics();
+                                    }
+
+                                    function calculateLiveMetrics() {
+                                        let grandTaxable = 0,
+                                            grandSgst = 0,
+                                            grandCgst = 0,
+                                            grandGross = 0;
+                                        const taxMap = {};
+                                        const rows = document.querySelectorAll('.item-row');
+                                        for (let row of rows) {
+                                            const qty = parseFloat(row.querySelector('.itemQty').value) || 0;
+                                            const rate = parseFloat(row.querySelector('.itemRate').value) || 0;
+                                            const gstP = parseFloat(row.querySelector('.itemGstP').value) || 0;
+                                            const half = gstP / 2;
+                                            const amt = qty * rate;
+                                            const sgst = amt * half / 100,
+                                                cgst = amt * half / 100;
+                                            const total = amt + sgst + cgst;
+                                            row.querySelector('.lblItemAmt').textContent = amt.toFixed(2);
+                                            row.querySelector('.lblSgstAmt').textContent = sgst.toFixed(2);
+                                            row.querySelector('.lblCgstAmt').textContent = cgst.toFixed(2);
+                                            row.querySelector('.lblTotalItemAmt').textContent = total.toFixed(2);
+                                            grandTaxable += amt;
+                                            grandSgst += sgst;
+                                            grandCgst += cgst;
+                                            grandGross += total;
+                                            if (!taxMap[gstP]) taxMap[gstP] = { taxable: 0, sgst: 0, cgst: 0 };
+                                            taxMap[gstP].taxable += amt;
+                                            taxMap[gstP].sgst += sgst;
+                                            taxMap[gstP].cgst += cgst;
+                                        }
+                                        document.getElementById('lblTotalAmt').textContent = grandTaxable.toFixed(2);
+                                        document.getElementById('lblTotalSgst').textContent = grandSgst.toFixed(2);
+                                        document.getElementById('lblTotalCgst').textContent = grandCgst.toFixed(2);
+                                        document.getElementById('lblTotalGrossAmt').textContent = grandGross.toFixed(2);
+                                        const sumBody = document.getElementById('taxSummaryBody');
+                                        sumBody.innerHTML = '';
+                                        let sumTax = 0,
+                                            sumSg = 0,
+                                            sumCg = 0;
+                                        for (let r in taxMap) {
+                                            const g = taxMap[r];
+                                            sumTax += g.taxable;
+                                            sumSg += g.sgst;
+                                            sumCg += g.cgst;
+                                            const tr = document.createElement('tr');
+                                            tr.innerHTML = `<td class="center">${r}%</td><td class="right">${g.taxable.toFixed(2)}</td><td class="right">${g.sgst.toFixed(2)}</td><td class="right">${g.cgst.toFixed(2)}</td>`;
+                                            sumBody.appendChild(tr);
+                                        }
+                                        document.getElementById('lblSumTaxable').textContent = sumTax.toFixed(2);
+                                        document.getElementById('lblSumSgst').textContent = sumSg.toFixed(2);
+                                        document.getElementById('lblSumCgst').textContent = sumCg.toFixed(2);
+                                        const finalGrand = Math.round(sumTax + sumSg + sumCg);
+                                        document.getElementById('lblGrandTotal').textContent = finalGrand.toLocaleString('en-IN');
+                                        document.getElementById('lblAmountWords').textContent = numToWords(finalGrand);
+                                    }
+
+                                    function setCurrentBillMonth() {
+                                        const now = new Date();
+                                        const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+                                        document.getElementById('txtBillMonth').value = `${months[now.getMonth()]} - ${now.getFullYear()}`;
+                                    }
+
+                                    // ---------- LOAD JSON ----------
+                                    function loadProductsFromJSON() {
+                                        const raw = document.getElementById('txtProductJson').value.trim();
+                                        if (!raw) { alert("Please paste JSON data."); return; }
+                                        try {
+                                            const parsed = JSON.parse(raw);
+                                            const unit = parsed.UnitDetails || parsed.unitDetails || parsed.Unit || parsed.unit || {};
+                                            if (Object.keys(unit).length) {
+                                                document.getElementById('txtBuyerName').value = unit.UnitName || unit.unitName || unit.Name || unit.name || unit.LglNm || unit.TrdNm || "";
+                                                document.getElementById('txtBuyerAddr').value = unit.UnitAddress || unit.unitAddress || unit.Address || unit.address || unit.Addr1 || "";
+                                                document.getElementById('txtBuyerGstin').value = unit.Gstin || unit.GSTIN || unit.gstin || unit.UnitGstin || "";
+                                                document.getElementById('txtBuyerPan').value = unit.PanNumber || unit.panNumber || unit.PANNumber || unit.UnitPan || unit.Pan || "";
+                                                document.getElementById('txtBuyerState').value = unit.State || unit.state || unit.Stcd || "";
+                                                document.getElementById('txtBuyerCity').value = unit.City || unit.city || unit.Loc || "";
+                                                document.getElementById('txtBuyerPin').value = unit.Pin || unit.pin || unit.Pincode || "";
+                                                document.getElementById('txtShipName').value = unit.UnitName || unit.unitName || unit.Name || unit.name || "";
+                                                document.getElementById('txtShipGstin').value = unit.Gstin || unit.GSTIN || unit.gstin || "";
+                                                document.getElementById('txtShipAddr').value = unit.UnitAddress || unit.unitAddress || unit.Address || unit.address || "";
+                                                document.getElementById('txtShipCity').value = unit.City || unit.city || unit.Loc || "";
+                                                document.getElementById('txtShipState').value = unit.State || unit.state || unit.Stcd || "";
+                                                document.getElementById('txtShipPincode').value = unit.Pin || unit.pin || unit.Pincode || "";
+                                            }
+                                            let items = [];
+                                            if (Array.isArray(parsed)) items = parsed;
+                                            else if (parsed.ItemList && Array.isArray(parsed.ItemList)) items = parsed.ItemList;
+                                            else if (parsed.items && Array.isArray(parsed.items)) items = parsed.items;
+                                            else if (parsed.products && Array.isArray(parsed.products)) items = parsed.products;
+                                            else if (typeof parsed === 'object' && !parsed.UnitDetails && !parsed.unitDetails) items = [parsed];
+                                            if (!items.length && !Object.keys(unit).length) { alert("No items or unit found."); return; }
+                                            const tbody = document.getElementById('itemTableBody');
+                                            tbody.innerHTML = '';
+                                            items.forEach(it => addItemRow(it));
+                                            alert(`Loaded ${items.length} product(s) and shipping details.`);
+                                        } catch (e) { alert("Invalid JSON: " + e.message); }
+                                    }
+
+                                    // ---------- GENERATE FULL CANCELLATION JSON ----------
+                                    let currentCancelPayload = null;
+
+                                    function generateCancelJSON() {
+                                        const irn = document.getElementById('txtCancelIrn').value.trim();
+                                        const reason = document.getElementById('txtCancelReason').value;
+                                        const remarks = document.getElementById('txtCancelRemarks').value.trim();
+                                        
+                                        if (!irn) {
+                                            alert("❌ Please enter the IRN (Invoice Reference Number) to cancel.");
+                                            return;
+                                        }
+                                        if (!reason) {
+                                            alert("❌ Please select a cancellation reason.");
+                                            return;
+                                        }
+
+                                        // Get values from form fields
+                                        const invNo = document.getElementById('txtInvNo').value || "23-24/DEM/54";
+                                        const invDt = document.getElementById('txtInvDt').value || "22/03/2023";
+                                        
+                                        const sellerName = document.getElementById('txtSellerName').value.trim() || "SILICON FACILITIES SERVICES PVT LTD";
+                                        const sellerAddr = document.getElementById('txtSellerAddr').value.trim() || "57, Ground Floor, Green Garden Layout, Manipal County Road, Singasandra, Bangalore-560068";
+                                        const sellerGstin = document.getElementById('txtSellerGstin').value.trim() || "29AAVCS0582M1ZF";
+                                        const sellerPan = document.getElementById('txtSellerPan').value.trim() || "AAVCS0582M";
+                                        const sellerState = document.getElementById('txtSellerState').value.trim() || "Karnataka";
+                                        const sellerCity = document.getElementById('txtSellerCity').value.trim() || "Bangalore";
+                                        const sellerPin = parseInt(document.getElementById('txtSellerPin').value.trim()) || 560067;
+                                        const sellerStateCode = sellerGstin.length >= 2 ? sellerGstin.substring(0, 2) : "29";
+
+                                        const buyerName = document.getElementById('txtBuyerName').value.trim() || "Quality Products Private Limited";
+                                        const buyerAddr = document.getElementById('txtBuyerAddr').value.trim() || "133, Mahatma Gandhi Road";
+                                        const buyerGstin = document.getElementById('txtBuyerGstin').value.trim() || "06AAMCS8709B1ZA";
+                                        const buyerPan = document.getElementById('txtBuyerPan').value.trim() || "AAVCS0582M";
+                                        const buyerState = document.getElementById('txtBuyerState').value.trim() || "HARYANA";
+                                        const buyerCity = document.getElementById('txtBuyerCity').value.trim() || "HARYANA";
+                                        const buyerPin = parseInt(document.getElementById('txtBuyerPin').value.trim()) || 121009;
+                                        const buyerStateCode = buyerGstin.length >= 2 ? buyerGstin.substring(0, 2) : "06";
+
+                                        const shipName = document.getElementById('txtShipName').value.trim() || "Quality Products Construction Site";
+                                        const shipAddr = document.getElementById('txtShipAddr').value.trim() || "Anna Salai";
+                                        const shipGstin = document.getElementById('txtShipGstin').value.trim() || "URP";
+                                        const shipCity = document.getElementById('txtShipCity').value.trim() || "Chennai";
+                                        const shipState = document.getElementById('txtShipState').value.trim() || "Tamil Nadu";
+                                        const shipPin = parseInt(document.getElementById('txtShipPincode').value.trim()) || 600001;
+                                        const shipStateCode = shipGstin.length >= 2 ? shipGstin.substring(0, 2) : "33";
+
+                                        // Build ItemList from table
+                                        const itemList = [];
+                                        const rows = document.querySelectorAll('.item-row');
+                                        rows.forEach((row, idx) => {
+                                            const qty = parseFloat(row.querySelector('.itemQty').value) || 1;
+                                            const rate = parseFloat(row.querySelector('.itemRate').value) || 0;
+                                            const desc = row.querySelector('.itemDesc').value || "Computer Hardware - Keyboard and Mouse";
+                                            const hsn = row.querySelector('.itemHsn').value || "3205";
+                                            const unit = row.querySelector('.itemUom').value || "PCS";
+                                            const gstP = parseFloat(row.querySelector('.itemGstP').value) || 18;
+                                            const totAmt = parseFloat((qty * rate).toFixed(2)) || 5000;
+                                            
+                                            // Determine if interstate (simplified)
+                                            const isInterstate = sellerStateCode !== buyerStateCode;
+                                            let igstAmt = 0, cgstAmt = 0, sgstAmt = 0;
+                                            if (isInterstate) {
+                                                igstAmt = parseFloat((totAmt * gstP / 100).toFixed(2));
+                                            } else {
+                                                cgstAmt = parseFloat((totAmt * gstP / 2 / 100).toFixed(2));
+                                                sgstAmt = parseFloat((totAmt * gstP / 2 / 100).toFixed(2));
+                                            }
+                                            const totItemVal = parseFloat((totAmt + cgstAmt + sgstAmt + igstAmt).toFixed(2));
+
+                                            itemList.push({
+                                                ItemNo: idx,
+                                                SlNo: String(idx + 1),
+                                                IsServc: "N",
+                                                PrdDesc: desc,
+                                                HsnCd: hsn,
+                                                Qty: qty,
+                                                FreeQty: 0,
+                                                Unit: unit,
+                                                UnitPrice: rate,
+                                                TotAmt: totAmt,
+                                                Discount: 0,
+                                                PreTaxVal: 0,
+                                                AssAmt: totAmt,
+                                                GstRt: gstP,
+                                                IgstAmt: igstAmt,
+                                                CgstAmt: cgstAmt,
+                                                SgstAmt: sgstAmt,
+                                                CesRt: 0,
+                                                CesAmt: 0,
+                                                CesNonAdvlAmt: 0,
+                                                StateCesRt: 0,
+                                                StateCesAmt: 0,
+                                                StateCesNonAdvlAmt: 0,
+                                                OthChrg: 0,
+                                                TotItemVal: totItemVal
+                                            });
+                                        });
+
+                                        // Calculate totals
+                                        let assVal = 0, cgstVal = 0, sgstVal = 0, igstVal = 0;
+                                        itemList.forEach(item => {
+                                            assVal += item.AssAmt;
+                                            cgstVal += item.CgstAmt;
+                                            sgstVal += item.SgstAmt;
+                                            igstVal += item.IgstAmt;
+                                        });
+                                        const totInvVal = Math.round(assVal + cgstVal + sgstVal + igstVal);
+
+                                        // Build FULL cancellation payload
+                                        const cancelPayload = {
+                                            Version: "1.1",
+                                            TranDtls: {
+                                                TaxSch: "GST",
+                                                SupTyp: "B2B",
+                                                RegRev: "N",
+                                                IgstOnIntra: "N"
+                                            },
+                                            DocDtls: {
+                                                Typ: "INV",
+                                                No: invNo,
+                                                Dt: invDt
+                                            },
+                                            SellerDtls: {
+                                                Gstin: sellerGstin,
+                                                LglNm: sellerName,
+                                                Addr1: sellerAddr.split(',')[0] || sellerAddr,
+                                                Loc: sellerCity,
+                                                Pin: sellerPin,
+                                                Stcd: sellerStateCode
+                                            },
+                                            BuyerDtls: {
+                                                Gstin: buyerGstin || "06AAMCS8709B1ZA",
+                                                LglNm: buyerName || "Quality Products Private Limited",
+                                                Pos: buyerStateCode,
+                                                Addr1: buyerAddr.split(',')[0] || buyerAddr,
+                                                Loc: buyerCity || buyerState,
+                                                Pin: buyerPin,
+                                                Stcd: buyerStateCode
+                                            },
+                                            DispDtls: {
+                                                Nm: "Maharashtra Storage",
+                                                Addr1: "133, Mahatma Gandhi Road",
+                                                Loc: "Bhiwandi",
+                                                Pin: 400001,
+                                                Stcd: "27"
+                                            },
+                                            ShipDtls: {
+                                                Gstin: shipGstin || "URP",
+                                                LglNm: shipName || "Quality Products Construction Site",
+                                                Addr1: shipAddr || "Anna Salai",
+                                                Loc: shipCity || "Chennai",
+                                                Pin: shipPin,
+                                                Stcd: shipStateCode
+                                            },
+                                            ItemList: itemList.length > 0 ? itemList : [{
+                                                ItemNo: 0,
+                                                SlNo: "1",
+                                                IsServc: "N",
+                                                PrdDesc: "Computer Hardware - Keyboard and Mouse",
+                                                HsnCd: "3205",
+                                                Qty: 25,
+                                                FreeQty: 0,
+                                                Unit: "PCS",
+                                                UnitPrice: 200,
+                                                TotAmt: 5000,
+                                                Discount: 0,
+                                                PreTaxVal: 0,
+                                                AssAmt: 5000,
+                                                GstRt: 18,
+                                                IgstAmt: 900,
+                                                CgstAmt: 0,
+                                                SgstAmt: 0,
+                                                CesRt: 0,
+                                                CesAmt: 0,
+                                                CesNonAdvlAmt: 0,
+                                                StateCesRt: 0,
+                                                StateCesAmt: 0,
+                                                StateCesNonAdvlAmt: 0,
+                                                OthChrg: 0,
+                                                TotItemVal: 5900
+                                            }],
+                                            ValDtls: {
+                                                AssVal: parseFloat(assVal.toFixed(2)) || 5000,
+                                                CgstVal: parseFloat(cgstVal.toFixed(2)) || 0,
+                                                SgstVal: parseFloat(sgstVal.toFixed(2)) || 0,
+                                                IgstVal: parseFloat(igstVal.toFixed(2)) || 900,
+                                                CesVal: 0,
+                                                StCesVal: 0,
+                                                Discount: 0,
+                                                OthChrg: 0,
+                                                RndOffAmt: 0,
+                                                TotInvVal: totInvVal || 5900
+                                            },
+                                            CnlRsn: parseInt(reason),
+                                            CnlRem: remarks || "Cancellation requested"
+                                        };
+
+                                        currentCancelPayload = cancelPayload;
+                                        document.getElementById('jsonPreviewContent').textContent = JSON.stringify(cancelPayload, null, 4);
+                                        document.getElementById('jsonPreviewContainer').style.display = 'block';
+                                        document.getElementById('jsonPreviewContainer').scrollIntoView({ behavior: 'smooth' });
+                                    }
+
+                                    // ---------- SEND CANCELLATION TO GST PORTAL ----------
+                                    async function sendCancelToEInvoice() {
+                                        if (!currentCancelPayload) {
+                                            alert("❌ Please generate cancellation JSON first.");
+                                            return;
+                                        }
+                                        
+                                        const url = "https://my.gstzen.in/~gstzen/a/post-einvoice-data/einvoice-cancel/";
+                                        const token = "de3a3a01-273a-4a81-8b75-13fe37f14dc6";
+                                        const btn = document.getElementById('btnSendApi');
+                                        const orig = btn.innerText;
+                                        
+                                        if (!confirm(`⚠️ Are you sure you want to cancel IRN: ${currentCancelPayload.CnlRem}?\n\nThis action cannot be undone.`)) {
+                                            return;
+                                        }
+                                        
+                                        try {
+                                            btn.innerText = "Sending...";
+                                            btn.disabled = true;
+                                            
+                                            const res = await fetch(url, {
+                                                method: 'POST',
+                                                headers: {
+                                                    'Content-Type': 'application/json',
+                                                    'Authorization': `Token ${token}`
+                                                },
+                                                body: JSON.stringify(currentCancelPayload)
+                                            });
+                                            
+                                            const result = await res.json();
+                                            
+                                            if (res.ok) {
+                                                alert("✅ E-Invoice Cancelled successfully!");
+                                                document.getElementById('lblIrn').innerText = currentCancelPayload.Irn || "NA (CANCELLED)";
+                                                document.getElementById('lblIrn').style.color = '#dc3545';
+                                                document.getElementById('lblAckNoDate').innerText = result.AckNo ? result.AckNo + ' / ' + (result.AckDt || new Date().toISOString().split('T')[0]) : 'Cancelled';
+                                            } else {
+                                                alert("❌ Cancellation Failed: " + (result.message || JSON.stringify(result)));
+                                            }
+                                        } catch (e) {
+                                            alert("Network error: " + e.message);
+                                        } finally {
+                                            btn.innerText = orig;
+                                            btn.disabled = false;
+                                        }
+                                    }
+
+                                    // INIT
+                                    window.onload = function() {
+                                        setCurrentBillMonth();
+                                        addItemRow();
+                                    };
+                                </script>
+
+                                <script>
+                                    document.addEventListener("contextmenu", e => e.preventDefault());
+                                    document.addEventListener("keydown", e => {
+                                        if (e.key === "F12" || (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) || (e.ctrlKey && e.key === "u")) e.preventDefault();
+                                    });
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row text-muted">
+                        <div class="col-6 text-start">
+                            <p class="mb-0">
+                                <a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+                            </p>
+                        </div>
+                        <div class="col-6 text-end">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Support</a></li>
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Help Center</a></li>
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Privacy</a></li>
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Terms</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "F12") { e.preventDefault(); }
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) { e.preventDefault(); }
+            if ((e.ctrlKey || e.metaKey) && e.key === "u") { e.preventDefault(); }
+            if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); }
+        });
+        document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+        (function() {
+            const threshold = 160;
+            setInterval(() => {
+                const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+                const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+                if (widthThreshold || heightThreshold) {
+                    alert("Sending Report!!Unauthorized access detected!");
+                    window.location.reload();
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+
+</html>

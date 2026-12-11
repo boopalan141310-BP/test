@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="  ">
+	<meta name="keywords"
+		content="  , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+	<script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic.  .io/pages-blank.html" />
+
+	<title>Create ESIC Sheet </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+		/* Make the table header sticky */
+		.scrolling-div table {
+			border-collapse: collapse;
+			width: max-content;
+			min-width: 100%;
+		}
+
+		.sidebar-header {
+			font-size: 15px;
+			font-weight: bold;
+		}
+
+		.scrolling-div th {
+			position: sticky;
+			top: 0;
+			background: #f8f9fa;
+			z-index: 10;
+			font-weight: bold;
+			border: 1px solid black;
+			text-align: center;
+		}
+
+		/* Optional: sticky first column */
+		.scrolling-div td:first-child,
+		.scrolling-div th:first-child {
+			position: sticky;
+			left: 0;
+			background: #fff;
+			z-index: 5;
+		}
+
+		td {
+			border: 1px solid black;
+			font-weight: bold;
+		}
+
+		iframe {
+			width: 100%;
+			height: 200px;
+		}
+
+		.scrolling-div {
+			width: 100%;
+			/* Set width of the scrolling container */
+			height: 100%;
+			/* Set height of the scrolling container */
+			overflow-x: auto;
+			/* Enable horizontal scrolling */
+			white-space: nowrap;
+			/* Prevent content from wrapping */
+		}
+
+		.contentwe {
+			width: 600px;
+			/* Set width of the content */
+		}
+
+		input[type="text"] {
+			padding: 8px;
+			border-radius: 4px;
+			/* border: 1px solid #ccc; */
+			margin-bottom: 10px;
+			width: 300px;
+		}
+
+		button {
+			padding: 1px 6px;
+			border: 1px solid black;
+			border-radius: 4px;
+			background-color: #3F51B5;
+			/*color: #fff;*/
+			cursor: pointer;
+			color: white;
+		}
+
+		button:hover {
+			background-color: #3F51B5;
+		}
+
+		.loader {
+			width: 120px;
+			height: 20px;
+			-webkit-mask: radial-gradient(circle closest-side, #3F51B5 94%, #0000) left/20% 100%;
+			background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+			animation: l17 2s infinite steps(6);
+			position: fixed;
+			top: 50%;
+			left: 50%;
+
+		}
+
+		@keyframes l17 {
+			100% {
+				background-size: 120% 100%
+			}
+		}
+
+		#page-loader {
+			/* border: 10px solid seagreen; */
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			background: rgba(255, 255, 255, 0.8);
+			/* translucent white overlay */
+			display: none;
+			/* hidden by default */
+			justify-content: center;
+			align-items: center;
+			z-index: 99999;
+			/* very high to overlay everything */
+		}
+		.active{
+	background-color: #edf2a1;
+	color: #3f51b5;
+}
+	</style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+	firebase.auth().onAuthStateChanged(function (user) {
+
+		if (user) {
+			if (user.email == 'payroll_silicon@symbiosistech.in') {
+				// alert('u good');
+			}
+
+		} else {
+			window.location.href = "index.html";
+		}
+
+	});
+</script>
+
+<body>
+	<div id="page-loader" style="display: none;">
+		<div class="loader" id="loader"></div>
+
+	</div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+					<span class="align-middle">PRO TECH</span> <br>
+					<!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span> -->
+				</a> <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo"
+					width="75%" height="20%">
+
+				<ul class="sidebar-nav">
+
+					<li class="sidebar-header">
+						WAGE SHEET
+					</li>
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="formulas.html">
+							<i class="align-middle" data-feather="monitor"></i> <span class="align-middle"> Wage
+								Formulas</span>
+						</a>
+					</li>
+					<li class="sidebar-item ">
+						<a class="sidebar-link" href="wage.html">
+							<i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> Create
+								Wage Sheet</span>
+						</a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="www.html">
+							<i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display Wage
+								Sheet</span>
+						</a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="wageslipd.html">
+							<i class="align-middle" data-feather="monitor"></i> <span class="align-middle">View
+								Adjustments</span>
+						</a>
+					</li>
+
+					<li class="sidebar-header">
+						WAGE SLIP
+					</li>
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="wageslip.html">
+							<i class="align-middle" data-feather="plus-circle"></i>
+							<span class="align-middle">Wage Slip Create</span>
+						</a>
+					</li>
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="wageslipdisplay.html">
+							<i class="align-middle" data-feather="monitor"></i>
+							<span class="align-middle">Wage Slip Display</span>
+						</a>
+					</li>
+					<li class="sidebar-header">
+						OTHER COMPLIANCES
+					</li>
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="pf.html">
+							<i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> EPF
+								Create</span>
+						</a>
+					</li>
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="pfdisplay.html">
+							<i class="align-middle" data-feather="monitor"></i> <span class="align-middle"> EPF
+								Display</span>
+						</a>
+					</li>
+					<li class="sidebar-item active">
+						<a class="sidebar-link" href="esic.html">
+							<i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> ESIC
+								[Create & Display]</span>
+						</a>
+					</li>
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="pt.html">
+							<i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> PT
+								[Create & Display]</span>
+						</a>
+					</li>
+
+
+					<!-- <li class="sidebar-header">
+				ALL DOWNLOADS
+			</li>	
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="wagedisplay.html">
+	  <i class="align-middle" data-feather="download"></i> <span class="align-middle ">Downloads</span>
+	</a>
+			</li> -->
+
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="">
+							<i class="align-middle" data-feather=""></i> <span class="align-middle "></span>
+						</a>
+					</li>
+				</ul>
+
+				<!-- 
+				<div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+					<i class="hamburger align-self-center"></i>
+				</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+							<div class="position-relative">
+								<!-- <i class="align-middle" data-feather="log-out"></i> -->
+								<a href="./homepayroll.html"> <button style="background-color: #fff;color: #000000;"> <i
+											class="align-middle" data-feather="home"></i> Home</button></a>
+
+								<button style="background-color: #fff; color: #000000;" onclick="signOut()">Logout <i
+										class="align-middle" data-feather="log-out"></i></button>
+
+							</div>
+							<!-- </a> -->
+
+						</li>
+
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#"
+								data-bs-toggle="dropdown">
+								<i class="align-middle" data-feather="settings"></i>
+							</a>
+
+
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=".html"><i class="align-middle me-1"
+										data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1"
+										data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="index.html"><i class="align-middle me-1"
+										data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1"
+										data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row">
+						<div class="col-12">
+							<div class="card">
+
+								<div class="card-body">
+									<!-- <p> <a href="./www.html">Click here to open current month's wage sheet</a></p> -->
+									<iframe id="contentFrame" src="https://symbiosistech.in/SILICON/FINANCE/esiccreate.php"
+										width="100%" frameborder="0"
+										sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"></iframe>
+
+									<h2>DISPLAY ESIC SHEET</h2>
+									<form id="sheetForm">
+										<label for="sheetName"></label>
+										<b>*Enter Month and Year without space and start month's name with capital
+											letter.</b><br>
+
+										<input type="text" id="sheetName" name="sheetName" placeholder="Eg : March2024"
+											required>
+										<button type="submit">Proceed</button>
+									</form>
+									<div class="scrolling-div">
+										<div id="sheetData" class="contentwe"></div>
+									</div>
+									<script>
+										document.getElementById('page-loader').style.display = 'block';
+
+										// Hide loader when iframe finishes loading
+										document.getElementById("contentFrame").addEventListener("load", function () {
+											// hideLoader();	  
+											document.getElementById('page-loader').style.display = 'none';
+
+										});
+										document.getElementById("sheetForm").addEventListener("submit", function (event) {
+
+											document.getElementById("page-loader").style.display = "block";
+
+											console.log("entered into sumbit")
+											event.preventDefault();
+											fetchDataFromSheet();
+										});
+
+										function fetchDataFromSheet() {
+											console.log("enteres in");
+											var sheetName = document.getElementById("sheetName").value.trim();
+
+											fetch('https://script.google.com/macros/s/AKfycbxbLxNMzjBCCCkNcQ_Z0-x_BgkVYblsgfwjE9qvZ1M9-g6U-pHwmsZLMiindH4yL-EK/exec', {
+												method: 'POST',
+												body: JSON.stringify({ sheetName: sheetName })
+											})
+												.then(response => response.json())
+												.then(data => {
+													displaySheetData(data);
+												})
+												.catch(error => {
+													console.error('Error:', error);
+													document.getElementById("page-loader").style.display = "none"
+
+												});
+										}
+
+										function displaySheetData(sheetData) {
+											var table = "<table class='table table-striped table-bordered'><thead class='thead-dark'><tr>";
+											sheetData.forEach((row, index) => {
+												table += "<tr>";
+												row.forEach(cell => {
+													if (index === 0) {
+														table += "<th>" + cell + "</th>";  // Use <th> for header row
+													} else {
+														table += "<td>" + cell + "</td>";
+													}
+												});
+												table += "</tr>";
+											});
+											table += "</table>";
+
+											document.getElementById("sheetData").innerHTML = table;
+
+											document.getElementById('page-loader').style.display = 'none';
+
+										}
+									</script>
+									<br>
+
+									<!-- <button id="printu">Print</button> -->
+
+
+
+									</tr>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services
+										Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+
+</body>
+<script>
+	// ⛔ Disable DevTools Shortcuts
+	document.addEventListener("keydown", function (e) {
+		// Block F12
+		if (e.key === "F12") {
+			e.preventDefault();
+			// sendSecurityBreach();
+			// alert("F12 is disabled");
+		}
+
+		// Block Ctrl+Shift+I, Ctrl+Shift+J
+		if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+			e.preventDefault();
+			// sendSecurityBreach();
+			// alert("DevTools shortcut disabled");
+		}
+
+		// Block Ctrl+U (View Source)
+		if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+			e.preventDefault();
+			// sendSecurityBreach();
+			// alert("View Source is disabled");
+		}
+
+		// Block Ctrl+S (Save)
+		if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+			e.preventDefault();
+			// alert("Saving this page is not allowed");
+		}
+	});
+
+	// ⛔ Disable Right-click
+	document.addEventListener("contextmenu", function (e) {
+		e.preventDefault();
+		// alert("Right-click is disabled on this page.");
+	});
+
+	document.addEventListener("contextmenu", function (e) {
+		e.preventDefault();
+	});
+	(function () {
+		const threshold = 160;
+		setInterval(() => {
+			const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+			const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+			if (widthThreshold || heightThreshold) {
+				alert("Sending Report!!Unauthorized access detected!");
+				window.location.reload();
+			}
+		}, 1000);
+	})();
+</script>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Form to Google Sheets</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    button {
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #9aa0a6;
+    }
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Contact Form</h2>
+
+  <form id="sheetForm">
+    <!-- Note: Each "name" attribute matches the exact Google Sheet column header -->
+    <input type="text" name="Name" placeholder="Full Name" required />
+    <input type="email" name="Email" placeholder="Email Address" required />
+    <input type="tel" name="Phone" placeholder="Phone Number" />
+    <textarea name="Message" rows="4" placeholder="Your Message" required></textarea>
+    <button type="submit" id="submitBtn">Submit</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzeQtW8391SAduowxsVhINkg66zQjZNWILOhRFiYBTfAABZcdMn-hAQD2W46iEamoiU/exec';
+    const form = document.getElementById('sheetForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusText = document.getElementById('status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusText.textContent = 'Sending...';
+
+      const formData = new FormData(form);
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: formData
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.result === 'success') {
+            statusText.style.color = 'green';
+            statusText.textContent = 'Data saved to Google Sheet!';
+            form.reset();
+          } else {
+            throw new Error(data.error || 'Submission failed');
+          }
+        })
+        .catch(error => {
+          statusText.style.color = 'red';
+          statusText.textContent = 'Error: ' + error.message;
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+        });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Invoice List </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+		/* Make the table header sticky */
+.scrolling-div table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.scrolling-div th {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+  z-index: 10;
+  font-weight: bold;
+  border: 1px solid black;
+  text-align: center;
+}
+
+/* Optional: sticky first column */
+.scrolling-div td:first-child,
+.scrolling-div th:first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 5;
+}
+	.sidebar-header  {
+    font-size : 15px !important;
+    font-weight: bold;
+}
+
+
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 200px;
+        }
+		.scrolling-div {
+    width: 100%; /* Set width of the scrolling container */
+    height: 100%; /* Set height of the scrolling container */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent content from wrapping */
+
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 20px;
+    }
+    /* table {
+      width: 100%;
+    }
+    table td, table th {
+      padding: 5px;
+      border: 1px solid #000;
+      font-size: 12px;
+      text-align: center;
+    } */
+.contentwe {
+    width: 600px; /* Set width of the content */
+}
+
+ button {
+    padding: 10px 16px;
+    /* border: 1px solid black; */
+    border-radius: 4px;
+    background-color: #4caf50;
+    /*color: #fff;*/
+    cursor: pointer;
+	color: white;
+
+ }
+
+
+  button:hover {
+    background-color: #4caf50;
+  }
+  input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    /* border: 1px solid #ccc; */
+    margin-bottom: 10px;
+    width: 300px;
+  }
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+thead{
+	position: sticky;
+}
+
+
+
+
+
+    h2 {
+      margin-bottom: 16px;
+    }
+
+    /* ===== FILTER CARD ===== */
+    .filter-card {
+      background: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      display: flex;
+      gap: 12px;
+      align-items: end;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 120px;
+    }
+
+    button {
+      padding: 1px 6px;
+      background: #2563eb;
+      color: #fff;
+      border: 1px solid black;
+      border-radius: 2px;
+      font-size: 14px;
+      cursor: pointer;
+      border: 2px solid black;
+    }
+
+    button:hover {
+      background: #1e4fd6;
+    }
+
+    /* ===== TABLE ===== */
+    table {
+      width: 100%;
+      background: #fff;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .loading {
+      margin-top: 20px;
+      color: #666;
+    }
+    .copyable {
+  cursor: pointer;
+  color: #2563eb;
+}
+
+.copyable:hover {
+  text-decoration: underline;
+}
+
+.copied {
+  font-size: 12px;
+  color: green;
+  margin-left: 6px;
+}
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'finance_silicon@symbiosistech.in'){
+	// alert('u good');
+    }
+  
+// window.location.reload();
+    //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+	  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+      <!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span> -->
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     
+
+		<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="invctc.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="displayctc.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+         <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li class="sidebar-item ">
+				<a class="sidebar-link " href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li id="activehere" class="sidebar-item active">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="unitregistration.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+       <!-- <li class="sidebar-item ">
+				<a class="sidebar-link" href="loan.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Add Loan</span>
+	</a>
+			</li> -->
+
+		</ul>
+<!-- 
+				<div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+
+                                          						   <a href="./homefinance.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                  <button style="background-color: #fff; color: black;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+			
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+							
+			<div class="card-body">
+		<h2>INVOICE LIST</h2>
+
+<div class="filter-card">
+  <div class="field">
+    <label>Year</label>
+    <input type="number" id="year" placeholder="eg : 2026" />
+  </div>
+
+  <div class="field">
+    <label>Month</label>
+    <select id="month">
+      <option value="">Select</option>
+      <option value="01">January</option>
+      <option value="02">February</option>
+      <option value="03">March</option>
+      <option value="04">April</option>
+      <option value="05">May</option>
+      <option value="06">June</option>
+      <option value="07">July</option>
+      <option value="08">August</option>
+      <option value="09">September</option>
+      <option value="10">October</option>
+      <option value="11">November</option>
+      <option value="12">December</option>
+    </select>
+  </div>
+
+  <button onclick="loadInvoices()">Load Invoices</button>
+</div>
+
+<div id="loading" class="loading"></div>
+
+<table id="invoiceTable" style="display:none">
+  <thead>
+    <tr>
+      <th>Invoice ID</th>
+      <th>Project</th>
+      <th>Date</th>
+      <th>Month</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+        const API = "https://script.google.com/macros/s/AKfycby6OeQovQo3CjnFOc4nfeD01tI8C_tKLiGUiMpvN2GHYSRMvjY-wNElzV26Fj0INixa/exec";
+
+
+  function loadInvoices() {
+    
+    const year = document.getElementById("year").value;
+    const month = document.getElementById("month").value;
+
+    if (!year || !month) {
+      alert("Please select year and month");
+      return;
+    }
+
+    const loading = document.getElementById("loading");
+    const table = document.getElementById("invoiceTable");
+    const tbody = table.querySelector("tbody");
+
+    loading.innerText = "Loading invoices...";
+    table.style.display = "none";
+    tbody.innerHTML = "";
+
+    fetch(`${API}?action=fetchInvoiceList&year=${year}&month=${month}`)
+      .then(r => r.json())
+      .then(data => {
+
+        if (!Array.isArray(data)) {
+          loading.innerText = "No data found";
+          return;
+        }
+
+        loading.innerText = "";
+        table.style.display = "table";
+
+        data.forEach(inv => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+           <td>
+                <span class="copyable"
+                onclick="copyInvoiceId(event, '${inv.invoiceId}')">
+                ${inv.invoiceId}
+                </span>
+            </td>
+            <td>${inv.projectCode}</td>
+            <td>${inv.invoiceDate}</td>
+            <td>${inv.invoiceMonth}</td>
+          `;
+
+          
+
+          tbody.appendChild(tr);
+        });
+      })
+      .catch(err => {
+        console.error(err);
+        loading.innerText = "Failed to load invoices";
+      });
+      document.getElementById('page-loader').style.display="none";
+  }
+  
+
+function copyInvoiceId(event, invoiceId) {
+  event.stopPropagation(); // prevent row click
+
+  navigator.clipboard.writeText(invoiceId).then(() => {
+    const el = event.target;
+
+    // remove old message if exists
+    const old = el.parentNode.querySelector(".copied");
+    if (old) old.remove();
+
+    const span = document.createElement("span");
+    span.className = "copied";
+    span.innerText = "Copied";
+
+    el.parentNode.appendChild(span);
+
+    setTimeout(() => span.remove(), 1200);
+  });
+}
+</script>
+					  </div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+		
+			</main>
+
+			
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

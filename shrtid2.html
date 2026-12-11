@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+
+	<title>Muster Roll</title>
+  <link rel="stylesheet" href="./loader.css">
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+
+    		  /* body { font-family: Arial, sans-serif;  } */
+    input { padding: 8px; width: 300px; margin-bottom: 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #0052d4; color:#fff; }
+    	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        th{
+          border: 1px solid black;
+            font-weight: bold;
+        }
+        textarea{
+          border: none;
+        }
+        table{
+          border: 1px solid;
+          overflow: auto;
+        }
+        button{
+          padding: 5px;
+          background-color: #4caf50;
+          /*color: white;*/
+          font-weight: bolder;
+          border-radius: 2px;
+        }
+	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+
+}
+
+    #spanny{
+    color: blue;
+    float: right;
+    font-size:15px ;
+
+    }
+
+      
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+ <script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'ops_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script> 
+<body>
+  <div id="page-loader" style="display: none;">
+  <div class="loader" id="loader" ></div>
+</div>
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+<span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span>
+  </a>                       <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+        <ul class="sidebar-nav">
+        
+        
+          <li class="sidebar-header">
+            Operation Records
+          </li>
+    
+          <li class="sidebar-item active">
+            <a class="sidebar-link" href="muster copy.html">
+        <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">Normal Duty</span>
+      </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="musterpicture.html">
+        <i class="align-middle" data-feather="image"></i> <span class="align-middle">ND ADVANCED*</span>
+      </a>
+          </li>
+      <li class="sidebar-item">
+            <a class="sidebar-link" href="otmuster.html">
+        <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">OT Muster</span>
+      </a>
+          </li>  
+          
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="womuster.html">
+        <i class="align-middle" data-feather="user-check"></i> <span class="align-middle">WO Muster </span>
+      </a>
+          </li>
+        </ul>
+    
+
+       
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology 
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+       <!-- <button id="refresh">Refresh</button><br> -->
+
+                                        						   <a href="./homeoperations.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=""><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href=""><i class="align-middle me-1" data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+	
+			<main class="content">
+				<div class="container-fluid p-0">
+
+					<h1 class="h3 mb-3">Short ID list</h1>
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card">
+								
+								<div class="card-body col-md-12">
+                              
+
+
+									<h4>Enter Unit name to search</h4>
+									<input type="text" id="searchBox" placeholder="Search...">
+									<table id="dataTable"></table>
+									
+									<script>
+									    					  
+
+									//   const phpURL = "https://www.symbiosistech.in/SILICON/OPS/normalduty.php";
+										const phpURL = 'https://www.symbiosistech.in/SILICON/OPS/normalduty.php';
+									  let allData = [];
+									
+									  async function fetchData() {
+									      document.getElementById('page-loader').style.display = 'block';
+										try {
+										  const res = await fetch(phpURL);
+										  const data = await res.json();
+										  allData = data;
+										  displayData(data);
+										  document.getElementById('page-loader').style.display = 'none';
+
+										} catch (err) {
+										  console.error("Error fetching data", err);
+										  	document.getElementById('page-loader').style.display = 'none';
+
+										}
+									  }
+									
+									  function displayData(data) {
+										const table = document.getElementById("dataTable");
+										table.innerHTML = ""; // Clear previous data
+									
+										if (data.length === 0) {
+										  table.innerHTML = "<tr><td>No data found</td></tr>";
+										  return;
+										  document.getElementById('page-loader').style.display = 'none';
+										}
+									
+										const header = data[0];
+										const rows = data.slice(1);
+									
+										// Create header row
+										let headerHTML = "<tr>";
+										header.forEach(h => headerHTML += `<th>${h}</th>`);
+										headerHTML += "</tr>";
+										table.innerHTML += headerHTML;
+									
+										// Create data rows
+										rows.forEach(row => {
+										  let rowHTML = "<tr>";
+										  row.forEach(cell => rowHTML += `<td>${cell}</td>`);
+										  rowHTML += "</tr>";
+										  table.innerHTML += rowHTML;
+										  document.getElementById('page-loader').style.display = 'none';
+										});
+									  }
+									
+									  document.getElementById("searchBox").addEventListener("input", function () {
+										const keyword = this.value.toLowerCase();
+										const filtered = allData.slice(1).filter(row =>
+										  row[0].toString().toLowerCase().includes(keyword)
+										);
+																				  document.getElementById('page-loader').style.display = 'none';
+
+										displayData([allData[0], ...filtered]);
+										document.getElementById('page-loader').style.display = 'none';
+
+									  });
+									
+									  // Fetch on load
+									  fetchData();
+									  									// 	  document.getElementById('page-loader').style.display = 'none';
+
+									</script>
+									
+																		
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+
+</body>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</html>

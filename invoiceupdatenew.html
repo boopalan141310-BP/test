@@ -1,0 +1,1391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+
+	<meta name="keywords" content=" bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+  <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Invoice</title>
+  
+    <style>
+
+.sidebar-header{
+    font-size : 15px !important;
+    font-weight: bold;
+}
+/* Base */
+/* Invoice control panel */
+.invoice-controls , select {
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-left: 4px solid #3F51B5;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Group rows */
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Inputs */
+.invoice-controls input {
+  min-width: 180px;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid #c5cae9;
+  border-radius: 4px;
+}
+
+.invoice-controls input:focus {
+  outline: none;
+  border-color: #3F51B5;
+  box-shadow: 0 0 0 2px rgba(63,81,181,0.15);
+}
+
+/* Buttons */
+.invoice-controls button {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: 1px solid #3F51B5;
+  background: #ffffff;
+  color: #3F51B5;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.invoice-controls button:hover {
+  background: #3F51B5;
+  color: #ffffff;
+}
+
+/* Primary button */
+.invoice-controls button.primary {
+  background: #3F51B5;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.invoice-controls button.primary:hover {
+  background: #2f3fa0;
+}
+
+/* Value used text */
+.value-used {
+  font-size: 12.5px;
+  color: #555;
+}
+
+.value-used strong {
+  color: #3F51B5;
+  padding-left: 4px;
+}
+
+/* Print: hide controls */
+@media print {
+  .invoice-controls {
+    display: none;
+  }
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6fb;
+  /* padding-top: -20px; */
+}
+
+#datatable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 13px;
+  color: #333;
+}
+
+/* Borders */
+#datatable td {
+  border: 1px solid #dcdfe6;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+/* Alignment helpers */
+.center { text-align: center; }
+.right { text-align: right; }
+.bold { font-weight: 600; }
+
+/* Header block */
+#datatable tr:first-child td {
+  border-top: 3px solid #3F51B5;
+}
+
+/* Section headers */
+#datatable tr.bold td[colspan] {
+  background: #eef1fb;
+  color: #3F51B5;
+}
+
+/* Table column headers */
+#datatable tr.bold.center td {
+  background: #3F51B5;
+  color: #ffffff;
+  font-size: 12.5px;
+}
+
+/* Inputs inside table */
+#datatable input {
+  width: 100%;
+  border: 1px solid #c5cae9;
+  padding: 4px 6px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+#datatable input:focus {
+  outline: none;
+  border-color: #3F51B5;
+  box-shadow: 0 0 0 1px rgba(63,81,181,0.15);
+}
+
+/* Additional & material rows */
+.additional-row td,
+.material-row td {
+  background: #fafbff;
+}
+
+/* Totals emphasis */
+#subTotal,
+#totalAfterGST,
+#materialAfterGST,
+#grandTotal {
+  font-weight: 700;
+  color: #3F51B5;
+}
+
+/* GRAND TOTAL row */
+#grandTotal {
+  font-size: 15px;
+}
+
+/* Logo */
+img {
+  display: block;
+  margin: auto;
+}
+
+/* Print-friendly */
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  #datatable {
+    font-size: 12px;
+	  border-radius: 6px;
+  overflow: auto;
+  }
+
+  input {
+    border: none;
+  }
+}
+ */
+		tr,td{
+			border:1px solid black !important;
+		}
+		input{
+			width: 100%;
+		}
+			
+
+.loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+    </style>
+	  <!-- <link rel="stylesheet" href="./loader.css"> -->
+
+	  <link href="css/app.css" rel="stylesheet">
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'finance_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+   
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+
+<body>	
+  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+
+	<!-- <p id="hide"> -->
+    	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+     <!--<span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span>-->
+</a>                         <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+	<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="invctc.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="displayctc.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+         <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li id="activehere" class="sidebar-item active">
+				<a class="sidebar-link " href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li class="sidebar-item">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="unitregistration.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+       <!-- <li class="sidebar-item ">
+				<a class="sidebar-link" href="loan.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Add Loan</span>
+	</a>
+			</li> -->
+
+		</ul>
+
+				<!-- <div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg" id="main">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+        </a>Security and Facility Enterprise Technology 
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align"> 
+						<li class="nav-item dropdown">
+							
+								<div class="position-relative">
+                                        						   <a href="./homefinance.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+								</div>
+							
+							
+						</li>
+						
+		
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</p>
+
+			<main class="content">
+				<div class="container-fluid p-0"> 
+					<div class="topbar">
+            <div class="invoice-controls">
+  <h2>Update Invoice</h2>
+
+  <!-- <input id="projectCode" placeholder="Unit ID (STS008)">
+                     <select id="unitlist">  <option value="">Select Unit</option></select> -->
+
+  <!-- <button onclick="loadUnit()">Load Unit</button>
+
+ 
+
+</div>-->
+ <input id="invoiceprojectCode" placeholder="Invoice ID">
+  <input id="invoiceMonthInput" placeholder="YYYY-MM">
+  <button onclick="loadInvoice()">Load Invoice</button>
+
+  <!-- <button onclick="saveInvoiceUI()">Save Invoice</button> -->
+    <!-- VALUE USED FOR DIVIDING BASE RATE : <p id="valueused"></p> -->
+  <!-- <div class="control-group">
+                      <select id="unitlist">  <option value="">Select Unit</option></select>
+    <input id="projectCode" placeholder="Unit ID (STS008)">
+    <button onclick="loadUnit()">Load Unit</button>
+  </div> -->
+      <input id="projectCode" placeholder="Unit ID (STS008)">
+
+Select Address : 
+  
+<select name="addresss" id="addresss" onchange="addr()">
+  <option>---Select---</option>
+  <option value="Silicon Facilities Services Pvt. Ltd.<br>
+    Green Garden Layout, Manipal County Rd,<br>
+     Singasandra, Bengaluru, Karnataka 560068">
+  Address 1 -  Bengaluru, Karnataka 560068
+  </option>
+  <option value="2">
+  Address 2
+  </option>
+    <option value="3">
+  Address 3
+  </option>
+</select>
+
+
+ Select GST : 
+<select name="gstid" id="gstid" onchange="gstid()">
+  <option>---Select---</option>
+  <option value="29AAGCT4484J1ZQ">
+  29AAGCT4484J1ZQ - KARNATAKA
+  </option>
+  <option value="2">
+  GST 2
+  </option>
+    <option value="3">
+  GST 3
+  </option>
+</select>
+
+
+
+  <div class="control-group">
+    <button class="primary" onclick="saveInvoiceUI()">Save Invoice</button>
+	   <button class="primary" id="exportBtn">Export to Excel</button> 
+     <button class="primary" onclick="downloadAsPDF()">Download as PDF</button> 
+<script>
+function downloadAsPDF() {
+  const tableContainer = document.getElementById('datatable');
+
+  if (!tableContainer) {
+    alert("❌ Table not found. Please generate the table first.");
+    return;
+  }
+
+  try {
+    const opt = {
+      margin:       0.3,
+      filename:     'MusterRoll.pdf',
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'a2', orientation: 'landscape' }
+    };
+
+    html2pdf().from(tableContainer).set(opt).save();
+  } catch (error) {
+    console.error("PDF generation failed:", error);
+    alert("Something went wrong while generating the PDF.");
+  }
+}
+
+</script>
+    <span class="value-used">
+      Value used for dividing base rate:
+      <strong id="valueused"> - </strong>
+    </span>
+  </div>
+
+</div>
+
+<div style="font-size:11px;text-align:right;">
+  Last Updated: <span id="lastUpdated"> - </span>
+</div>
+
+<table id="datatable">
+
+<!-- HEADER -->
+<tr>
+  <td colspan="8" class="bold" id="addressarea">
+   
+  </td>
+  <td colspan="2" class="center bold">
+    <img src="./siliconlogo.png" width="100px" height="70px">
+  </td>
+  <td colspan="2">
+    Invoice No: <span id="invoiceNo"></span><br>
+    Date: <span id="invoiceDate"></span>
+  </td>
+</tr>
+
+<tr>
+  <td colspan="6">
+    GSTIN: <span id="sellerGST"> </span><br>
+    Phone: <span id="sellerPhone"> +91 9632383363</span><br>
+    Email: <span id="sellerEmail">info@siliconfacility.com</span>
+  </td>
+  <td colspan="6">
+    <!-- Work Order No:<br> -->
+    MSME Registration	:			<br>
+    PAN No: AAVCS0582M	 <br>	
+    P.O No : Agreement Dated : <span id="agreementdate"></span>
+  </td>
+</tr>
+
+<tr class="bold center">
+  <td colspan="6">Billing Address</td>
+  <td colspan="6">Shipping Address</td>
+</tr>
+
+<tr>
+  <td colspan="6" id="billingAddress"></td>
+  <td colspan="6" id="shippingAddress"></td>
+</tr>
+
+<tr>
+  <td colspan="12" class="bold center">
+    Charges for &nbsp; <span id="servicecategory"> </span> –  <span id="invmonth"></span>
+  </td>
+</tr>
+
+<!-- ITEMS HEADER -->
+<tr class="bold center">
+  <td>Sl</td>
+  <td>HSN</td>
+  <td colspan="4">Description</td>
+  <td>Qty</td>
+  <td>Rate</td>
+  <td colspan="3">Amount</td>
+</tr>
+
+<tbody id="serviceBody"></tbody>
+
+<!-- ADDITIONAL -->
+<tr class="bold"><td colspan="12">Additional Charges</td></tr>
+
+<tr class="additional-row percent-row">
+  <td class="center">A1</td>
+  <td>-</td>
+  <td colspan="4"><input value="Service Charge %"></td>
+  <td><input class="qty" value="1" oninput="recalcServicePercent(this.closest('tr'))"> %</td>
+  <td>-</td>
+  <td colspan="3" class="right amount">0.00</td>
+</tr>
+
+<tr class="additional-row">
+  <td class="center">A2</td>
+  <td>-</td>
+  <td colspan="4"><input value="Management Fee"></td>
+  <td><input class="qty" value="1" oninput="recalcRow(this)"></td>
+  <td><input class="rateInput" value="0" oninput="recalcRow(this)"></td>
+  <td colspan="3" class="right amount">0.00</td>
+</tr>
+
+<!-- TOTALS -->
+<tr class="bold">
+  <td colspan="9" class="right">Sub Total</td>
+  <td colspan="3" class="right" id="subTotal">0.00</td>
+</tr>
+
+<tr>
+  <td colspan="9" class="right">CGST @ <input type="text" name="cgstpers" id="cgstpers" oninput="recalcInvoice()"></td>
+  <td colspan="3" class="right" id="cgstAmt">0.00</td>
+</tr>
+
+<tr>
+  <td colspan="9" class="right">SGST @ <input type="text" name="sgstpers" id="sgstpers" oninput="recalcInvoice()"></td>
+  <td colspan="3" class="right" id="sgstAmt">0.00</td>
+</tr>
+
+<tr class="bold">
+  <td colspan="9" class="right">Total After GST</td>
+  <td colspan="3" class="right" id="totalAfterGST">0.00</td>
+</tr>
+
+<!-- MATERIAL -->
+<tr class="bold"><td colspan="12">Material Registration</td></tr>
+
+<tr class="material-row">
+  <td class="center">M1</td>
+  <td><input></td>
+  <td colspan="4"><input></td>
+  <td><input class="qty" value="1" oninput="recalcRow(this)"></td>
+  <td><input class="rateInput" value="0" oninput="recalcRow(this)"></td>
+  <td colspan="3" class="right amount">0.00</td>
+</tr>
+
+<tr class="material-row">
+  <td class="center">M2</td>
+  <td><input></td>
+  <td colspan="4"><input></td>
+  <td><input class="qty" value="1" oninput="recalcRow(this)"></td>
+  <td><input class="rateInput" value="0" oninput="recalcRow(this)"></td>
+  <td colspan="3" class="right amount">0.00</td>
+</tr>
+
+<tr class="material-row">
+  <td class="center">M3</td>
+  <td><input></td>
+  <td colspan="4"><input></td>
+  <td><input class="qty" value="1" oninput="recalcRow(this)"></td>
+  <td><input class="rateInput" value="0" oninput="recalcRow(this)"></td>
+  <td colspan="3" class="right amount">0.00</td>
+</tr>
+
+<tr class="bold">
+  <td colspan="9" class="right">Material Total</td>
+  <td colspan="3" class="right" id="materialTotal">0.00</td>
+</tr>
+
+<tr>
+  <td colspan="9" class="right">Material CGST @ <input type="text" name="cgstperm" id="cgstperm" oninput="recalcInvoice()"></td>
+  <td colspan="3" class="right" id="matCgst">0.00</td>
+</tr>
+
+<tr>
+  <td colspan="9" class="right">Material SGST @ <input type="text" name="sgstperm" id="sgstperm" oninput="recalcInvoice()"></td>
+  <td colspan="3" class="right" id="matSgst">0.00</td>
+</tr>
+
+<tr class="bold">
+  <td colspan="9" class="right">Material Total After GST</td>
+  <td colspan="3" class="right" id="materialAfterGST">0.00</td>
+</tr>
+
+<tr class="bold">
+  <td colspan="9" class="right">GRAND TOTAL</td>
+  <td colspan="3" class="right" id="grandTotal">0.00</td>
+</tr>
+
+<tr class="bold center">
+  <td colspan="12">Terms & Conditions</td>
+  <!-- <td colspan="2">Taxable Value</td>
+  <td colspan="2">SGST</td>
+  <td colspan="2">CGST</td> -->
+</tr>
+
+<tr>
+  <td colspan="6">
+    1. Payment Term - Within 7 days<br>
+    2. Kindly pay within agreed due date for uninterrupted service
+  </td>
+<td colspan="6">
+    <b>Total Amount (in words):</b><br>
+    <span id="amountWords">Rupees Zero Only</span>
+  </td>
+
+</tr>
+
+<tr>
+
+  <td colspan="6">
+    <b>Bank Details:</b><br>
+    Bank Name: <span id="bankName">ICICI Bank</span><br>
+    A/c No: <span id="bankAcc">058305003210</span><br>
+    IFSC: <span id="bankIfsc">ICIC0000583</span>
+  </td>
+   <td colspan="6">
+
+   <span style="font-weight: bold;">Declaration:</span>  We declare that this invoice shows the actual
+    price of the service described and that all particulars are
+    true and correct.
+  </td>
+</tr>
+
+<tr>
+ <td colspan="7">   
+  <span style="font-weight: bold;"> Company PAN: </span><span id="companyPan">AAVCS0582M</span> <br>
+</td>
+
+  <td colspan="5" class="center">
+    
+    <b>For Silicon Facilities Services Pvt. Ltd</b><br><br><br>
+    Authorised Signatory
+  </td>
+</tr>
+ <tr><td style="font-weight: bold;" colspan="11">Head Office :</td>
+</tr>
+<tr> <td colspan="11"> Silicon Facilities Services Pvt. Ltd.
+Green Garden Layout, Manipal County Rd, Singasandra, Karnataka 
+BANGALORE - 560068  | website - www.siliconfacility.com</td>
+</tr>
+</table>
+
+
+  <script>
+   function addr(){
+      document.getElementById("addressarea").innerHTML = document.getElementById("addresss").value;
+    }
+      function gstid(){
+      document.getElementById("sellerGST").innerText = document.getElementById("gstid").value;
+    }
+
+let serviceTotal = 0;
+
+    // document.getElementById("invoiceDate").innerHTML = new Date().toISOString().slice(0,10);
+    const API_URL1 = "https://script.google.com/macros/s/AKfycby6OeQovQo3CjnFOc4nfeD01tI8C_tKLiGUiMpvN2GHYSRMvjY-wNElzV26Fj0INixa/exec";
+
+/* ================= LOAD UNIT ================= */
+function loadUnit() {
+    console.log("CLICKED");
+  const code = projectCode.value;
+  if (!code) return alert("Enter Unit ID");
+
+  fetch(`${API_URL1}?action=fetchUnitData&projectCode=${code}`)
+    .then(r => r.json())
+    .then(res => {
+      if (res.status !== "SUCCESS") return alert(res.message);
+      fillServiceRows(res.services);
+      recalcInvoice();
+    });
+}
+
+/* ================= SAVE ================= */
+function saveInvoiceUI() {
+const month = invoiceMonthInput.value;
+  const payload = {
+    action: "updateInvoice",
+    projectCode: projectCode.value.trim(),
+    invoiceDate: new Date().toISOString().slice(0,10),
+    invoiceMonth: month,
+    invoiceid:invoiceprojectCode.value,
+    invoiceData: collectInvoiceData()
+  };
+
+
+  fetch(API_URL1, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (res.status === "SUCCESS") {
+      alert("Saved\nInvoice ID: " + res.invoiceid);
+      invoiceNo.innerHTML = res.invoiceid;
+    } else 
+    alert(res.message);
+  });
+}
+
+/* ================= LOAD INVOICE ================= */
+function loadInvoice() {
+  
+  const id = invoiceprojectCode.value.trim();
+  const month = invoiceMonthInput.value.trim();
+  invoiceNo.innerHTML = id;
+  if (!id || !month) return alert("Invoice ID & Month required");
+  document.getElementById('page-loader').style.display="block";
+  fetch(`${API_URL1}?action=getInvoice&invoiceMonth=${month}&invoiceId=${id}`)
+    .then(r => r.json())
+    .then(res => {
+      if (res.status !== "SUCCESS") return alert(res.message); 
+ 
+
+ document.getElementById("billingAddress").innerText = res.invoiceData.billingAddress;
+ document.getElementById("shippingAddress").innerText = res.invoiceData.billingAddress;
+
+      renderInvoice1(res.invoiceData);
+      lastUpdated.innerText = new Date(res.lastUpdatedAt).toLocaleString();
+      invoiceDate.innerText = structuredate(res.invoiceDate);
+      projectCode.value = res.projectCode;
+
+ document.getElementById("servicecategory").innerText = res.invoiceData.shippingAddress;
+  cgstpers.value = res.invoiceData.servicecgstpercent;
+  
+ // cgstAmt.value     = res.invoiceData.servicecgstamount;
+  sgstpers.value   = res.invoiceData.servicesgstpercent;
+ // sgstAmt.value    = res.invoiceData.servicesgstamount;
+  cgstperm.value   = res.invoiceData.materialcgstpercent;
+ // matCgst.value    = res.invoiceData.materialcgstamount;
+  sgstperm.value = res.invoiceData.materialsgstpercent;
+  //matSgst.value    = res.invoiceData.materialsgstamount;
+  recalcInvoice();
+
+    }) .catch(error => {
+
+      console.error(error);
+
+      alert("Failed to load invoice data");
+
+    })
+
+    .finally(() => {
+
+      // HIDE LOADER
+      document.getElementById("page-loader").style.display = "none";
+
+    });
+}
+ function structuredate(dateStr) {
+        const d = new Date(dateStr);
+
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear();
+
+        return `${day}/${month}/${year}`;
+      }
+
+/* ================= COLLECT DATA ================= */
+//   function collectInvoiceData() {
+
+//   const services = [];
+//   document.querySelectorAll(".service-row").forEach((row, i) => {
+//     services.push({
+//       description: row.children[2].innerText,
+//       qty: +row.querySelector(".qty").value || 0,
+//       rate: +row.querySelector(".rate").innerText || 0,
+//       amount: +row.querySelector(".amount").innerText || 0
+//     });
+//   });
+
+//   const additional = [];
+//   document.querySelectorAll(".additional-row").forEach(row => {
+//     additional.push({
+//       label: row.querySelector("input")?.value || "",
+//       qty: +row.querySelector(".qty")?.value || 0,
+//       rate: +row.querySelector(".rateInput")?.value || 0,
+//       amount: +row.querySelector(".amount")?.innerText || 0,
+//       isPercent: row.classList.contains("percent-row")
+//     });
+//   });
+
+//   const materials = [];
+//   document.querySelectorAll(".material-row").forEach(row => {
+//     materials.push({
+//       hsn: row.children[1].querySelector("input")?.value || "",
+//       description: row.children[2].querySelector("input")?.value || "",
+//       qty: +row.querySelector(".qty").value || 0,
+//       rate: +row.querySelector(".rateInput").value || 0,
+//       amount: +row.querySelector(".amount").innerText || 0
+//     });
+//   });
+
+//   return { services, additional, materials };
+// }
+
+  function collectInvoiceData() {
+
+  const services = [];
+  document.querySelectorAll(".service-row").forEach((row, i) => {
+    services.push({
+      description: row.children[2].innerText,
+      qty: +row.querySelector(".qty").value || 0,
+      rate: +row.querySelector(".rate").innerText || 0,
+      amount: +row.querySelector(".amount").innerText || 0
+    });
+  });
+
+  const additional = [];
+  document.querySelectorAll(".additional-row").forEach(row => {
+    additional.push({
+      label: row.querySelector("input")?.value || "",
+      qty: +row.querySelector(".qty")?.value || 0,
+      rate: +row.querySelector(".rateInput")?.value || 0,
+      amount: +row.querySelector(".amount")?.innerText || 0,
+      isPercent: row.classList.contains("percent-row")
+    });
+  });
+
+  const materials = [];
+  document.querySelectorAll(".material-row").forEach(row => {
+    materials.push({
+      hsn: row.children[1].querySelector("input")?.value || "",
+      description: row.children[2].querySelector("input")?.value || "",
+      qty: +row.querySelector(".qty").value || 0,
+      rate: +row.querySelector(".rateInput").value || 0,
+      amount: +row.querySelector(".amount").innerText || 0
+    });
+  });
+    var servicecgstpercent=cgstpers.value;
+    var servicecgstamount=document.getElementById("cgstAmt").innerHTML;
+    var servicesgstpercent=sgstpers.value;
+    var servicesgstamount=document.getElementById("sgstAmt").innerHTML;
+    var materialcgstpercent=cgstperm.value;
+    var materialcgstamount=document.getElementById("matCgst").innerHTML;
+    var materialsgstpercent=sgstperm.value;
+    var materialsgstamount=document.getElementById("matSgst").innerHTML
+    var totalamount = document.getElementById("grandTotal").innerHTML;
+    var billingAddress = document.getElementById("billingAddress").innerText;
+    var shippingAddress = document.getElementById("servicecategory").innerText;
+
+  return { services, additional, materials, servicecgstpercent,
+    servicesgstpercent, materialcgstpercent, 
+  materialsgstpercent,shippingAddress, billingAddress,totalamount,servicecgstamount,
+  servicesgstamount, materialcgstamount, materialsgstamount
+ };
+}
+
+
+
+/* ================= RENDER ================= */
+function renderInvoice(data) {
+
+  // 1. Services
+  fillServiceRows(data.services || []);
+
+  // 2. Additional rows
+  if (data.additional) {
+    document.querySelectorAll(".additional-row").forEach((row, i) => {
+      const d = data.additional[i];
+      if (!d) return;
+
+      row.querySelector("input").value = d.label || "";
+      if (row.querySelector(".qty")) row.querySelector(".qty").value = d.qty || 0;
+      if (row.querySelector(".rateInput")) row.querySelector(".rateInput").value = d.rate || 0;
+      row.querySelector(".amount").innerText = (d.amount || 0).toFixed(2);
+    });
+  }
+
+  // 3. Material rows
+  if (data.materials) {
+    document.querySelectorAll(".material-row").forEach((row, i) => {
+      const m = data.materials[i];
+      if (!m) return;
+
+      row.children[1].querySelector("input").value = m.hsn || "";
+      row.children[2].querySelector("input").value = m.description || "";
+      row.querySelector(".qty").value = m.qty || 0;
+      row.querySelector(".rateInput").value = m.rate || 0;
+      row.querySelector(".amount").innerText = (m.amount || 0).toFixed(2);
+    });
+  }
+
+  // 4. Recalculate everything
+  recalcInvoice();
+}
+
+
+/* ================= EXISTING LOGIC (UNCHANGED) ================= */
+// recalcRow, recalcServicePercent, recalcInvoice, fillServiceRows remain SAME as your original
+/* ================= SERVICE ROWS ================= */
+ 
+function recalcRow(el){
+  const row = el.closest("tr");
+  const qty = +row.querySelector(".qty").value || 0;
+  const rate = +(
+    row.querySelector(".rateInput")?.value ||
+    row.querySelector(".rate")?.innerText
+  ) || 0;
+  row.querySelector(".amount").innerText = (qty*rate).toFixed(2);
+  recalcInvoice();
+}
+
+/* SERVICE % */
+function recalcServicePercent(row){
+  const percent = +row.querySelector(".qty").value || 0;
+
+  // APPLY % ONLY ON SERVICE TOTAL
+  const amount = (serviceTotal * percent) / 100;
+
+  row.querySelector(".amount").innerText = amount.toFixed(2);
+}
+
+function recalcInvoice(){
+  let service = 0, add = 0, material = 0;
+
+  // 1. SERVICE TOTAL
+  document.querySelectorAll(".service-row .amount")
+    .forEach(a => service += +a.innerText || 0);
+
+  serviceTotal = service; // store globally
+
+  // 2. RECALCULATE SERVICE %
+  document.querySelectorAll(".percent-row")
+    .forEach(r => recalcServicePercent(r));
+
+  // 3. ADDITIONAL (excluding % row already updated)
+  document.querySelectorAll(".additional-row .amount")
+    .forEach(a => add += +a.innerText || 0);
+
+  // 4. SUB TOTAL
+  const sub = service + add;
+  subTotal.innerText = sub.toFixed(2);
+
+  // 5. SERVICE GST
+  const cgst = sub * (Number(cgstpers.value) / 100);
+  const sgst = sub * (Number(sgstpers.value) / 100);
+
+  cgstAmt.innerText = cgst.toFixed(2);
+  sgstAmt.innerText = sgst.toFixed(2);
+
+  const afterGST = sub + cgst + sgst;
+  totalAfterGST.innerText = afterGST.toFixed(2);
+
+  // 6. MATERIAL
+  document.querySelectorAll(".material-row .amount")
+    .forEach(a => material += +a.innerText || 0);
+
+  materialTotal.innerText = material.toFixed(2);
+
+  const mC = material * (Number(cgstperm.value) / 100);
+  const mS = material * (Number(sgstperm.value) / 100);
+
+  matCgst.innerText = mC.toFixed(2);
+  matSgst.innerText = mS.toFixed(2);
+
+  materialAfterGST.innerText = (material + mC + mS).toFixed(2);
+
+  // 7. GRAND TOTAL
+  // grandTotal.innerText = (afterGST + material + mC + mS).toFixed(2);
+  const grand = afterGST + material + mC + mS;
+
+const roundedGrand = Math.round(grand);
+
+grandTotal.innerText = roundedGrand.toFixed(0);
+
+document.getElementById("amountWords").innerText =
+    numberToWords(roundedGrand);
+}
+
+function numberToWords(num) {
+    const a = [
+        '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
+        'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen',
+        'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen',
+        'Nineteen'
+    ];
+
+    const b = [
+        '', '', 'Twenty', 'Thirty', 'Forty', 'Fifty',
+        'Sixty', 'Seventy', 'Eighty', 'Ninety'
+    ];
+
+    function inWords(n) {
+        if (n < 20) return a[n];
+        if (n < 100)
+            return b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+        if (n < 1000)
+            return a[Math.floor(n / 100)] + ' Hundred ' + inWords(n % 100);
+        if (n < 100000)
+            return inWords(Math.floor(n / 1000)) + ' Thousand ' + inWords(n % 1000);
+        if (n < 10000000)
+            return inWords(Math.floor(n / 100000)) + ' Lakh ' + inWords(n % 100000);
+        return inWords(Math.floor(n / 10000000)) + ' Crore ' + inWords(n % 10000000);
+    }
+
+    return "Rupees " + inWords(Math.round(num)) + " Only";
+}
+
+function fillServiceRows(rows) {
+  const body = document.getElementById("serviceBody");
+  body.innerHTML = "";
+ console.log(rows);
+// document.getElementById("billingAddress").innerHTML = rows[0].billingaddress;
+// document.getElementById("shippingAddress").innerHTML = rows[0].shipplingaddress;
+
+  rows.forEach((r, i) => {
+    body.innerHTML += `
+      <tr class="service-row">
+        <td class="center">${i + 1}</td>
+        <td>998533</td>
+        <td colspan="4">${r.serviceCategory || r.description || ""}</td>
+        <td>
+          <input class="qty" value=" "
+                 oninput="recalcRow(this)">
+        </td>
+        <td class="right rate">
+          ${Number(r.rate || 0).toFixed(2)}
+        </td>
+        <td colspan="3" class="right amount">0.00</td>
+      </tr>`;
+              document.getElementById("valueused").innerHTML = document.getElementById("valueused").innerHTML +r.azUsed+",";
+
+  });
+}
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const table = document.getElementById('datatable');
+    const workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+    const wbout = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    saveAs(new Blob([wbout], { type: 'application/octet-stream' }), 'invoice.xlsx');
+  });
+
+  // fetvhing bak
+
+  function renderInvoice1(data) {
+
+  // 1. Services
+  fillServiceRows1(data.services || []);
+
+  // 2. Additional rows
+  if (data.additional) {
+    document.querySelectorAll(".additional-row").forEach((row, i) => {
+      const d = data.additional[i];
+      if (!d) return;
+
+      row.querySelector("input").value = d.label || "";
+      if (row.querySelector(".qty")) row.querySelector(".qty").value = d.qty || 0;
+      if (row.querySelector(".rateInput")) row.querySelector(".rateInput").value = d.rate || 0;
+      row.querySelector(".amount").innerText = (d.amount || 0).toFixed(2);
+    });
+  }
+
+  // 3. Material rows
+  if (data.materials) {
+    document.querySelectorAll(".material-row").forEach((row, i) => {
+      const m = data.materials[i];
+      if (!m) return;
+
+      row.children[1].querySelector("input").value = m.hsn || "";
+      row.children[2].querySelector("input").value = m.description || "";
+      row.querySelector(".qty").value = m.qty || 0;
+      row.querySelector(".rateInput").value = m.rate || 0;
+      row.querySelector(".amount").innerText = (m.amount || 0).toFixed(2);
+    });
+  }
+
+ 
+
+  // servicecgstpercent : cgstpers.value,
+    // servicecgstamount:cgstAmt.value,
+    // servicesgstpercent:sgstpers.value,
+    // servicesgstamount:sgstAmt.value,
+    // materialcgstpercent:cgstperm.value,
+    // materialcgstamount:matCgst.value,
+    // materialsgstpercent:matCgst.value,
+    // materialsgstamount:matSgst.value,
+
+  // 4. Recalculate everything
+  // recalcInvoice();
+}
+
+
+  function fillServiceRows1(rows) {
+  const body = document.getElementById("serviceBody");
+  body.innerHTML = "";
+ console.log(rows);
+// document.getElementById("billingAddress").innerHTML = rows.billingAddress;
+// document.getElementById("shippingAddress").innerHTML = rows[0].shippingAddress;
+
+  rows.forEach((r, i) => {
+    body.innerHTML += `
+      <tr class="service-row">
+        <td class="center">${i + 1}</td>
+        <td>998533</td>
+        <td colspan="4">${r.serviceCategory || r.description || ""}</td>
+        <td>
+          <input class="qty" value="${r.qty}"
+                 oninput="recalcRow(this)">
+        </td>
+        <td class="right rate">
+          ${Number(r.rate || 0).toFixed(2)}
+        </td>
+        <td colspan="3" class="right amount">${r.amount}</td>
+      </tr>`;
+              // document.getElementById("valueused").innerHTML = document.getElementById("valueused").innerHTML +r.azUsed+",";
+
+  });
+}
+
+
+
+</script>
+				</div>
+			</main>
+	
+			<footer class="footer" id="foot">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href=" " target="_blank"><strong>Symbiosis Technology services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" href=" " target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" href=" " target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" href=" " target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" href=" " target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div id="output"></div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+
+
+<!-- <script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script> -->
+
+</body>
+
+</html>

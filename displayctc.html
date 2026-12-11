@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content=" ">
+	<meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./logo.png" />
+
+	<link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+	<title>Display CTC </title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+		/* Make the table header sticky */
+.scrolling-div table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.scrolling-div th {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+  z-index: 10;
+  font-weight: bold;
+  border: 1px solid black;
+  text-align: center;
+}
+
+/* Optional: sticky first column */
+.scrolling-div td:first-child,
+.scrolling-div th:first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 5;
+}
+	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+
+
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 700px;
+        }
+		.scrolling-div {
+    width: 100%; /* Set width of the scrolling container */
+    height: 100%; /* Set height of the scrolling container */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent content from wrapping */
+
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 20px;
+    }
+    /* table {
+      width: 100%;
+    }
+    table td, table th {
+      padding: 5px;
+      border: 1px solid #000;
+      font-size: 12px;
+      text-align: center;
+    } */
+.contentwe {
+    width: 600px; /* Set width of the content */
+}
+        button {
+    padding: 10px 20px;
+    /*border: none;*/
+    border-radius: 4px;
+    background-color: #4caf50;
+    /*color: #fff;*/
+    cursor: pointer;
+	color: white;
+  }
+
+  button:hover {
+    background-color: #4caf50;
+  }
+  input[type="text"] {
+    padding: 8px;
+    border-radius: 4px;
+    /* border: 1px solid #ccc; */
+    margin-bottom: 10px;
+    width: 300px;
+  }
+  .loader {
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#3F51B5 94%,#0000) left/20% 100%;
+  background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+  animation: l17 2s infinite steps(6);
+  position: fixed;
+      top: 50%;
+      left: 50%;
+
+}
+@keyframes l17 {
+    100% {background-size:120% 100%}
+}
+
+#page-loader {
+  /* border: 10px solid seagreen; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8); /* translucent white overlay */
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* very high to overlay everything */
+}
+thead{
+	position: sticky;
+}
+.app-container { max-width: 1600px; width: 100%; }
+    .app-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px 24px; margin-bottom: 28px; background: #fff; padding: 18px 28px;
+      border-radius: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); border: 1px solid #e9edf2;
+    }
+    .app-header h1 { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .app-header h1 i { color: #2563eb; font-size: 26px; }
+    .app-header .badge {
+      background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 40px; margin-left: 4px;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .controls label { font-size: 14px; font-weight: 500; color: #475569; display: flex; align-items: center; gap: 8px; }
+    .controls select, .controls input {
+      font-family: 'Inter', sans-serif; font-size: 14px; padding: 8px 16px;
+      border-radius: 10px; border: 1.5px solid #d1d9e6; background: #fff;
+      min-width: 180px; cursor: pointer; transition: 0.2s; color: #0f172a; font-weight: 500;
+    }
+    .controls select:focus, .controls input:focus {
+      outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    .controls select:disabled, .controls input:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn {
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+      padding: 8px 20px; border-radius: 10px; border: none; cursor: pointer;
+      transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
+    .btn-success:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-outline { background: transparent; color: #475569; border: 1.5px solid #d1d9e6; }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+    .btn i { font-size: 15px; }
+
+    .stats-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+      background: #fff; padding: 12px 28px; border-radius: 14px; border: 1px solid #e9edf2;
+      margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .stats-bar .stat-item { display: flex; align-items: baseline; gap: 6px; font-size: 14px; color: #475569; }
+    .stats-bar .stat-item strong { color: #0f172a; font-weight: 600; }
+    .stats-bar .stat-item .num { font-weight: 700; color: #2563eb; font-size: 16px; }
+    .stats-bar .spacer { flex: 1; }
+    .stats-bar .last-updated { font-size: 12px; color: #94a3b8; }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      background: #f8fafc; padding: 10px 20px; border-radius: 12px;
+      border: 1px solid #e2e8f0; margin-bottom: 16px;
+    }
+    .filter-bar label { font-weight: 500; font-size: 14px; color: #475569; }
+    .filter-bar select { min-width: 150px; }
+
+    .table-wrapper {
+      background: #fff; border-radius: 18px; border: 1px solid #e9edf2;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03); overflow: hidden;
+    }
+    .table-scroll { overflow: auto; max-height: 72vh; padding-bottom: 4px; }
+    .table-scroll table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 100%; }
+
+    /* Sticky columns: first 4 columns */
+    .table-scroll th.sticky-col,
+    .table-scroll td.sticky-col {
+      position: sticky;
+      z-index: 5;
+      background: #fff;
+      border-right: 1px solid #e2e8f0;
+    }
+    .table-scroll thead th.sticky-col {
+      z-index: 15;
+      background: #f8fafc;
+    }
+    /* Totals row (first row of thead) - sticky, green background */
+    .table-scroll thead tr.totals-row th {
+      background: #f0fdf4 !important;
+      border-bottom: 2px solid #22c55e;
+      color: #16a34a;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .table-scroll thead tr.totals-row th.sticky-col {
+      z-index: 25;
+      background: #f0fdf4 !important;
+    }
+    /* Second row of thead (header) - sticky too */
+    .table-scroll thead tr.header-row th {
+      position: sticky;
+      top: 38px; /* height of totals row (approx) */
+      z-index: 12;
+      background: #f8fafc;
+    }
+    .table-scroll thead tr.header-row th.sticky-col {
+      z-index: 17;
+      background: #f8fafc;
+    }
+
+    .col-si { left: 0; min-width: 60px; max-width: 60px; }
+    .col-emp-id { left: 60px; min-width: 100px; max-width: 100px; }
+    .col-emp-name { left: 160px; min-width: 150px; max-width: 150px; }
+    .col-designation { left: 310px; min-width: 140px; max-width: 140px; }
+
+    .table-scroll thead th {
+      color: #1e293b; font-weight: 600; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.3px; padding: 12px 10px;
+      border-bottom: 2px solid #e2e8f0; white-space: nowrap; text-align: left;
+    }
+    .table-scroll thead th:first-child { padding-left: 18px; }
+
+    .table-scroll tbody td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; max-width: 200px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+    .table-scroll tbody td:first-child { padding-left: 18px; }
+    .table-scroll tbody tr:hover { background: #f8fafc; }
+
+    .table-scroll td.numeric, .table-scroll th.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .empty-state { padding: 60px 30px; text-align: center; color: #94a3b8; }
+    .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+    .empty-state h3 { font-weight: 500; color: #475569; margin-bottom: 6px; }
+    .empty-state p { font-size: 14px; }
+
+    .loader { display: flex; justify-content: center; align-items: center; padding: 50px 20px; gap: 14px; color: #64748b; }
+    .loader .spinner { width: 28px; height: 28px; border: 3px solid #e2e8f0; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed; bottom: 30px; right: 30px; background: #0f172a; color: #f8fafc;
+      padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 12px;
+      transform: translateY(80px); opacity: 0; transition: 0.35s cubic-bezier(0.22,1,0.36,1); z-index: 999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast i { font-size: 18px; }
+    .toast.success i { color: #34d399; }
+    .toast.error i { color: #f87171; }
+    .toast.info i { color: #60a5fa; }
+
+    @media (max-width: 768px) {
+      body { padding: 14px 10px; }
+      .app-header { padding: 14px 18px; flex-direction: column; align-items: stretch; }
+      .app-header h1 { font-size: 19px; }
+      .controls { flex-wrap: wrap; }
+      .controls label { flex: 1 1 100%; }
+      .controls select, .controls input { width: 100%; min-width: unset; }
+      .stats-bar { padding: 12px 18px; flex-direction: column; align-items: stretch; gap: 6px; }
+      .stats-bar .spacer { display: none; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .table-scroll { max-height: 60vh; }
+      .table-scroll thead th, .table-scroll tbody td { padding: 7px 8px; font-size: 12px; }
+      .table-scroll thead th:first-child, .table-scroll tbody td:first-child { padding-left: 12px; }
+      .btn { font-size: 13px; padding: 6px 14px; }
+      .toast { bottom: 16px; right: 16px; left: 16px; padding: 12px 18px; font-size: 13px; }
+    }
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'finance_sgpl@symbiosistech.in'){
+	// alert('u good');
+   }
+  
+// window.location.reload();
+   //Here you can place the code that you want to run if the user is logged in
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+	  <div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+      <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span>
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     
+
+			<ul class="sidebar-nav">
+			<!--<li class="sidebar-item">-->
+			<!--			<a class="sidebar-link" href="home.html">-->
+   <!--           <i class="align-middle" data-feather="home"></i> <span class="align-middle">DASHBOARD</span>-->
+   <!--         </a>-->
+			<!--		</li>-->
+         <li class="sidebar-header">
+			    NEW FORMATS
+			</li>
+			
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="invctc.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Generate CTC Format</span>
+	</a>
+			</li>
+			  <li  class="sidebar-item active">
+				<a class="sidebar-link" href="displayctc.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display CTC</span>
+	</a>
+			</li>				
+			
+				  <li class="sidebar-item">
+				<a class="sidebar-link" href="deletectc.html#activehere">
+	  <i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle ">Remove Unit CTC</span>
+	</a>
+	</li>
+	  <li class="sidebar-item">
+				<a class="sidebar-link" href="newinvoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Invoice as per CTC</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+			E-INVOICE
+			</li>
+             <li class="sidebar-item">
+				<a class="sidebar-link" href="dashboard.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">Dashboard</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+         <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+				<li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+	
+			<li class="sidebar-header">
+				FINANCE
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="invoice.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">New Invoice</span>
+	</a>
+			</li>
+
+  <li  class="sidebar-item">
+				<a class="sidebar-link " href="invoiceupdatenew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Update Invoice</span>
+	</a>
+			</li>
+    <li class="sidebar-item">
+				<a class="sidebar-link" href="./invoicelistnew.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Invoice List</span>
+	</a>
+			</li>
+      <li>
+        <li class="sidebar-item">
+				<a class="sidebar-link" href="./gstd.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">GST Display</span>
+	</a>
+			</li>
+
+				<li class="sidebar-header">
+				 REGISTRATION
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="unitregistration.html#activehere">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Client Rates</span>
+	</a>
+			</li>
+       <li class="sidebar-item">
+				<a class="sidebar-link" href="unitdata.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Client Data</span>
+	</a>
+			
+<li>
+
+
+        <li class="sidebar-header">
+				 CREDITS
+			</li>
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="creditsdisplay.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Update Credits</span>
+	</a>
+			</li>
+       <!-- <li class="sidebar-item ">
+				<a class="sidebar-link" href="loan.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle ">Add Loan</span>
+	</a>
+			</li> -->
+
+		</ul>
+<!-- 
+				<div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+
+                                          						   <a href="./homefinance.html"> <button style="background-color: #fff; color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+                                  <button style="background-color: #fff; color: black;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+			
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+			<div class="card-body">
+                								<h2>DISPLAY CTC</h2>
+
+						<div class="app-container" id="app">
+  <header class="app-header">
+    <h1><i class="fas fa-file-invoice"></i> Payroll CTC Viewer <span class="badge"></span></h1>
+    <div class="controls">
+      <label for="sheetSelect"><i class="fas fa-calendar-alt"></i> Payroll Month</label>
+      <select id="sheetSelect" disabled><option value="">Loading…</option></select>
+      <button class="btn btn-primary" id="loadBtn" disabled><i class="fas fa-sync-alt"></i> Load</button>
+      <button class="btn btn-success" id="downloadBtn" disabled><i class="fas fa-file-csv"></i> Download CSV</button>
+    </div>
+  </header>
+
+  <div class="stats-bar" id="statsBar">
+    <span class="stat-item" ><i class="fas fa-table"></i> Total Employees : <strong class="num" id="rowCount">—</strong></span>
+    <span class="stat-item" style="display: none;"><i class="fas fa-columns"></i> Columns: <strong class="num" id="colCount">—</strong></span>
+    <span class="stat-item"><i class="fas fa-file-alt"></i> Month & Year: <strong id="currentSheetName">—</strong></span>
+    <span class="spacer"></span>
+    <span class="last-updated" id="lastUpdated"></span>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar" id="filterBar" style="display:none;">
+    <label for="unitFilter"><i class="fas fa-filter"></i> Unit ID</label>
+    <select id="unitFilter"><option value="__all">All Units</option></select>
+    <span style="font-size:13px; color:#64748b;" id="filteredCount"></span>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="table-scroll" id="tableScroll">
+      <div id="tableContainer">
+        <div class="empty-state">
+          <i class="fas fa-hand-pointer"></i>
+          <h3>Select a payroll Month</h3>
+          <p>Choose a month from the dropdown and click <strong>Load</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle" id="toastIcon"></i>
+    <span id="toastMessage">Ready</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    'use strict';
+document.getElementById('page-loader').style.display="block";
+
+    // ─── CONFIGURATION ───────────────────────────────────────────────
+    const DEPLOYED_URL = 'https://script.google.com/macros/s/AKfycbyRI9m9B9L3g-fsfrO-wU5hjRoT9zGWBSjFyjFUvlnJ1SA-qTtxfP_RwzbIMum5MfR9Fw/exec';
+
+    // ─── DOM refs ────────────────────────────────────────────────────
+    const sheetSelect = document.getElementById('sheetSelect');
+    const loadBtn = document.getElementById('loadBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const tableContainer = document.getElementById('tableContainer');
+    const rowCount = document.getElementById('rowCount');
+    const colCount = document.getElementById('colCount');
+    const currentSheetName = document.getElementById('currentSheetName');
+    const lastUpdated = document.getElementById('lastUpdated');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
+    const filterBar = document.getElementById('filterBar');
+    const unitFilter = document.getElementById('unitFilter');
+    const filteredCount = document.getElementById('filteredCount');
+
+    // ─── State ──────────────────────────────────────────────────────
+    let fullData = null;          // { headers, rows, sheetName }
+    let filteredRows = null;      // current filtered rows
+    let unitIdColIndex = -1;      // index of "UNIT ID" column
+    let isLoading = false;
+    let toastTimer = null;
+
+    // ─── Helpers ────────────────────────────────────────────────────
+    function showToast(message, type = 'info', duration = 3000) {
+      if (toastTimer) clearTimeout(toastTimer);
+      toast.classList.remove('show');
+      setTimeout(() => {
+        toastIcon.className = 'fas';
+        if (type === 'success') {
+          toastIcon.classList.add('fa-check-circle');
+          toast.className = 'toast success';
+        } else if (type === 'error') {
+          toastIcon.classList.add('fa-exclamation-circle');
+          toast.className = 'toast error';
+        } else {
+          toastIcon.classList.add('fa-info-circle');
+          toast.className = 'toast info';
+        }
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        toastTimer = setTimeout(() => { toast.classList.remove('show'); toastTimer = null; }, duration);
+      }, 80);
+    }
+
+    function formatDate() {
+      return new Date().toLocaleString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    }
+
+    function escapeCsv(value) {
+      if (value === null || value === undefined) return '';
+      const str = String(value);
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    function isNumeric(val) {
+      return !isNaN(parseFloat(val)) && isFinite(val);
+    }
+
+    // ─── API calls ──────────────────────────────────────────────────
+    async function fetchSheets() {
+      const url = DEPLOYED_URL + '?action=getSheets';
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('Network error: ' + resp.status);
+      const data = await resp.json();
+      if (!data.success && data.error) throw new Error(data.error);
+      return data.sheets || [];
+    }
+
+    async function fetchData(sheetName) {
+      const url = DEPLOYED_URL + '?action=getData&sheet=' + encodeURIComponent(sheetName);
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('Network error: ' + resp.status);
+      const data = await resp.json();
+      if (!data.success && data.error) throw new Error(data.error);
+      return data;
+    }
+
+    // ─── Filtering ──────────────────────────────────────────────────
+    function applyFilter() {
+      if (!fullData) return;
+      const selected = unitFilter.value;
+      if (selected === '__all' || unitIdColIndex === -1) {
+        filteredRows = fullData.rows.slice();
+      } else {
+        // Filter rows where unit ID starts with the selected base
+        filteredRows = fullData.rows.filter(row => {
+          const val = row[unitIdColIndex] !== undefined ? String(row[unitIdColIndex]).trim() : '';
+          return val.startsWith(selected);
+        });
+      }
+      filteredCount.textContent = `(filtered: ${filteredRows.length} rows)`;
+      renderTable(fullData.headers, filteredRows);
+      rowCount.textContent = filteredRows.length;
+    }
+
+    function populateUnitFilter(headers, rows) {
+      unitIdColIndex = headers.findIndex(h => h.toUpperCase().trim() === 'UNIT ID');
+      if (unitIdColIndex === -1) {
+        unitIdColIndex = headers.findIndex(h => h.toUpperCase().includes('UNIT'));
+      }
+      if (unitIdColIndex === -1) {
+        filterBar.style.display = 'none';
+        return;
+      }
+      filterBar.style.display = 'flex';
+      
+      // Collect unique base unit IDs (everything before the last slash)
+      const bases = new Set();
+      rows.forEach(row => {
+        const val = row[unitIdColIndex] !== undefined ? String(row[unitIdColIndex]).trim() : '';
+        if (val) {
+          // Extract base: everything up to the last slash (if any)
+          const lastSlash = val.lastIndexOf('/');
+          const base = lastSlash !== -1 ? val.substring(0, lastSlash) : val;
+          bases.add(base);
+        }
+      });
+      const sortedBases = Array.from(bases).sort();
+      unitFilter.innerHTML = '<option value="__all">All Units</option>';
+      sortedBases.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        unitFilter.appendChild(opt);
+      });
+      unitFilter.value = '__all';
+      applyFilter();
+    }
+
+    // ─── Load sheet list ────────────────────────────────────────────
+    async function loadSheetList() {
+		 document.getElementById('page-loader').style.display = "block";
+      sheetSelect.disabled = true;
+      sheetSelect.innerHTML = '<option value="">Loading…</option>';
+      loadBtn.disabled = true;
+      downloadBtn.disabled = true;
+
+      try {
+        const sheets = await fetchSheets();
+        sheetSelect.disabled = false;
+        sheetSelect.innerHTML = '';
+        if (!sheets || sheets.length === 0) {
+          sheetSelect.innerHTML = '<option value="">No PAYROLL_ Data found</option>';
+          loadBtn.disabled = true;
+          showToast('No payroll Data found.', 'error');
+          return;
+        }
+        sheets.sort((a, b) => b.localeCompare(a));
+        sheets.forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name.replace('PAYROLL_', '');
+          sheetSelect.appendChild(opt);
+        });
+        sheetSelect.selectedIndex = 0;
+        loadBtn.disabled = false;
+        showToast('Found ' + sheets.length + ' sheets.', 'info', 1500);
+        loadData();
+      } catch (err) {
+		 document.getElementById('page-loader').style.display = "none";
+        sheetSelect.disabled = false;
+        sheetSelect.innerHTML = '<option value="">Error loading Data</option>';
+        loadBtn.disabled = true;
+        showToast('Error: ' + err.message, 'error');
+        console.error('loadSheetList error:', err);
+      }
+    }
+
+    // ─── Load data ──────────────────────────────────────────────────
+    async function loadData() {
+		document.getElementById('page-loader').style.display = "block";
+      const sheetName = sheetSelect.value;
+      if (!sheetName) {
+        showToast('Please select a Month.', 'info');
+        return;
+      }
+      if (isLoading) return;
+
+      isLoading = true;
+      loadBtn.disabled = true;
+      downloadBtn.disabled = true;
+      filterBar.style.display = 'none';
+      tableContainer.innerHTML = `
+        <div class="loader">
+          <div class="spinner"></div>
+          <span>Loading <strong>${sheetName.replace('PAYROLL_', '')}</strong> …</span>
+        </div>
+      `;
+      rowCount.textContent = '…';
+      colCount.textContent = '…';
+      currentSheetName.textContent = sheetName.replace('PAYROLL_', '');
+
+      try {
+        const result = await fetchData(sheetName);
+        if (!result.headers || result.headers.length === 0) {
+          tableContainer.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-triangle"></i>
+              <h3>No Data found</h3>
+              <p>The Data of the  "${sheetName}" appears to be empty.</p>
+            </div>
+          `;
+          rowCount.textContent = '0';
+          colCount.textContent = '0';
+          downloadBtn.disabled = true;
+          fullData = null;
+          filteredRows = null;
+          showToast('No data in this Cloud.', 'info', 1800);
+          return;
+        }
+
+        fullData = {
+          headers: result.headers,
+          rows: result.rows || [],
+          sheetName: sheetName
+        };
+
+        populateUnitFilter(fullData.headers, fullData.rows);
+        applyFilter();
+
+        colCount.textContent = fullData.headers.length;
+        currentSheetName.textContent = sheetName.replace('PAYROLL_', '');
+        lastUpdated.textContent = 'Updated: ' + formatDate();
+        downloadBtn.disabled = false;
+        showToast('Loaded ' + fullData.rows.length + ' rows.', 'success', 2000);
+
+      } catch (err) {
+        tableContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-exclamation-circle" style="color:#ef4444;"></i>
+            <h3 style="color:#dc2626;">Error loading data</h3>
+            <p>${err.message}</p>
+          </div>
+        `;
+        rowCount.textContent = '—';
+        colCount.textContent = '—';
+        downloadBtn.disabled = true;
+        fullData = null;
+        filteredRows = null;
+        filterBar.style.display = 'none';
+        showToast('Error: ' + err.message, 'error');
+        console.error('loadData error:', err);
+      } finally {
+        isLoading = false;
+        loadBtn.disabled = false;
+		    document.getElementById('page-loader').style.display = "none";
+		
+
+      }
+    }
+	
+
+
+    // ─── Compute totals for a given set of rows ────────────────────
+    function computeTotals(headers, rows) {
+      let dutyIdx = -1, finalIdx = -1;
+      headers.forEach((h, i) => {
+        const upper = h.toUpperCase().trim();
+        if (upper === 'DUTY DAYS') dutyIdx = i;
+        if (upper === 'NET PAY(PAYROLL)' || upper=== 'FINAL TOTAL CTC' || upper === 'CTC TOTAL' || upper === 'TOTAL CTC') finalIdx = i;
+      });
+      if (dutyIdx === -1) dutyIdx = 4; // fallback
+      if (finalIdx === -1) finalIdx = headers.length - 1;
+
+      const totals = new Array(headers.length).fill('');
+      for (let c = dutyIdx; c <= Math.min(finalIdx, headers.length - 1); c++) {
+        if (headers[c].toUpperCase().includes('HSN')) continue;
+        let sum = 0, hasNum = false;
+        for (let r = 0; r < rows.length; r++) {
+          const val = rows[r][c];
+          if (val !== undefined && val !== null && val !== '') {
+            const num = parseFloat(val);
+            if (!isNaN(num)) { sum += num; hasNum = true; }
+          }
+        }
+        if (hasNum) totals[c] = sum.toFixed(2);
+      }
+      return totals;
+    }
+
+    // ─── Render table with totals ABOVE header ──────────────────────
+    function renderTable(headers, rows) {
+      if (!headers || headers.length === 0) {
+        tableContainer.innerHTML = `<div class="empty-state"><i class="fas fa-table"></i><h3>No columns</h3><p>The Data has no header row.</p></div>`;
+        return;
+      }
+
+      // Detect numeric columns (for alignment)
+      const isNumericCol = new Array(headers.length).fill(false);
+      if (rows.length > 0) {
+        const sampleSize = Math.min(rows.length, 20);
+        for (let c = 0; c < headers.length; c++) {
+          let numCount = 0;
+          for (let r = 0; r < sampleSize; r++) {
+            const val = rows[r] && rows[r][c];
+            if (val !== undefined && val !== null && val !== '') {
+              const num = parseFloat(val);
+              if (!isNaN(num)) numCount++;
+            }
+          }
+          if (numCount / sampleSize > 0.6) isNumericCol[c] = true;
+        }
+      }
+
+      const totals = computeTotals(headers, rows);
+
+      let html = '<table><thead>';
+
+      // Totals row
+      html += '<tr class="totals-row">';
+      headers.forEach((h, idx) => {
+        const cls = isNumericCol[idx] ? 'numeric' : '';
+        let sticky = '';
+        if (idx < 4) {
+          const colClasses = ['col-si', 'col-emp-id', 'col-emp-name', 'col-designation'];
+          sticky = 'sticky-col ' + (colClasses[idx] || '');
+        }
+        let display = (idx === 0) ? 'TOTAL' : (totals[idx] || '');
+        html += `<th class="${cls} ${sticky}">${display}</th>`;
+      });
+      html += '</tr>';
+
+      // Header row
+      html += '<tr class="header-row">';
+      headers.forEach((h, idx) => {
+        const cls = isNumericCol[idx] ? 'numeric' : '';
+        let sticky = '';
+        if (idx < 4) {
+          const colClasses = ['col-si', 'col-emp-id', 'col-emp-name', 'col-designation'];
+          sticky = 'sticky-col ' + (colClasses[idx] || '');
+        }
+        html += `<th class="${cls} ${sticky}" title="${String(h)}">${String(h).trim() || '—'}</th>`;
+      });
+      html += '</tr></thead><tbody>';
+
+      if (rows.length === 0) {
+        html += `<tr><td colspan="${headers.length}" style="text-align:center;color:#94a3b8;padding:30px 0;">No data </td></tr>`;
+      } else {
+        rows.forEach(row => {
+          html += '<tr>';
+          headers.forEach((h, idx) => {
+            let val = (row && row[idx] !== undefined && row[idx] !== null) ? row[idx] : '';
+            const cls = isNumericCol[idx] ? 'numeric' : '';
+            let sticky = '';
+            if (idx < 4) {
+              const colClasses = ['col-si', 'col-emp-id', 'col-emp-name', 'col-designation'];
+              sticky = 'sticky-col ' + (colClasses[idx] || '');
+            }
+            html += `<td class="${cls} ${sticky}">${String(val)}</td>`;
+          });
+          html += '</tr>';
+        });
+      }
+      html += '</tbody></table>';
+      tableContainer.innerHTML = html;
+    }
+
+    // ─── Download CSV (includes totals row) ────────────────────────
+    function downloadCSV() {
+      if (!fullData || !fullData.headers || fullData.rows.length === 0) {
+        showToast('No data to download.', 'error');
+        return;
+      }
+      const rowsToExport = filteredRows || fullData.rows;
+      const headers = fullData.headers;
+      const sheetName = fullData.sheetName || 'payroll';
+
+      // Compute totals for the rows being exported
+      const totals = computeTotals(headers, rowsToExport);
+
+      const lines = [];
+      // Header row
+      lines.push(headers.map(h => escapeCsv(h)).join(','));
+
+      // Totals row (place it right after header)
+      const totalRow = headers.map((h, idx) => {
+        if (idx === 0) return 'TOTAL';
+        return totals[idx] !== '' ? escapeCsv(totals[idx]) : '';
+      });
+      lines.push(totalRow.join(','));
+
+      // Data rows
+      rowsToExport.forEach(row => {
+        const line = headers.map((_, idx) => escapeCsv(row[idx] || ''));
+        lines.push(line.join(','));
+      });
+
+      const csvContent = lines.join('\n');
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = `${sheetName}_${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast('CSV downloaded!', 'success', 2000);
+    }
+
+    // ─── Event bindings ────────────────────────────────────────────
+    loadBtn.addEventListener('click', loadData);
+    downloadBtn.addEventListener('click', downloadCSV);
+    unitFilter.addEventListener('change', applyFilter);
+    sheetSelect.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); loadData(); } });
+
+    // ─── Start ──────────────────────────────────────────────────────
+    loadSheetList();
+  })();
+
+
+</script>
+
+								</div>
+								
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+		
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

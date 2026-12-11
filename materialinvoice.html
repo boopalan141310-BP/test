@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+    <meta name="author" content=" ">
+    <meta name="keywords" content=" , bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <script src="https://apis.google.com/js/api.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="shortcut icon" href="./logo.png" />
+<link rel="stylesheet" href="invoice-style.css">
+
+
+    <link rel="canonical" href="https://demo-basic. .io/pages-blank.html" />
+
+    <title>Material E-Invoice </title>
+
+    <link href="css/app.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Make the table header sticky */
+        .sidebar-header {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .scrolling-div {
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .contentwe {
+            width: 600px;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 4px;
+            background-color: #4caf50;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #4caf50;
+        }
+
+        .loader {
+            width: 120px;
+            height: 20px;
+            -webkit-mask: radial-gradient(circle closest-side, #3F51B5 94%, #0000) left/20% 100%;
+            background: linear-gradient(#3F51B5 0 0) left/0% 100% no-repeat #EEF0A2;
+            animation: l17 2s infinite steps(6);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+        }
+        @keyframes l17 {
+            100% {
+                background-size: 120% 100%
+            }
+        }
+
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        }
+     @media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .action-bar,
+    .btn-success,
+    .btn-danger,
+    .no-print,
+    .json-import-container,
+    #jsonPreviewContainer,
+    button,
+    nav,
+    footer,
+    h2 {
+        display: none !important;
+    }
+    .invoice-container {
+        border: 2px solid #000;
+        width: 100%;
+        box-shadow: none;
+    }
+    input,
+    textarea,
+    select {
+        border: none !important;
+        background: transparent !important;
+        appearance: none;
+        padding: 0 !important;
+        font-size: 11px;
+        resize: none !important;
+        
+    }
+    input{
+margin-top: 4px;
+    }
+   
+    .qr-box {
+        border: none !important;
+        background: transparent !important;
+    }
+   
+    .shipping-block input {
+        border: none !important;
+        background: transparent !important;
+    }
+   
+}
+    </style>
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+<script>
+    firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+            if (user.email == 'finance_sgpl@symbiosistech.in') {}
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+</script>
+
+<body>
+    <div id="page-loader" style="display: none;">
+        <div class="loader" id="loader"></div>
+    </div>
+
+    <div class="wrapper">
+        <nav id="sidebar" class="sidebar js-sidebar">
+            <div class="sidebar-content js-simplebar">
+                <a class="sidebar-brand" href="#">
+                    <span class="align-middle">PRO TECH</span> <br>
+                    <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 3.0.0</span>
+                </a>
+                <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+                <ul class="sidebar-nav">
+                    <li class="sidebar-header">NEW FORMATS</li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="invctc.html#activehere"><i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Generate CTC Format</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="displayctc.html#activehere"><i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display CTC</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="deletectc.html#activehere"><i class="align-middle" data-feather="minus-circle"></i> <span class="align-middle">Remove Unit CTC</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="newinvoice.html#activehere"><i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Invoice as per CTC</span></a></li>
+<li class="sidebar-item">
+				<a class="sidebar-link" href="displayinvoice.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Invoice List</span>
+	</a>
+			</li>
+                    <li class="sidebar-header">E-INVOICE</li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="dashboard.html#activehere"><i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Dashboard</span></a></li>
+                     <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2B)</span>
+	</a>
+			</li>
+
+               <li class="sidebar-item">
+    <a class="sidebar-link" href="bulkEinvoice.html">
+        <i class="align-middle" data-feather="file-plus"></i> 
+        
+        <span class="align-middle">Bulk E-Invoice(B2B) <span class="badge" style="background-color: #ff3b30; color: white; font-size: 10px;  border-radius: 4px; box-shadow: 0 0 8px rgba(255, 59, 48, 0.8); font-weight: bold; vertical-align: middle;">New</span></span>
+    </a>
+</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2B)</span>
+	</a>
+			</li>
+        
+      <li class="sidebar-item">
+				<a class="sidebar-link" href="displayinv.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display E-Invoice</span>
+	</a>
+			</li>
+            <li  class="sidebar-item">
+				<a class="sidebar-link" href="hsnsummary.html#activehere">
+	  <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle ">HSN REPORTS</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="generate_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancel_Einvoiceb2c.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice(B2C)</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnote.html#activehere">
+	  <i class="align-middle" data-feather="bookmark"></i> <span class="align-middle ">Credit Note</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="creditnoted.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Credit Note Display</span>
+	</a>
+			</li>
+			
+			  <li class="sidebar-item">
+				<a class="sidebar-link" href="debitnote.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Debit Note</span>
+	</a>
+			</li>
+
+            <li class="sidebar-header">
+				MATERIAL E-INVOICE
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="materialreg.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Material Registration</span>
+	</a>
+			</li>
+            <li class="sidebar-item">
+				<a class="sidebar-link" href="displaymaterial.html#activehere">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle ">Display Material List</span>
+	</a>
+			</li>
+            <li id="activehere" class="sidebar-item active">
+				<a class="sidebar-link" href="materialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="file-plus"></i> <span class="align-middle ">Generate E-Invoice</span>
+	</a>
+			</li>
+            <li class="sidebar-item ">
+				<a class="sidebar-link" href="cancelmaterialinvoice.html#activehere">
+	  <i class="align-middle" data-feather="x-circle"></i> <span class="align-middle ">Cancel E-Invoice</span>
+	</a>
+			</li>
+                    <li class="sidebar-header">FINANCE</li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="invoice.html#activehere"><i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">New Invoice</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="invoiceupdatenew.html#activehere"><i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Update Invoice</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="./invoicelistnew.html#activehere"><i class="align-middle" data-feather="bookmark"></i> <span class="align-middle">Invoice List</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="./gstd.html#activehere"><i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">GST Display</span></a></li>
+
+                    <li class="sidebar-header">REGISTRATION</li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="unitregistration.html#activehere"><i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Client Rates</span></a></li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="unitdata.html#activehere"><i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Client Data</span></a></li>
+
+                    <li class="sidebar-header">CREDITS</li>
+                    <li class="sidebar-item"><a class="sidebar-link" href="creditsdisplay.html#activehere"><i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Update Credits</span></a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="main">
+            <nav class="navbar navbar-expand navbar-light navbar-bg">
+                <a class="sidebar-toggle js-sidebar-toggle"><i class="hamburger align-self-center"></i></a>
+                Security and Facility Enterprise Technology
+                <div class="navbar-collapse collapse">
+                    <ul class="navbar-nav navbar-align">
+                        <li class="nav-item dropdown">
+                            <div class="position-relative">
+                                <a href="./homefinance.html"><button style="background-color: #fff !important; color: #000 !important;"><i class="align-middle" data-feather="home"></i> Home</button></a>
+                                <button style="background-color: #fff !important; color: black !important; " onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown"><i class="align-middle" data-feather="settings"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="content" id="pbody">
+                <div class="container-fluid p-0">
+                    	<div class="row" >
+						<div class="col-12">
+							<div class="card" > <br>
+			<!-- <div class="card-body"> -->
+				<h2 style="margin-left: 20px; ">GENERATE MATERIAL E-INVOICE</h2> 
+                    <!-- =========================================================
+                         MATERIAL REGISTRATION SEARCH
+                         LOCAL HTML -> APPS SCRIPT DEPLOYMENT -> Material_JSON
+                         ========================================================= -->
+                    <div class="json-import-container no-print">
+                        <div style=" font-weight: bold; margin-bottom: 5px; margin-left:5px ;">Fetch Material Registration</div>
+                        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                            <input type="text" id="txtUnitIdSearch" placeholder="Enter Unit ID" style="width:160px; font-size:12px; padding:5px; margin-left:5px ;">
+                            <button type="button" id="btnSearchUnit" onclick="fetchMaterialByUnitId()" style="background:#198754; color:#fff; border:0; padding:5px 14px; font-size:11px; cursor:pointer;">Search</button>
+                        </div>
+                        <div style="font-size:11px; color:#666; margin-top:4px; margin-left:5px ;   ">Enter Unit ID and click Search to load the registered material.</div>
+                        <div style=" font-weight:bold; margin-top:8px; margin-bottom:4px; margin-left:5px ;">Product Details JSON:</div>
+                        <textarea id="txtProductJson" rows="3" placeholder="Fetched JSON will appear here, or paste JSON manually." style="font-family:monospace; font-size:11px; background:#fff; width:100%;"></textarea>
+                        <div style="margin-top:4px; text-align:right;">
+                            <button type="button" class="btn-secondary" onclick="loadProductsFromJSON()" style="background:#0d6efd; padding:4px 12px; font-size:11px;">Load Details</button>
+                        </div>
+                    </div>
+                <br>
+            				
+												<div class="invoice-container">
+		
+
+													
+    <!-- Main Title -->
+    <table>
+        <tr>
+            <td colspan="12" class="title-header">TAX INVOICE</td>
+        </tr>
+    </table>
+
+    <!-- Meta Details & Company Information -->
+    <table>
+        <tr>
+            <!-- Invoice Meta & Buyer Details -->
+            <td width="55%" style="vertical-align: top; border-right: 1px solid #000;">
+                <div style="display: flex; margin-bottom: 2px;">
+                    <span class="bold" style="width: 120px;">INVOICE NO :</span>
+                    <input type="text" id="txtInvNo" class="bold" style="width: 180px;">
+                </div>
+                <div style="display: flex; margin-bottom: 6px;">
+                    <span class="bold" style="width: 120px;">INVOICE DATE :</span>
+                    <input type="text" id="txtInvDt" class="bold" style="width: 180px;">
+                </div>
+                <div class="bold" style="margin-bottom: 2px;">TO</div>
+                <input type="text" id="txtBuyerName" class="bold" placeholder="Company name " style="margin-bottom: 2px; font-size: 11.5px;">
+                <textarea id="txtBuyerAddr" rows="3" style="resize:none;" placeholder="address"></textarea>
+                
+                <div style="display: flex; align-items: center; margin-top: 4px;">
+                    <span class="bold" style="width: 50px;">GSTN</span>
+                    <input type="text" id="txtBuyerGstin">
+                </div>
+                <div style="display: flex; align-items: center; margin-top: 3px;">
+                    <span class="bold" style="width: 50px;">PAN</span>
+                    <input type="text" id="txtBuyerPan">
+                </div>
+            </td>
+
+            <!-- Seller Details -->
+            <td width="45%" style="vertical-align: top;">
+                <input type="text" id="txtSellerName" class="bold" placeholder="Company name" value="SILICON FACILITIES SERVICES  PVT LTD" style="margin-bottom: 4px; font-size: 11.5px;">
+                <textarea id="txtSellerAddr" rows="4" style="resize:none; margin-bottom: 4px;" placeholder="Address" value="">57, Ground Floor, Green Garden Layout,Manipal County Road, Singasandra, Bangalore-560068</textarea>
+                
+                <div style="display: flex; align-items: center; margin-top: 4px;">
+                    <span class="bold" style="width: 60px;">PAN</span>
+                    <input type="text" id="txtSellerPan" value="AAVCS0582M">
+                </div>
+                <div style="display: flex; align-items: center; margin-top: 3px;">
+                    <span class="bold" style="width: 60px;">GSTIN</span>
+                    <input type="text" id="txtSellerGstin" value="29AAVCS0582M1ZF">
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Month Banner -->
+    <div class="banner-subhead">
+    BILL FOR THE MONTH OF
+    <input 
+        type="text" 
+        id="txtBillMonth" 
+        class="bold" 
+        style="width: 150px; text-align: center ; display: inline-block;"
+        placeholder="MONTH - YEAR"
+    >
+</div>
+
+
+
+    <!-- Items Table -->
+    <table>
+        <thead>
+            <tr class="yellow-header">
+                <th width="4%" class="center">SL NO</th>
+                <th width="6%" class="center">QTY</th>
+                <th width="5%" class="center">UOM</th>
+                <th width="28%" class="left">PRODUCT DISCRIPTION</th>
+                <th width="9%" class="center">HSN CODE</th>
+                <th width="6%" class="right">RATE</th>
+                <th width="7%" class="center">GST %</th>
+                <th width="8%" class="right">AMT</th>
+                <th width="7%" class="right">SGST AMT</th>
+                <th width="7%" class="right">CGST AMT</th>
+                <th width="9%" class="right">TOTAL AMT</th>
+                <th width="5%" class="center no-print">ACTION</th>
+            </tr>
+        </thead>
+        <tbody id="itemTableBody">
+            <!-- Rows injected by JavaScript -->
+        </tbody>
+        <tbody>
+            <!-- Row Subtotal -->
+            <tr class="bold">
+                <td colspan="7" class="right" style="padding-right: 15px;">TOTAL</td>
+                <td class="right" id="lblTotalAmt">0</td>
+                <td class="right" id="lblTotalSgst">0</td>
+                <td class="right" id="lblTotalCgst">0</td>
+                <td class="right" id="lblTotalGrossAmt">0</td>
+                <td class="no-print"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="no-print" style="padding: 4px 6px; background: #fafafa; border-bottom: 1px solid #000;">
+        <button type="button" class="btn-success" onclick="addItemRow()">+ Add Item Row</button>
+    </div>
+
+    <!-- Tax Summary Sub-Table -->
+    <table>
+        <thead>
+            <tr class="bold" style="background:#f9f9f9;">
+                <td width="30%" class="center">TAX %</td>
+                <td width="30%" class="right">TAXABLE AMOUNT</td>
+                <td width="20%" class="right">SGST</td>
+                <td width="20%" class="right">CGST</td>
+            </tr>
+        </thead>
+        <tbody id="taxSummaryBody">
+            <!-- Dynamic Tax Summary -->
+        </tbody>
+        <tfoot>
+            <tr class="bold">
+                <td class="center">TOTAL</td>
+                <td class="right" id="lblSumTaxable">0.00</td>
+                <td class="right" id="lblSumSgst">0.00</td>
+                <td class="right" id="lblSumCgst">0.00</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Grand Total / Round Off -->
+    <table>
+        <tr class="bold">
+            <td colspan="10" class="right" style="font-size: 11px;">TOTAL ROUND OFF</td>
+            <td class="right" style="width: 140px; font-size: 13px;" id="lblGrandTotal">0</td>
+        </tr>
+        <tr>
+            <td colspan="11" style="padding: 6px;">
+                <b>Rupees : </b> <span id="lblAmountWords" class="bold">Zero Only</span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="11" style="padding: 6px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <b style="white-space: nowrap;">SHIPPING DETAILS :</b>
+                    <input type="text" id="txtShipName" placeholder="Shipping Name (if different)" style="width: 200px;">
+                    <input type="text" id="txtShipGstin" placeholder="Shipping GSTIN (if different)" style="width: 180px;">
+                    <input type="text" id="txtShipAddr" placeholder="Shipping Address" style="flex: 1;">
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Signatures -->
+    <table>
+        <tr>
+            <td width="50%" style="height: 90px; vertical-align: top; padding: 6px;">
+                <div>Received By</div>
+                <div style="margin-top: 40px;">Name & Seal</div>
+            </td>
+            <td width="50%" style="height: 90px; vertical-align: top; text-align: right; padding: 6px;">
+                <div class="bold" id="lblSignCompany">For Silicon Facilities Services Pvt Ltd</div>
+                <div style="margin-top: 50px;">Authorized Signatory</div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- E-INVOICE DETAILS & QR CODE SECTION -->
+    <table>
+        <tr>
+            <td width="75%" style="vertical-align: bottom; padding: 8px;">
+                <div style="margin-bottom: 6px; font-size: 11px;">
+                    <span class="bold">IRN: </span>
+                    <span id="lblIrn" style="word-break: break-all;">NA</span>
+                </div>
+                <div style="font-size: 11px;">
+                    <span class="bold">Ack No & Date: </span>
+                    <span id="lblAckNoDate">NA</span>
+                </div>
+            </td>
+            <td width="25%" class="center" style="padding: 6px;">
+                <div class="qr-box">
+                    <img id="imgQrCode" src="" alt="QR Code" style="display: none;">
+                    <span id="lblQrPlaceholder" style="font-size: 10px; color: #1a1919;">QR Code</span>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- Action Bar -->
+<div class="action-bar no-print">
+    <button onclick="window.print()" class="btn btn-success">Print / Save to PDF</button>
+    <button onclick="generateJSONPreview()" class="btn btn-primary">Generate JSON Preview</button>
+</div>
+
+<!-- JSON Preview Container directly below form -->
+<div id="jsonPreviewContainer" class="no-print">
+    <h3 style="margin-bottom: 10px;">E-Invoice JSON Payload Preview:</h3>
+    <pre id="jsonPreviewContent"></pre>
+    <div style="margin-top: 15px; text-align: center;">
+        <button id="btnSendApi" onclick="sendToEInvoice()" class="btn btn-warning">Send to E-Invoice</button>
+    </div>
+</div>
+
+
+							
+					
+					
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+				<!-- </div> -->
+			</main>
+
+			<script>
+
+// =========================================================
+// APPS SCRIPT DEPLOYMENT URL
+// CHANGE ONLY THIS VALUE
+// =========================================================
+const APPS_SCRIPT_DEPLOYMENT_URL =
+    "https://script.google.com/macros/s/AKfycbwnIG-8tb9kAjoUOj4qx3z3MlBkGhggvyySdaQHY418dvDSCeMdi3jILjTpUeAGOTYXMw/exec";
+
+
+// =========================================================
+// FETCH MATERIAL REGISTRATION BY UNIT ID
+// This HTML is opened locally, so JSONP is used instead of
+// google.script.run / fetch() to avoid cross-origin problems.
+// =========================================================
+function fetchMaterialByUnitId() {
+
+    const input = document.getElementById("txtUnitIdSearch");
+    const button = document.getElementById("btnSearchUnit");
+    const unitId = input.value.trim();
+
+    if (!unitId) {
+        alert("Please enter Unit ID.");
+        input.focus();
+        return;
+    }
+
+    if (!APPS_SCRIPT_DEPLOYMENT_URL || APPS_SCRIPT_DEPLOYMENT_URL.indexOf("YOUR_DEPLOYMENT_ID") !== -1) {
+        alert("Please enter your Apps Script Deployment URL in APPS_SCRIPT_DEPLOYMENT_URL.");
+        return;
+    }
+
+    button.disabled = true;
+    button.innerText = "Searching...";
+
+    const callbackName = "materialLookupCallback_" + Date.now();
+    const script = document.createElement("script");
+    let finished = false;
+
+    function cleanup() {
+        if (finished) return;
+        finished = true;
+        if (script.parentNode) script.parentNode.removeChild(script);
+        try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+        button.disabled = false;
+        button.innerText = "Search";
+    }
+
+    window[callbackName] = function(result) {
+        cleanup();
+
+        if (!result || !result.success || !result.data) {
+            alert("No material registration found for Unit ID: " + unitId);
+            return;
+        }
+
+        try {
+            const jsonText = typeof result.data === "string" ? result.data : JSON.stringify(result.data);
+            const parsed = JSON.parse(jsonText);
+
+            document.getElementById("txtProductJson").value = JSON.stringify(parsed, null, 4);
+
+            // Use your existing function.
+            loadProductsFromJSON();
+
+        } catch (error) {
+            console.error("Invalid JSON received:", error);
+            alert("Invalid JSON received from Apps Script.\n\n" + error.message);
+        }
+    };
+
+    script.onerror = function() {
+        cleanup();
+        alert("Unable to connect to the Apps Script deployment.\n\nCheck the Deployment URL and Web App access settings.");
+    };
+
+    script.src = APPS_SCRIPT_DEPLOYMENT_URL +
+        "?action=getMaterialJson" +
+        "&unitId=" + encodeURIComponent(unitId) +
+        "&callback=" + encodeURIComponent(callbackName);
+
+    document.body.appendChild(script);
+
+    setTimeout(function() {
+        if (!finished) {
+            cleanup();
+            alert("The Apps Script request timed out.\n\nPlease check the deployment URL and try again.");
+        }
+    }, 20000);
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    const input = document.getElementById("txtUnitIdSearch");
+    if (input) {
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                fetchMaterialByUnitId();
+            }
+        });
+    }
+});
+
+
+// Official Govt Standard GST Rate Slabs in India
+const gstSlabs = [0, 0.1, 0.25, 1.5, 3, 5, 6, 7.5, 12, 18, 28, 40];
+
+
+function numToWords(num) {
+    let price = Math.round(num);
+    if (price === 0) return "Zero Only";
+    const a = ['', 'One ', 'Two ', 'Three ', 'Four ', 'Five ', 'Six ', 'Seven ', 'Eight ', 'Nine ', 'Ten ', 'Eleven ', 'Twelve ', 'Thirteen ', 'Fourteen ', 'Fifteen ', 'Sixteen ', 'Seventeen ', 'Eighteen ', 'Nineteen '];
+    const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    function convertLessThanThousand(n) {
+        if (n === 0) return "";
+        let str = "";
+        if (n >= 100) { str += a[Math.floor(n / 100)] + "Hundred "; n %= 100; }
+        if (n >= 20) { str += b[Math.floor(n / 10)] + " " + a[n % 10]; } else if (n > 0) { str += a[n]; }
+        return str;
+    }
+    let words = "";
+    if (price >= 10000000) { words += convertLessThanThousand(Math.floor(price / 10000000)) + "Crore "; price %= 10000000; }
+    if (price >= 100000) { words += convertLessThanThousand(Math.floor(price / 100000)) + "Lakh "; price %= 100000; }
+    if (price >= 1000) { words += convertLessThanThousand(Math.floor(price / 1000)) + "Thousand "; price %= 1000; }
+    words += convertLessThanThousand(price);
+    return words.replace(/\s+/g, ' ').trim() + " Only";
+}
+
+function updateSlNumbers() {
+    const rows = document.getElementsByClassName('item-row');
+    for(let i=0; i<rows.length; i++) {
+        rows[i].querySelector('.current-slno').textContent = (i + 1);
+    }
+}
+
+function addItemRow(data = null) {
+    const tableBody = document.getElementById('itemTableBody');
+    const newRow = document.createElement('tr');
+    newRow.className = 'item-row';
+
+    // Item attribute extraction
+    const qty = data ? parseFloat(data.Qty ?? data.qty ?? 1) : 1;
+    const uom = data ? (data.Unit || data.Uom || data.uom || 'NOS') : 'NOS';
+    const desc = data ? (data.PrdDesc || data.ProductDescription || data.desc || '') : '';
+    const hsn = data ? (data.HsnCd || data.HsnCode || data.hsn || '') : '';
+    const rate = data ? parseFloat(data.UnitPrice ?? data.rate ?? 0) : 0;
+    
+    // Parse GST Rate from JSON
+    let selectedGst = 18; // Default value
+    if (data) {
+        let rawGst = data.GstRate ?? data.GstRt ?? data.gstP ?? data.gst_rt ?? data.gst;
+        if (rawGst !== undefined && rawGst !== null) {
+            if (typeof rawGst === 'string') {
+                rawGst = rawGst.replace('%', '').trim();
+            }
+            selectedGst = parseFloat(rawGst);
+        }
+    }
+
+    // Work with a copy of standard slabs
+    let currentSlabs = [...gstSlabs];
+
+    // If the imported rate (e.g. 6) is not in the standard list, add it dynamically
+    if (!currentSlabs.includes(selectedGst) && !isNaN(selectedGst)) {
+        currentSlabs.push(selectedGst);
+        currentSlabs.sort((a, b) => a - b); // Keep numerical order
+    }
+
+    // Generate option elements matching the imported rate
+    let gstOptionsHtml = currentSlabs.map(slab => 
+        `<option value="${slab}" ${Number(slab) === Number(selectedGst) ? 'selected' : ''}>${slab}%</option>`
+    ).join('');
+
+    newRow.innerHTML = `
+        <td class="center current-slno">1</td>
+        <td><input type="number" class="itemQty" value="${qty}" oninput="calculateLiveMetrics()" style="text-align:center;"></td>
+        <td><input type="text" class="itemUom" value="${uom}" style="text-align:center;"></td>
+        <td><input type="text" class="itemDesc" value="${desc}"></td>
+        <td><input type="text" class="itemHsn" value="${hsn}" style="text-align:center;"></td>
+        <td><input type="number" class="itemRate" value="${rate}" oninput="calculateLiveMetrics()" style="text-align:right;"></td>
+        <td class="center">
+            <select class="itemGstP" onchange="calculateLiveMetrics()" style="text-align:center; padding: 2px;">
+                ${gstOptionsHtml}
+            </select>
+        </td>
+        <td class="right"><span class="lblItemAmt">0.00</span></td>
+        <td class="right"><span class="lblSgstAmt">0.00</span></td>
+        <td class="right"><span class="lblCgstAmt">0.00</span></td>
+        <td class="right"><span class="lblTotalItemAmt">0.00</span></td>
+        <td class="center no-print"><button type="button" class="btn-danger" onclick="removeItemRow(this)">X</button></td>
+    `;
+    
+    tableBody.appendChild(newRow);
+    updateSlNumbers();
+    calculateLiveMetrics();
+}
+
+
+
+function calculateLiveMetrics() {
+    let grandTaxable = 0, grandSgst = 0, grandCgst = 0, grandGross = 0;
+    const taxGroupMap = {};
+    const rows = document.getElementsByClassName('item-row');
+    
+    for (let row of rows) {
+        const qty = parseFloat(row.querySelector('.itemQty').value) || 0;
+        const rate = parseFloat(row.querySelector('.itemRate').value) || 0;
+        const totalGstP = parseFloat(row.querySelector('.itemGstP').value) || 0;
+        const halfGstRate = totalGstP / 2;
+
+        const amt = qty * rate;
+        const sgstAmt = (amt * halfGstRate) / 100;
+        const cgstAmt = (amt * halfGstRate) / 100;
+        const totalItemAmt = amt + sgstAmt + cgstAmt;
+
+        row.querySelector('.lblItemAmt').textContent = amt.toFixed(2);
+        row.querySelector('.lblSgstAmt').textContent = sgstAmt.toFixed(2);
+        row.querySelector('.lblCgstAmt').textContent = cgstAmt.toFixed(2);
+        row.querySelector('.lblTotalItemAmt').textContent = totalItemAmt.toFixed(2);
+
+        grandTaxable += amt; 
+        grandSgst += sgstAmt; 
+        grandCgst += cgstAmt; 
+        grandGross += totalItemAmt;
+
+        if (!taxGroupMap[totalGstP]) taxGroupMap[totalGstP] = { taxable: 0, sgst: 0, cgst: 0 };
+        taxGroupMap[totalGstP].taxable += amt;
+        taxGroupMap[totalGstP].sgst += sgstAmt;
+        taxGroupMap[totalGstP].cgst += cgstAmt;
+    }
+
+    document.getElementById('lblTotalAmt').textContent = grandTaxable.toFixed(2);
+    document.getElementById('lblTotalSgst').textContent = grandSgst.toFixed(2);
+    document.getElementById('lblTotalCgst').textContent = grandCgst.toFixed(2);
+    document.getElementById('lblTotalGrossAmt').textContent = grandGross.toFixed(2);
+
+    const summaryBody = document.getElementById('taxSummaryBody');
+    summaryBody.innerHTML = '';
+    let sumTaxable = 0, sumSgst = 0, sumCgst = 0;
+
+    for (let rate in taxGroupMap) {
+        const g = taxGroupMap[rate];
+        sumTaxable += g.taxable; 
+        sumSgst += g.sgst; 
+        sumCgst += g.cgst;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="center">${rate}%</td><td class="right">${g.taxable.toFixed(2)}</td><td class="right">${g.sgst.toFixed(2)}</td><td class="right">${g.cgst.toFixed(2)}</td>`;
+        summaryBody.appendChild(tr);
+    }
+    
+    document.getElementById('lblSumTaxable').textContent = sumTaxable.toFixed(2);
+    document.getElementById('lblSumSgst').textContent = sumSgst.toFixed(2);
+    document.getElementById('lblSumCgst').textContent = sumCgst.toFixed(2);
+
+    const finalGrandTotal = Math.round(sumTaxable + sumSgst + sumCgst);
+    document.getElementById('lblGrandTotal').textContent = finalGrandTotal.toLocaleString('en-IN');
+    document.getElementById('lblAmountWords').textContent = numToWords(finalGrandTotal);
+}
+
+
+function setCurrentBillMonth() {
+    const monthInput = document.getElementById('txtBillMonth');
+
+    if (!monthInput) return;
+
+    const now = new Date();
+
+    const monthNames = [
+        "JANUARY",
+        "FEBRUARY",
+        "MARCH",
+        "APRIL",
+        "MAY",
+        "JUNE",
+        "JULY",
+        "AUGUST",
+        "SEPTEMBER",
+        "OCTOBER",
+        "NOVEMBER",
+        "DECEMBER"
+    ];
+
+    const currentMonth = monthNames[now.getMonth()];
+    const currentYear = now.getFullYear();
+
+    monthInput.value = `${currentMonth} - ${currentYear}`;
+}
+
+
+function loadProductsFromJSON() {
+    const rawInput = document.getElementById('txtProductJson').value.trim();
+
+    if (!rawInput) {
+        alert("Please paste JSON product details into the box.");
+        return;
+    }
+
+    try {
+        const parsed = JSON.parse(rawInput);
+
+        // =========================================================
+        // 1. EXTRACT UNIT DETAILS (BUYER / SHIPPING)
+        // =========================================================
+        const unit = parsed.UnitDetails || parsed.unitDetails || parsed.Unit || parsed.unit || {};
+
+        if (Object.keys(unit).length > 0) {
+
+            const unitName =
+                unit.UnitName ??
+                unit.unitName ??
+                unit.Name ??
+                unit.name ??
+                unit.LglNm ??
+                unit.TrdNm ??
+                "";
+
+            const unitAddress =
+                unit.UnitAddress ??
+                unit.unitAddress ??
+                unit.Address ??
+                unit.address ??
+                unit.Addr1 ??
+                "";
+
+            const unitGstin =
+                unit.Gstin ??
+                unit.GSTIN ??
+                unit.gstin ??
+                unit.UnitGstin ??
+                unit.UnitGSTIN ??
+                "";
+
+            const unitPan =
+                unit.PanNumber ??
+                unit.panNumber ??
+                unit.PANNumber ??
+                unit.UnitPan ??
+                unit.UnitPAN ??
+                unit.Pan ??
+                unit.PAN ??
+                unit.pan ??
+                "";
+
+            // =====================================================
+            // 2. FILL BUYER DETAILS ONLY
+            // =====================================================
+            if (document.getElementById('txtBuyerName')) {
+                document.getElementById('txtBuyerName').value = unitName;
+            }
+            if (document.getElementById('txtBuyerAddr')) {
+                document.getElementById('txtBuyerAddr').value = unitAddress;
+            }
+            if (document.getElementById('txtBuyerGstin')) {
+                document.getElementById('txtBuyerGstin').value = unitGstin;
+            }
+            if (document.getElementById('txtBuyerPan')) {
+                document.getElementById('txtBuyerPan').value = unitPan;
+            }
+
+            // =====================================================
+            // 3. FILL SHIPPING DETAILS ONLY
+            // =====================================================
+            if (document.getElementById('txtShipName')) {
+                document.getElementById('txtShipName').value = unitName;
+            }
+            if (document.getElementById('txtShipGstin')) {
+                document.getElementById('txtShipGstin').value = unitGstin;
+            }
+            if (document.getElementById('txtShipAddr')) {
+                document.getElementById('txtShipAddr').value = unitAddress;
+            }
+        }
+
+        // =========================================================
+        // 4. GET ITEM LIST
+        // =========================================================
+        let items = [];
+
+        if (Array.isArray(parsed)) {
+            items = parsed;
+        } else if (parsed.ItemList && Array.isArray(parsed.ItemList)) {
+            items = parsed.ItemList;
+        } else if (parsed.items && Array.isArray(parsed.items)) {
+            items = parsed.items;
+        } else if (parsed.products && Array.isArray(parsed.products)) {
+            items = parsed.products;
+        } else if (
+            typeof parsed === 'object' &&
+            !parsed.UnitDetails &&
+            !parsed.unitDetails &&
+            !parsed.Unit &&
+            !parsed.unit
+        ) {
+            items = [parsed];
+        }
+
+        // =========================================================
+        // 5. VALIDATION
+        // =========================================================
+        if (items.length === 0 && Object.keys(unit).length === 0) {
+            alert("No item list or unit details found in the JSON.");
+            return;
+        }
+
+        // =========================================================
+        // 6. CLEAR EXISTING TABLE ROWS AND POPULATE ITEMS
+        // =========================================================
+        const tableBody = document.getElementById('itemTableBody');
+        if (tableBody) {
+            tableBody.innerHTML = '';
+            items.forEach(item => {
+                addItemRow(item);
+            });
+        }
+
+        // =========================================================
+        // 7. SUCCESS NOTIFICATION
+        // =========================================================
+        alert(`Loaded ${items.length} product(s) and Buyer/Shipping details successfully!`);
+
+    } catch (err) {
+        console.error("JSON Load Error:", err);
+        alert("Invalid JSON format. Please check your syntax.\n\nError: " + err.message);
+    }
+}
+
+function removeItemRow(btn) {
+    btn.closest('.item-row').remove();
+    updateSlNumbers();
+    calculateLiveMetrics();
+}
+
+function calculateLiveMetrics() {
+    let grandTaxable = 0, grandSgst = 0, grandCgst = 0, grandGross = 0;
+    const taxGroupMap = {};
+    const rows = document.getElementsByClassName('item-row');
+    
+    for (let row of rows) {
+        const qty = Number(row.querySelector('.itemQty').value) || 0;
+        const rate = Number(row.querySelector('.itemRate').value) || 0;
+        const totalGstP = Number(row.querySelector('.itemGstP').value) || 0;
+        const halfGstRate = totalGstP / 2;
+
+        const amt = qty * rate;
+        const sgstAmt = (amt * halfGstRate) / 100;
+        const cgstAmt = (amt * halfGstRate) / 100;
+        const totalItemAmt = amt + sgstAmt + cgstAmt;
+
+        row.querySelector('.lblItemAmt').textContent = amt.toFixed(2);
+        row.querySelector('.lblSgstAmt').textContent = sgstAmt.toFixed(2);
+        row.querySelector('.lblCgstAmt').textContent = cgstAmt.toFixed(2);
+        row.querySelector('.lblTotalItemAmt').textContent = totalItemAmt.toFixed(2);
+
+        grandTaxable += amt; grandSgst += sgstAmt; grandCgst += cgstAmt; grandGross += totalItemAmt;
+
+        if (!taxGroupMap[totalGstP]) taxGroupMap[totalGstP] = { taxable: 0, sgst: 0, cgst: 0 };
+        taxGroupMap[totalGstP].taxable += amt;
+        taxGroupMap[totalGstP].sgst += sgstAmt;
+        taxGroupMap[totalGstP].cgst += cgstAmt;
+    }
+
+    document.getElementById('lblTotalAmt').textContent = grandTaxable.toFixed(2);
+    document.getElementById('lblTotalSgst').textContent = grandSgst.toFixed(2);
+    document.getElementById('lblTotalCgst').textContent = grandCgst.toFixed(2);
+    document.getElementById('lblTotalGrossAmt').textContent = grandGross.toFixed(2);
+
+    const summaryBody = document.getElementById('taxSummaryBody');
+    summaryBody.innerHTML = '';
+    let sumTaxable = 0, sumSgst = 0, sumCgst = 0;
+
+    for (let rate in taxGroupMap) {
+        const g = taxGroupMap[rate];
+        sumTaxable += g.taxable; sumSgst += g.sgst; sumCgst += g.cgst;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="center">${rate}%</td><td class="right">${g.taxable.toFixed(2)}</td><td class="right">${g.sgst.toFixed(2)}</td><td class="right">${g.cgst.toFixed(2)}</td>`;
+        summaryBody.appendChild(tr);
+    }
+    document.getElementById('lblSumTaxable').textContent = sumTaxable.toFixed(2);
+    document.getElementById('lblSumSgst').textContent = sumSgst.toFixed(2);
+    document.getElementById('lblSumCgst').textContent = sumCgst.toFixed(2);
+
+    const finalGrandTotal = Math.round(sumTaxable + sumSgst + sumCgst);
+    document.getElementById('lblGrandTotal').textContent = finalGrandTotal.toLocaleString('en-IN');
+    document.getElementById('lblAmountWords').textContent = numToWords(finalGrandTotal);
+}
+
+window.onload = function() {
+    setCurrentBillMonth();
+    addItemRow();
+};
+
+let currentPayload = null;
+
+async function getCityFromPincode(pincode) {
+    if (!pincode) return "";
+    try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
+        const data = await res.json();
+        if (data && data[0].Status === "Success") {
+            return data[0].PostOffice[0].District;
+        }
+    } catch (e) {
+        console.warn("Failed to fetch API for pincode", e);
+    }
+    return "";
+}
+
+async function generateJSONPreview() {
+    const previewBtn = document.querySelector('.btn-primary');
+    const origBtnText = previewBtn.innerText;
+    previewBtn.innerText = "Generating...";
+    
+    const invNo = document.getElementById('txtInvNo').value;
+    const invDt = document.getElementById('txtInvDt').value;
+    
+    // SELLER DETAILS EXTRACTION
+    const sellerGstin = document.getElementById('txtSellerGstin').value.trim();
+    const sellerState = sellerGstin.length >= 2 ? sellerGstin.substring(0, 2) : "";
+    
+    const sellerAddrText = document.getElementById('txtSellerAddr').value.trim();
+    const sellerPinMatch = sellerAddrText.match(/\b\d{6}\b/);
+    const sellerPincode = sellerPinMatch ? parseInt(sellerPinMatch[0]) : 0;
+    const sellerCity = sellerPincode ? await getCityFromPincode(sellerPincode) : "";
+    
+    // BUYER DETAILS EXTRACTION
+    const buyerGstin = document.getElementById('txtBuyerGstin').value.trim();
+    const buyerState = buyerGstin.length >= 2 ? buyerGstin.substring(0, 2) : sellerState;
+    const buyerName = document.getElementById('txtBuyerName').value;
+    const buyerAddr = document.getElementById('txtBuyerAddr').value;
+    
+    const interstate = (sellerState !== buyerState && sellerState !== "" && buyerState !== "");
+    
+    let assVal = 0, cgstVal = 0, sgstVal = 0, igstVal = 0;
+    const itemList = [];
+    const rows = document.getElementsByClassName('item-row');
+    
+    Array.from(rows).forEach((row, index) => {
+        const qty = parseFloat(row.querySelector('.itemQty').value) || 1;
+        const rate = parseFloat(row.querySelector('.itemRate').value) || 0;
+        const desc = row.querySelector('.itemDesc').value;
+        const hsn = row.querySelector('.itemHsn').value;
+        const unit = row.querySelector('.itemUom').value;
+        const gstP = parseFloat(row.querySelector('.itemGstP').value) || 0;
+        
+        const tAmt = parseFloat((qty * rate).toFixed(2));
+        assVal += tAmt;
+        
+        let itemCgst = 0, itemSgst = 0, itemIgst = 0;
+        
+        if (interstate) {
+            itemIgst = parseFloat((tAmt * (gstP / 100)).toFixed(2));
+            igstVal += itemIgst;
+        } else {
+            itemCgst = parseFloat((tAmt * (gstP / 2 / 100)).toFixed(2));
+            itemSgst = parseFloat((tAmt * (gstP / 2 / 100)).toFixed(2));
+            cgstVal += itemCgst;
+            sgstVal += itemSgst;
+        }
+        
+        const totItemVal = parseFloat((tAmt + itemCgst + itemSgst + itemIgst).toFixed(2));
+        
+        itemList.push({
+            SlNo: String(index + 1),
+            PrdDesc: desc,
+            IsServc: "N",
+            HsnCd: hsn,
+            Qty: qty,
+            FreeQty: 0,
+            Unit: unit,
+            UnitPrice: rate,
+            TotAmt: tAmt,
+            Discount: 0,
+            PreTaxVal: 0,
+            AssAmt: tAmt,
+            GstRt: gstP,
+            IgstAmt: itemIgst,
+            CgstAmt: itemCgst,
+            SgstAmt: itemSgst,
+            CesRt: 0, CesAmt: 0, CesNonAdvlAmt: 0, StateCesRt: 0, StateCesAmt: 0, StateCesNonAdvlAmt: 0, OthChrg: 0,
+            TotItemVal: totItemVal
+        });
+    });
+
+    const unroundedTotal = assVal + cgstVal + sgstVal + igstVal;
+    const totInvVal = Math.round(unroundedTotal);
+    const rndOffAmt = parseFloat((totInvVal - unroundedTotal).toFixed(2));
+
+    const buyerPinMatch = buyerAddr.match(/\b\d{6}\b/);
+    const buyerPinCode = buyerPinMatch ? parseInt(buyerPinMatch[0]) : 0;
+    const buyerCity = buyerPinCode ? await getCityFromPincode(buyerPinCode) : "";
+
+    // Extract Shipping values directly for JSON evaluation
+    const shipNameText = document.getElementById('txtShipName').value.trim();
+    const shipGstinText = document.getElementById('txtShipGstin').value.trim();
+    const shipAddrText = document.getElementById('txtShipAddr').value.trim();
+    const shipPinMatch = shipAddrText.match(/\b\d{6}\b/);
+    const shipPin = shipPinMatch ? parseInt(shipPinMatch[0]) : 0;
+    const shipCity = shipPin ? await getCityFromPincode(shipPin) : "";
+    const shipState = shipGstinText.length >= 2 ? shipGstinText.substring(0, 2) : "";
+
+    // Construct Payload directly with inline ShipDtls evaluation
+    const payload = {
+        Version: "1.1",
+        TranDtls: { TaxSch: "GST", SupTyp: "B2B", RegRev: "N", IgstOnIntra: "N" },
+        DocDtls: {
+            Typ: "INV",
+            No: invNo || "INV" + Date.now(),
+            Dt: invDt
+        },
+        SellerDtls: {
+            Gstin: sellerGstin,
+            LglNm: document.getElementById('txtSellerName').value,
+            TrdNm: document.getElementById('txtSellerName').value,
+            Addr1: document.getElementById('txtSellerAddr').value,
+            Addr2: "",
+            Loc: sellerCity,
+            Pin: sellerPincode,
+            Stcd: sellerState,
+            Ph: "08025744055",
+            Em: "ganesh.c@siliconfacility.com"
+        },
+        BuyerDtls: {
+            Gstin: buyerGstin,
+            LglNm: buyerName,
+            TrdNm: buyerName,
+            Pos: buyerState || " ", 
+            Addr1: buyerAddr,
+            Addr2: "",
+            Loc: buyerCity,
+            Pin: buyerPinCode,
+            Stcd: buyerState || " "
+        },
+        DispDtls: { 
+            Nm: "SILICON FACILITIES SERVICES PVT LTD", 
+            Addr1: "57, Green Garden Layout", 
+            Addr2: "Manipal County Road", 
+            Loc: "Bangalore", 
+            Pin: 560068, 
+            Stcd: "29" 
+        },
+        ShipDtls:{
+            Gstin: shipGstinText || " ",
+            LglNm: shipNameText || " ",
+            TrdNm: shipNameText || " ",
+            Addr1: shipAddrText || " ",
+            Addr2: " ",
+            Loc: shipCity || " ",
+            Pin: shipPin || 0,
+            Stcd: shipState || " "
+        },
+        ItemList: itemList,
+        ValDtls: {
+            AssVal: parseFloat(assVal.toFixed(2)),
+            CgstVal: parseFloat(cgstVal.toFixed(2)),
+            SgstVal: parseFloat(sgstVal.toFixed(2)),
+            IgstVal: parseFloat(igstVal.toFixed(2)),
+            CesVal: 0.00,
+            StCesVal: 0.00,
+            Discount: 0.00,
+            OthChrg: 0.00,
+            RndOffAmt: rndOffAmt,
+            TotInvVal: totInvVal
+        },
+        PayDtls: {
+            Nm: "ICICI BANK",
+            Mode: "NEFT",
+            FinInsBr: "ICIC0000583",
+            PayTerm: "Immediate",
+            PayInstr: "Invoice Payment",
+            CrTrn: "NA",
+            DirDr: "NA",
+            CrDay: 0,
+            PaidAmt: totInvVal
+        },
+        RefDtls: { InvRm: "Invoice Generated from Silicon Facilities" }
+    };
+
+    currentPayload = payload;
+
+    document.getElementById('jsonPreviewContent').textContent = JSON.stringify(payload, null, 4);
+    document.getElementById('jsonPreviewContainer').style.display = 'block';
+    
+    previewBtn.innerText = origBtnText;
+    document.getElementById('jsonPreviewContainer').scrollIntoView({ behavior: 'smooth' });
+}
+
+// async function sendToEInvoice() {
+//     if (!currentPayload) {
+//         alert("Please generate the JSON preview first.");
+//         return;
+//     }
+
+//     const gstzenApiUrl = "./matin.php"; 
+//     const gstzenToken = "de3a3a01-273a-4a81-8b75-"; 
+
+//     const btn = document.getElementById('btnSendApi');
+//     const originalText = btn.innerText;
+    
+//     try {
+//         btn.innerText = "Sending to Einvoice...";
+//         btn.disabled = true;
+
+//         const response = await fetch(gstzenApiUrl, {
+//             method: 'POST',
+//             headers: {
+//                 'Content-Type': 'application/json',
+//                 'Authorization': `Token ${gstzenToken}`, 
+//             },
+//             body: JSON.stringify(currentPayload)
+//         });
+
+//         const result = await response.json();
+
+//         if (response.ok) {
+//             console.log("Success:", result);
+//             alert("E-Invoice sent successfully!");
+
+//             // Populate IRN
+//             const irnVal = result.Irn || result.irn || "NA";
+//             document.getElementById('lblIrn').innerText = irnVal;
+
+//             // Populate Ack No & Date
+//             const ackNo = result.AckNo || result.ack_no || "";
+//             const ackDt = result.AckDt || result.ack_date || "";
+//             if (ackNo || ackDt) {
+//                 document.getElementById('lblAckNoDate').innerText = `${ackNo} ${ackDt ? ' / ' + ackDt : ''}`.trim();
+//             }
+
+//             // Populate QR Code Image
+//             const qrData = result.SignedQRCode || result.signed_qr_code || result.QrCodeImageUrl || result.qr_code_url;
+//             if (qrData) {
+//                 const imgQr = document.getElementById('imgQrCode');
+//                 const placeholder = document.getElementById('lblQrPlaceholder');
+                
+//                 if (qrData.startsWith('http') || qrData.startsWith('data:image')) {
+//                     imgQr.src = qrData;
+//                 } else {
+//                     imgQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
+//                 }
+                
+//                 imgQr.style.display = 'block';
+//                 if (placeholder) placeholder.style.display = 'none';
+//             }
+
+//         } else {
+//             console.error("API Error:", result);
+//             alert("Failed to send E-Invoice.\nError: " + (result.message || JSON.stringify(result)));
+//         }
+
+//     } catch (error) {
+//         console.error("Network Error:", error);
+//         alert("A network error occurred while reaching Server. Check console logs.");
+//     } finally {
+//         btn.innerText = originalText;
+//         btn.disabled = false;
+//     }
+// }
+//     async function saveEinvoice(invoiceJson, apiResponse) {
+
+//     const invoice = currentSelectedInvoice;
+//     console.log(invoice);
+//     const billing = invoice.billingDetails || {};
+//         console.log(billing);
+
+//     const totals = invoice.totals || {};
+//         console.log(totals);
+
+    
+
+//     const invoiceDate = new Date(invoice.invoiceDate);
+
+//     const fy = invoiceDate.getMonth() >= 3
+//         ? `${invoiceDate.getFullYear()}-${String(invoiceDate.getFullYear()+1).slice(-2)}`
+//         : `${invoiceDate.getFullYear()-1}-${String(invoiceDate.getFullYear()).slice(-2)}`;
+
+//     const payload = {
+
+//         invoiceNo: invoice.invoiceNo,
+//         invoiceDate: invoice.invoiceDate,
+//         invoiceMonth: invoiceDate.toLocaleString('en-IN',{month:'long'}),
+//         financialYear: fy,
+
+//         customerId: billing.customerId || "",
+//         customerName: billing.name || "",
+//         unitId: invoice.unitId || "",
+
+//         gstin: billing.gstin || "",
+
+//         supplyType: invoiceJson.TranDtls.SupTyp,
+//         placeOfSupply: invoiceJson.BuyerDtls.Pos,
+
+//         taxableAmount: totals.taxable,
+//         cgst: totals.cgst,
+//         sgst: totals.sgst,
+//         igst: totals.igst,
+//         cess: 0,
+
+//         invoiceValue: totals.grand,
+
+//         irn: apiResponse.Irn,
+//         ackNo: apiResponse.AckNo,
+//         ackDate: apiResponse.AckDt,
+
+//         status: "ACTIVE",
+
+//         cancelDate: "",
+//         cancelReason: "",
+//         cancelRemarks: "",
+
+//         generatedBy: "Admin",
+//         generatedOn: new Date().toLocaleString(),
+
+//         apiProvider: invoiceJson,
+
+//         apiResponseTime: apiResponse,
+
+//         remarks: apiResponse.message || "",
+
+//         lastUpdated: new Date().toLocaleString()
+
+//     };
+
+
+// const formData = new URLSearchParams();
+
+// formData.append("data", JSON.stringify(payload));
+// formData.append("action", "save");
+// console.log(formData);
+// const response = await fetch(
+//     "https://script.google.com/macros/s/AKfycbytK9H92btLwGvh4h7AfpnLF2e9eB0syCS5dCJHhvqh7RO6zy2mVlMnq6eJdVNbfOiB/exec",
+//     {
+//         method: "POST",
+//         body: formData
+//     }
+// );
+
+// const result = await response.json();
+
+// console.log(result);
+
+
+// }
+
+
+
+async function saveEinvoice(invoiceJson, apiResponse) {
+
+  try {
+
+    // =====================================================
+    // 1. VALIDATE INPUT
+    // =====================================================
+
+    if (!invoiceJson) {
+      throw new Error("Invoice JSON is missing.");
+    }
+
+    if (!apiResponse) {
+      throw new Error("API response is missing.");
+    }
+
+    // IMPORTANT:
+    // An e-invoice is considered successful only when IRN exists.
+    if (!apiResponse.Irn) {
+
+      console.log("E-Invoice failed. IRN not received.");
+
+      return {
+        success: false,
+        message: "E-Invoice was not generated. Nothing was saved."
+      };
+    }
+
+
+    // =====================================================
+    // 2. READ GST INVOICE DATA
+    // =====================================================
+
+    const tranDtls = invoiceJson.TranDtls || {};
+    const docDtls = invoiceJson.DocDtls || {};
+    const sellerDtls = invoiceJson.SellerDtls || {};
+    const buyerDtls = invoiceJson.BuyerDtls || {};
+    const valDtls = invoiceJson.ValDtls || {};
+
+
+    // =====================================================
+    // 3. INVOICE DETAILS
+    // =====================================================
+
+    const invoiceNo = docDtls.No || "";
+
+    const invoiceDate = docDtls.Dt || "";
+
+    const invoiceDateObj = new Date(invoiceDate);
+
+    let invoiceMonth = "";
+
+    if (!isNaN(invoiceDateObj.getTime())) {
+
+      invoiceMonth = invoiceDateObj.toLocaleString(
+        "en-IN",
+        {
+          month: "long"
+        }
+      );
+
+    }
+
+
+    // =====================================================
+    // 4. FINANCIAL YEAR
+    // =====================================================
+
+    let financialYear = "";
+
+    if (!isNaN(invoiceDateObj.getTime())) {
+
+      const year = invoiceDateObj.getFullYear();
+      const month = invoiceDateObj.getMonth();
+
+      if (month >= 3) {
+
+        financialYear =
+          year + "-" +
+          String(year + 1).slice(-2);
+
+      } else {
+
+        financialYear =
+          (year - 1) + "-" +
+          String(year).slice(-2);
+      }
+    }
+
+
+    // =====================================================
+    // 5. CUSTOMER DETAILS
+    // =====================================================
+
+    const customerId =
+      invoiceJson.customerId ||
+      invoiceJson.CustomerId ||
+      "";
+
+    const customerName =
+      buyerDtls.LglNm ||
+      buyerDtls.TrdNm ||
+      invoiceJson.customerName ||
+      "";
+
+    const unitId =
+      invoiceJson.unitId ||
+      "";
+
+    const gstin =
+      buyerDtls.Gstin ||
+      "";
+
+    const supplyType =
+      tranDtls.SupTyp ||
+      "";
+
+    const placeOfSupply =
+      buyerDtls.Pos ||
+      "";
+
+
+    // =====================================================
+    // 6. TAX / VALUE DETAILS
+    // =====================================================
+
+    const taxableAmount =
+      Number(valDtls.AssVal || 0);
+
+    const cgst =
+      Number(valDtls.CgstVal || 0);
+
+    const sgst =
+      Number(valDtls.SgstVal || 0);
+
+    const igst =
+      Number(valDtls.IgstVal || 0);
+
+    const cess =
+      Number(
+        (valDtls.CesVal || 0) +
+        (valDtls.StCesVal || 0)
+      );
+
+    const invoiceValue =
+      Number(valDtls.TotInvVal || 0);
+
+
+    // =====================================================
+    // 7. GST API RESPONSE
+    // =====================================================
+
+    const irn =
+      apiResponse.Irn || "";
+
+    const ackNo =
+      apiResponse.AckNo || "";
+
+    const ackDate =
+      apiResponse.AckDt || "";
+
+
+    // =====================================================
+    // 8. GENERATED INFORMATION
+    // =====================================================
+
+    const generatedBy = "Admin";
+
+    const now = new Date();
+
+
+    // =====================================================
+    // 9. PREPARE PAYLOAD FOR APPS SCRIPT
+    // =====================================================
+
+    const payload = {
+
+      action: "save",
+
+      invoice: {
+
+        invoiceNo: invoiceNo,
+
+        invoiceDate: invoiceDate,
+
+        invoiceMonth: invoiceMonth,
+
+        financialYear: financialYear,
+
+        customerId: customerId,
+
+        customerName: customerName,
+
+        unitId: unitId,
+
+        gstin: gstin,
+
+        supplyType: supplyType,
+
+        placeOfSupply: placeOfSupply,
+
+        taxableAmount: taxableAmount,
+
+        cgst: cgst,
+
+        sgst: sgst,
+
+        igst: igst,
+
+        cess: cess,
+
+        invoiceValue: invoiceValue,
+
+        irn: irn,
+
+        ackNo: ackNo,
+
+        ackDate: ackDate,
+
+        status: "ACTIVE",
+
+        generatedBy: generatedBy,
+
+        generatedOn: now.toISOString()
+
+      },
+
+      // Complete GST JSON
+      invoiceJson: invoiceJson,
+
+      // Complete GST API response
+      apiResponse: apiResponse
+
+    };
+
+
+    // =====================================================
+    // 10. POST TO GOOGLE APPS SCRIPT
+    // =====================================================
+
+// =====================================================
+// 10. POST TO GOOGLE APPS SCRIPT
+// =====================================================
+
+const appsScriptUrl = "save_invoice.php";
+
+const response = await fetch(appsScriptUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+});
+
+// ✅ Read the response as text first
+const text = await response.text();
+console.log("Raw response from PHP proxy:", text);
+
+// ✅ Then parse it safely
+let result;
+try {
+    result = JSON.parse(text);
+} catch (e) {
+    console.error("Invalid JSON from server:", text);
+    throw new Error("Server did not return valid JSON: " + text.substring(0, 100));
+}
+
+    // =====================================================
+    // 11. READ APPS SCRIPT RESPONSE
+    // =====================================================
+
+    // const result = await response.json();
+
+
+    // =====================================================
+    // 12. CHECK SAVE RESULT
+    // =====================================================
+
+    if (!response.ok || !result.success) {
+
+      console.error(
+        "Apps Script save failed:",
+        result
+      );
+
+      return {
+        success: false,
+
+        message:
+          result.message ||
+          "Failed to save e-invoice in register."
+      };
+    }
+
+
+    // =====================================================
+    // 13. SUCCESS
+    // =====================================================
+
+    console.log(
+      "E-Invoice successfully saved:",
+      invoiceNo,
+      irn
+    );
+
+    return {
+
+      success: true,
+
+      message:
+        "E-Invoice saved successfully.",
+
+      invoiceNo: invoiceNo,
+
+      irn: irn,
+
+      ackNo: ackNo,
+
+      ackDate: ackDate
+
+    };
+
+
+  } catch (error) {
+
+    // =====================================================
+    // 14. ERROR HANDLING
+    // =====================================================
+
+    console.error(
+      "saveEinvoice error:",
+      error
+    );
+
+    return {
+
+      success: false,
+
+      message:
+        error.message ||
+        "Error while saving e-invoice."
+
+    };
+  }
+}
+
+
+
+
+
+
+
+async function sendToEInvoice() {
+    if (!currentPayload) {
+        alert("Please generate the JSON preview first.");
+        return;
+    }
+
+    // Points directly to the generate_einvoice.php file in the same directory
+    const phpProxyUrl = "matin.php"; 
+
+    const btn = document.getElementById('btnSendApi');
+    const originalText = btn.innerText;
+    
+    try {
+        btn.innerText = "Sending to Einvoice...";
+        btn.disabled = true;
+
+        const response = await fetch(phpProxyUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(currentPayload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            console.log("Success:", result);
+            alert("E-Invoice sent successfully!");
+
+            // Populate IRN
+            const irnVal = result.Irn || result.irn || "NA";
+            document.getElementById('lblIrn').innerText = irnVal;
+
+            // Populate Ack No & Date
+            const ackNo = result.AckNo || result.ack_no || "";
+            const ackDt = result.AckDt || result.ack_date || "";
+            if (ackNo || ackDt) {
+                document.getElementById('lblAckNoDate').innerText = `${ackNo} ${ackDt ? ' / ' + ackDt : ''}`.trim();
+            }
+
+            // Populate QR Code Image
+            const qrData = result.SignedQRCode || result.signed_qr_code || result.QrCodeImageUrl || result.qr_code_url;
+            if (qrData) {
+                const imgQr = document.getElementById('imgQrCode');
+                const placeholder = document.getElementById('lblQrPlaceholder');
+                
+                if (qrData.startsWith('http') || qrData.startsWith('data:image')) {
+                    imgQr.src = qrData;
+                } else {
+                    imgQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
+                }
+                
+                imgQr.style.display = 'block';
+                if (placeholder) placeholder.style.display = 'none';
+                            await saveEinvoice(currentPayload, result);
+
+            }
+
+        } else {
+            console.error("API Error:", result);
+            alert("Failed to send E-Invoice.\nError: " + (result.message || JSON.stringify(result)));
+        }
+
+    } catch (error) {
+        console.error("Network Error:", error);
+        alert("A network error occurred while reaching the PHP proxy server. Ensure PHP web server is running.");
+    } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+    }
+}
+
+
+
+</script>
+
+
+
+
+                
+            </main>
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row text-muted">
+                        <div class="col-6 text-start">
+                            <p class="mb-0">
+                                <a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+                            </p>
+                        </div>
+                        <div class="col-6 text-end">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Support</a></li>
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Help Center</a></li>
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Privacy</a></li>
+                                <li class="list-inline-item"><a class="text-muted" target="_blank">Terms</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "F12") { e.preventDefault(); }
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) { e.preventDefault(); }
+            if ((e.ctrlKey || e.metaKey) && e.key === "u") { e.preventDefault(); }
+            if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); }
+        });
+        document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+        (function() {
+            const threshold = 160;
+            setInterval(() => {
+                const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+                const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+                if (widthThreshold || heightThreshold) {
+                    alert("Sending Report!!Unauthorized access detected!");
+                    window.location.reload();
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+	      <link rel="stylesheet" type="text/css" href="./loader.css">
+
+
+
+	<title>Create Wage Sheet </title>
+
+	<link href="css/app.css" rel="stylesheet">
+
+
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 1000px;
+        }
+      	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+.active{
+	background-color: #edf2a1;
+	color: #3f51b5;
+}
+
+    </style>
+
+
+
+
+</head>
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+
+
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'payroll_silicon@symbiosistech.in'){
+	// alert('u good');
+   }
+  
+} else {
+  window.location.href = "index.html";
+}
+
+});
+</script>
+<body>
+<div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+ 
+</div>
+
+<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+     <!-- <span class="align-middle text-sm" style="font-weight: 100;">VERSION 3.0.0</span>  -->
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     
+	
+		<ul class="sidebar-nav">
+		
+		<li class="sidebar-header">
+				WAGE SHEET
+			</li>
+		<li class="sidebar-item">
+				<a class="sidebar-link" href="formulas.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle"> Wage Formulas</span>
+	</a>
+			</li>
+  <li class="sidebar-item active">
+				<a class="sidebar-link" href="wage.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> Create Wage Sheet</span>
+	</a>
+			</li>
+
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="www.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display Wage Sheet</span>
+	</a>
+			</li>
+
+			 <li class="sidebar-item">
+				<a class="sidebar-link" href="wageslipd.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">View Adjustments</span>
+	</a>
+			</li>
+
+		<li class="sidebar-header">
+				WAGE SLIP
+			</li>
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="wageslip.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> 
+	  <span class="align-middle">Wage Slip Create</span>
+	</a>
+			</li>
+		<li class="sidebar-item">
+				<a class="sidebar-link" href="wageslipdisplay.html">
+	  <i class="align-middle" data-feather="monitor"></i> 
+	  <span class="align-middle">Wage Slip Display</span>
+	</a>
+			</li>
+ 	<li class="sidebar-header">
+				OTHER COMPLIANCES
+			</li>
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="pf.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> EPF Create</span>
+	</a>
+			</li>
+      	<li class="sidebar-item ">
+				<a class="sidebar-link" href="pfdisplay.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle"> EPF Display</span>
+	</a>
+			</li>
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="esic.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> ESIC [Create & Display]</span>
+	</a>
+			</li>
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="pt.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> PT [Create & Display]</span>
+	</a>
+			</li>
+		</ul>
+
+				<!-- <div class="sidebar-cta">
+					<div class="sidebar-cta-content">
+						<strong class="d-inline-block mb-2">Upgrade to Pro</strong>
+						<div class="mb-3 text-sm">
+							Are you looking for more Features and customisation ? Check out our premium version.
+						</div>
+						<div class="d-grid">
+							<a href="upgrade-to-pro.html" class="btn btn-primary">Upgrade to Pro</a>
+						</div>
+					</div>
+				</div> -->
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<!-- <a class="nav-icon dropdown-toggle" href="#" id="alertsDropdown" data-bs-toggle="dropdown"> -->
+								<div class="position-relative">
+									<!-- <i class="align-middle" data-feather="log-out"></i> -->
+									                     <a href="./homepayroll.html"> <button style="background-color: #fff;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+
+                                    <button style="background-color: #fff;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+							<!-- </a> -->
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=".html"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="index.html"><i class="align-middle me-1" data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<!-- <h1 class="h3 mb-3">Blank Page</h1> -->
+
+					<div class="row" >
+						<div class="col-12">
+							<div class="card" >
+								
+								<div class="card-body">
+									<!-- <p> <a href="./www.html">Click here to open current month's wage sheet</a></p> -->
+									<!--07524-->
+ <iframe id="contentFrame" src="https://symbiosistech.in/SILICON/FINANCE/createwage.php" width="100%" frameborder="0" sandbox="allow-modals allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+   <!-- <script src="loader.js"></script>  -->
+
+
+
+ <br>
+
+      <!-- <button id="printu">Print</button> -->
+
+
+
+              </tr>
+        </table> 
+								</div>
+							</div>
+						</div>
+					</div>
+					
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+<script>  
+	  document.getElementById('page-loader').style.display = 'block';
+
+  // Hide loader when iframe finishes loading
+  document.getElementById("contentFrame").addEventListener("load", function () {
+    // hideLoader();	  
+	document.getElementById('page-loader').style.display = 'none';
+
+  });	</script>
+	<script src="js/app.js"></script>
+<script>
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("F12 is disabled");
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("DevTools shortcut disabled");
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+        // sendSecurityBreach();
+        // alert("View Source is disabled");
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        // alert("Saving this page is not allowed");
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      // alert("Right-click is disabled on this page.");
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>

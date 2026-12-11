@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="">
+    <script src="https://apis.google.com/js/api.js"></script>
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="./siliconlogo.png" />
+	<link rel="stylesheet" type="text/css" href="./loader.css">
+
+	<title>Wage Slip Create</title>
+
+	<link href="css/app.css" rel="stylesheet">
+
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<style>
+        td{
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        
+        iframe{
+            width: 100%;
+            height: 1000px;
+        }
+      	.sidebar-header{
+    font-size : 15px;
+    font-weight: bold;
+}
+.card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 6px 10px;
+  margin-right: 10px;
+}
+
+button {
+  background: #3a42cf;
+  color: #fff;
+  border: 2px solid black;
+  padding: 1px 6px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.wageslip {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 20px;
+  page-break-after: always;
+  background: #fff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #000;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.company {
+  flex: 1;
+  text-align: center;
+}
+
+.company h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.company p {
+  margin: 2px 0;
+  font-size: 11px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+th, td {
+  border: 1px solid #000;
+  padding: 4px;
+  font-size: 11px;
+}
+
+th {
+  background: #f0f0f0;
+  text-align: left;
+}
+
+.two-col {
+  width: 50%;
+  vertical-align: top;
+}
+
+.right {
+  text-align: right;
+}
+
+.net {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sign {
+  margin-top: 30px;
+  border-top: 1px solid #000;
+  width: 200px;
+  text-align: center;
+  font-size: 11px;
+}
+.active{
+	background-color: #edf2a1;
+	color: #3f51b5;
+}
+.company-header{
+    display: flex;
+    position: relative;
+    align-items: center;
+    position: relative;
+}
+
+.logo{
+        position: absolute;
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100px;
+}
+
+.company-text{
+    flex: 1;
+    text-align: center;
+}
+
+    </style>
+
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.8.4/firebase-auth-compat.js"></script>
+<script src="./index.js"></script>
+
+
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+
+if(user) {
+	if(user.email == 'payroll_sgpl@symbiosistech.in'){
+	// alert('u good');
+   }
+  
+} else {
+  window.location.href = "index.html";
+}
+
+});
+ </script>
+<body>
+<div id="page-loader"  style="display: none;">
+          <div class="loader" id="loader"></div>
+
+  </div>
+ 
+</div>
+
+<div class="wrapper">
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				<a class="sidebar-brand" href="#">
+        <span class="align-middle">PRO TECH</span> <br> 
+      <!-- <span class="align-middle text-sm" style="font-weight: 100;opacity: 0.01;">VERSION 2.5.2</span> -->
+      </a>                   <img style="border-radius: 20px; margin-left: 20px;" src="./siliconlogo.png" alt="STS Logo" width="75%" height="20%">
+
+     
+	
+		    	<ul class="sidebar-nav">
+		
+			<li class="sidebar-header">
+				WAGE SHEET
+			</li>
+		<li class="sidebar-item">
+				<a class="sidebar-link" href="formulas.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle"> Wage Formulas</span>
+	</a>
+			</li>
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="wage.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> Create Wage Sheet</span>
+	</a>
+			</li>
+
+  <li class="sidebar-item">
+				<a class="sidebar-link" href="www.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">Display Wage Sheet</span>
+	</a>
+			</li>
+
+			 <li class="sidebar-item">
+				<a class="sidebar-link" href="wageslipd.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle">View Adjustments</span>
+	</a>
+			</li>
+
+		<li class="sidebar-header">
+				WAGE SLIP
+			</li>
+			<li class="sidebar-item active">
+				<a class="sidebar-link" href="wageslip.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> 
+	  <span class="align-middle">Wage Slip Create</span>
+	</a>
+			</li>
+		<li class="sidebar-item ">
+				<a class="sidebar-link" href="wageslipdisplay.html">
+	  <i class="align-middle" data-feather="monitor"></i> 
+	  <span class="align-middle">Wage Slip Display</span>
+	</a>
+			</li>
+ 	<li class="sidebar-header">
+				OTHER COMPLIANCES
+			</li>
+	<li class="sidebar-item">
+				<a class="sidebar-link" href="pf.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> EPF Create</span>
+	</a>
+			</li>
+      	<li class="sidebar-item">
+				<a class="sidebar-link" href="pf.html">
+	  <i class="align-middle" data-feather="monitor"></i> <span class="align-middle"> EPF Display</span>
+	</a>
+			</li>
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="esic.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> ESIC [Create & Display]</span>
+	</a>
+			</li>
+			<li class="sidebar-item">
+				<a class="sidebar-link" href="pt.html">
+	  <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle"> PT [Create & Display]</span>
+	</a>
+			</li>
+
+		</ul>
+
+			</div>
+		</nav>
+
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				<a class="sidebar-toggle js-sidebar-toggle">
+          <i class="hamburger align-self-center"></i>
+		</a>Security and Facility Enterprise Technology
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+								<div class="position-relative">
+									                     <a href="./homefinance.html"> <button style="background-color:#fff;color: #000;" > <i class="align-middle" data-feather="home"></i> Home</button></a> 
+
+                                    <button style="background-color:#fff;color: #000;" onclick="signOut()">Logout <i class="align-middle" data-feather="log-out"></i></button>
+
+								</div>
+						
+						</li>
+					
+						<li class="nav-item dropdown">
+							<a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                <i class="align-middle" data-feather="settings"></i>
+              </a>
+
+							
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href=".html"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analytics</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="index.html"><i class="align-middle me-1" data-feather="settings"></i> Settings & Privacy</a>
+								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="help-circle"></i> Help Center</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+
+			<main class="content" id="pbody">
+				<div class="container-fluid p-0">
+
+					<div class="row" >
+						<div class="col-12">
+<div class="card">
+  <h2>Generate Unit-wise Wage Slip</h3>
+  <select id="month">
+    <option>January</option>
+    <option>February</option>
+    <option>March</option>
+    <option>April</option>
+    <option>May</option>
+    <option>June</option>
+    <option>July</option>
+    <option>August</option>
+    <option>September</option>
+    <option>October</option>
+    <option>November</option>
+    <option>December</option>
+  </select>
+
+  <select id="year">
+    <option>2025</option>
+    <option selected>2026</option>
+    <option>2027</option>
+      <option>2028</option>
+
+  </select>
+
+                  <label for="idInput">Select Unit ID:</label>
+     <select id="unitlist">  <option value="">Select Unit</option></select>
+   
+  <input type="text" id="unit" placeholder="Enter Unit ID (e.g. SFS002)">
+  <label>Select Payment Date:</label>
+<input type="date" id="paymentDate">
+  <button onclick="generate()">Generate</button>
+  <button onclick="download()">Download PDF</button>
+</div>
+
+<div id="pdfContent"></div>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbxLTHRSZrbsJOd-zkzKNdJOysYPWZuwLM2l9KZWTrSbgzb4dAjdqLeMChy0oEBJRpozpg/exec";
+
+function generate(){
+  document.getElementById('page-loader').style.display="block";
+
+  fetch(API_URL,{ 
+    method:"POST",
+    body: JSON.stringify({
+      action:"getWageSlipData",
+      month:month.value,
+      year:year.value,
+      unit:unit.value
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+
+    if(!data.data || !data.data.length){
+      alert("No data found");
+      return;
+    }
+
+    renderSlips(data.data);
+
+   
+  });
+}
+
+function download(){
+     html2pdf()
+      .set({
+        margin:5,
+        filename:`WAGESLIP.pdf`,
+        html2canvas:{ scale:2 },
+        jsPDF:{ unit:'mm', format:'a4', orientation:'portrait' }
+      })
+      .from(document.getElementById("pdfContent"))
+      .save();
+}
+function renderSlips(slips){
+
+  const container = document.getElementById("pdfContent");
+  container.innerHTML = "";
+    const payDate = document.getElementById("paymentDate").value;
+    console.log(slips);
+  slips.forEach(e => {
+
+    const totalDed =
+      (Number(e.pf)||0) +
+      (Number(e.esi)||0) +
+      (Number(e.pt)||0) +
+      (Number(e.other)||0);
+
+    // Format payment date safely — if payDate is empty, show blank
+    const formattedPayDate = payDate ? structuredate(payDate) : '';
+
+    container.innerHTML += `
+<div class="wageslip">
+
+  <div class="header">
+    <div class="company">
+
+      <div class="company-header">
+        <img src="siliconlogo.png" class="logo">
+
+        <div class="company-text">
+          <h2>SILICON FACILITIES SERVICES PVT LTD</h2>
+          <h2>
+            57, GROUND FLOOR, GREEN GARDEN LAYOUT,
+            MANIPAL COUNTRY ROAD, SINGASANDRA
+          </h2>
+
+          <h4>Unit : ${e.unit}</h4>
+          <h5>Form XIX WAGE SLIP – ${month.value} ${year.value}</h5>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+      <table>
+        <tr>
+          <th> ID NO</th><td>${e.empId}</td>
+          <th>Employee Name</th><td>${e.name}</td>
+          
+        </tr>
+        <tr>
+           <th>Date of Joining</th><td>${structuredate(e.doj)}</td>
+          <th>Designation</th><td>${e.designation}</td>
+         
+        </tr>
+        <tr>
+          <th>Pay Period</th><td>${e.payperiod}</td>
+          <th>UAN</th><td>${e.uan}</td>
+        </tr>
+        <tr>
+          <th>Worked Days</th><td>${e.paidDays}</td>
+          <th>ESI /Insurance No</th><td>${e.esino}</td>
+          
+        </tr>
+        <tr>
+          <th>OT DAYS OR OT Hrs</th><td>${e.ot_hrs}</td>
+          <th></th><td></td>
+        </tr>
+      </table>
+
+      <table>
+        
+        
+      
+        <tr>
+          <td class="two-col">
+            <table>
+              <tr><th>EARNINGS</th><th>AMOUNT</th></tr>
+              <tr><td>Basic</td><td class="right">${e.basic}</td></tr>
+              <tr><td>DA</td><td class="right">${e.da}</td></tr>
+              <tr><td>HRA</td><td class="right">${e.hra}</td></tr>
+              <tr><td>Washing Allowance</td><td class="right">${e.washing}</td></tr>
+              <tr><td>Additional 4 hrs</td><td class="right">${e.hrsextra}</td></tr>
+               <tr><td>Statutory bonus</td><td class="right">${e.bonus}</td></tr>
+                <tr><td>NFH Monthly</td><td class="right">${e.nfh}</td></tr>
+                 <tr><td>Additional Payamount Calculation</td><td class="right">${e.addpay}</td></tr>
+                  <tr><td>Leave wages</td><td class="right">${e.lww}</td></tr>
+              <tr>
+                <th>Total Gross Earnings</th>
+                <th class="right">${e.gross}</th>
+              </tr>
+            </table>
+          </td>
+
+          <td class="two-col">
+            <table>
+              <tr><th>DEDUCTIONS</th><th>AMOUNT</th></tr>
+              <tr><td>Provident Fund</td><td class="right">${e.pf}</td></tr>
+              <tr><td>Professional Tax</td><td class="right">${e.pt}</td></tr>
+              <tr><td>ESI/Insurance</td><td class="right">${e.esi}</td></tr>
+              <tr><td>Other Deduction</td><td class="right">${e.other}</td></tr>
+              <tr><td>&nbsp;&nbsp;</td><td class="right"></td></tr>
+              <tr><td>&nbsp;&nbsp;</td><td class="right"></td></tr>
+              <tr><td>&nbsp;&nbsp;</td><td class="right"></td></tr>
+              <tr><td>&nbsp;&nbsp;</td><td class="right"></td></tr>
+              <tr><td>&nbsp;&nbsp;</td><td class="right"></td></tr>
+              <tr>
+                <th>Total Deductions</th>
+                <th class="right">${e.totded}</th>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <th class="right">NET PAY</th>
+          <th class="net right">${e.finalNet}</th>
+        </tr>
+        <tr>
+   <td colspan="12" class="bold" style="text-align: left; font-size: 10px; padding-top: 30px;"  ><strong>Date of payment:${formattedPayDate}</strong>	
+<strong style="float:right">Employee Signature</strong></td>
+  </tr>
+      </table>
+
+    `;
+  });
+
+  document.getElementById('page-loader').style.display="none";
+}
+
+</script>
+  <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzpsRCjwhQsp93-ea_9n63y9TQQ0cblHW9pKpitp5CVeriBWk-eBxmvgCgk8q5kR5OM/exec";  
+
+    fetch(scriptURL)
+      .then(res => res.json())
+      .then(units => {
+        populateFlatUnitDropdown(units);
+      })
+      .catch(err => console.error("Error loading units:", err));
+
+});
+
+
+// Populate dropdown using first value's name per group
+function populateFlatUnitDropdown(units) {
+
+    let groups = {};  
+   
+    units.forEach(u => {
+        if (u.id && typeof u.id === "string" && u.id.includes("/")) {
+
+let group = u.id.substring(0, u.id.lastIndexOf('/')).trim();
+
+            // Store ONLY first unit name for each group
+            if (!groups[group]) {
+                groups[group] = u.name || "";  // first name found in the group
+            }
+        }
+    });
+
+    const dropdown = document.getElementById("unitlist");
+    dropdown.innerHTML = '<option value="">Select Unit</option>';
+
+    // Populate dropdown
+    Object.keys(groups).forEach(group => {
+        const option = document.createElement("option");
+        option.value = group;
+        option.textContent = `${group} - ${groups[group]}`; 
+        dropdown.appendChild(option);
+    });
+}
+
+document.getElementById("unitlist").addEventListener("change", function () {
+  document.getElementById("unit").value = this.value;
+});
+</script>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<a class="text-muted" href="#" target="_blank"><strong>Symbiosis Technology Services Pvt. Ltd.</strong></a> &copy;
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+<script>
+  function structuredate(dateStr) {
+    // Return blank if date is empty, null, undefined, or whitespace
+    if (!dateStr || (typeof dateStr === 'string' && dateStr.trim() === '')) return '';
+    
+    const d = new Date(dateStr);
+    
+    // Return blank if date is invalid (e.g. "Invalid Date")
+    if (isNaN(d.getTime())) return '';
+    
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    
+    return `${day}/${month}/${year}`;
+  }
+
+  function numberToWords(num) {
+
+  const a = [
+    "", "One", "Two", "Three", "Four", "Five", "Six", "Seven",
+    "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
+    "Fourteen", "Fifteen", "Sixteen", "Seventeen",
+    "Eighteen", "Nineteen"
+  ];
+
+  const b = [
+    "", "", "Twenty", "Thirty", "Forty", "Fifty",
+    "Sixty", "Seventy", "Eighty", "Ninety"
+  ];
+
+  function inWords(n) {
+    if (n < 20) return a[n];
+    if (n < 100)
+      return b[Math.floor(n / 10)] + " " + a[n % 10];
+    if (n < 1000)
+      return a[Math.floor(n / 100)] + " Hundred " + inWords(n % 100);
+    if (n < 100000)
+      return inWords(Math.floor(n / 1000)) + " Thousand " + inWords(n % 1000);
+    if (n < 10000000)
+      return inWords(Math.floor(n / 100000)) + " Lakh " + inWords(n % 100000);
+
+    return inWords(Math.floor(n / 10000000)) + " Crore " + inWords(n % 10000000);
+  }
+
+  if (!num || isNaN(num)) return "";
+
+  return inWords(parseInt(num)) + " Rupees Only";
+}
+    // ⛔ Disable DevTools Shortcuts
+    document.addEventListener("keydown", function (e) {
+      // Block F12
+      if (e.key === "F12") {
+        e.preventDefault();
+      }
+  
+      // Block Ctrl+Shift+I, Ctrl+Shift+J
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "J")) {
+        e.preventDefault();
+      }
+  
+      // Block Ctrl+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.key === "u") {
+        e.preventDefault();
+      }
+  
+      // Block Ctrl+S (Save)
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+      }
+    });
+  
+    // ⛔ Disable Right-click
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+       document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+(function() {
+  const threshold = 160;
+  setInterval(() => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      alert("Sending Report!!Unauthorized access detected!");
+      window.location.reload();
+    }
+  }, 1000);
+})();
+  </script>
+</body>
+
+</html>
