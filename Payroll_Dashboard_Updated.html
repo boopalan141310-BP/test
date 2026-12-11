@@ -671,7 +671,7 @@
 				button.disabled = true;
 				button.textContent = 'Loading…';
 				try {
-					const response = await fetch(`api/xyphor.sbs/Management (7-12-26)/dashboard.php?month=${encodeURIComponent(monthSelect.value)}&year=${encodeURIComponent(yearSelect.value)}`,{cache:'no-store'});
+					const response = await fetch(`api/xyphor.sbs/Management(7-12-26)/dashboard.php?month=${encodeURIComponent(monthSelect.value)}&year=${encodeURIComponent(yearSelect.value)}`,{cache:'no-store'});
 					if (!response.ok) throw new Error(`Server returned ${response.status}`);
 					const result = await response.json();
 					if (!result.success) throw new Error(result.message || 'Dashboard request failed');
